@@ -32,6 +32,11 @@
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />
         <activity
+            android:name=".SermonsSheikhsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Minbar2" />
+
+        <activity
             android:name=".SermonsActivity"
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />
