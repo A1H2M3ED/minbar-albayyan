@@ -142,7 +142,7 @@
                     android:layout_height="wrap_content"
                     android:text="سيرة المشايخ"
                     android:textColor="#F6F1E2"
-                    android:textSize="23sp" />
+                    android:textSize="25sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -191,7 +191,7 @@
                     android:layout_height="wrap_content"
                     android:text="الخطب"
                     android:textColor="#F6F1E2"
-                    android:textSize="23sp" />
+                    android:textSize="25sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
