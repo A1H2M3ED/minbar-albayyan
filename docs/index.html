@@ -19,7 +19,9 @@
   html,body{height:100%;margin:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
   #stage{position:fixed;inset:0;overflow:hidden}
   .view{position:absolute;inset:0;display:none;opacity:1;will-change:opacity,transform}
-  .view:not(.on):not(.out){display:none!important}
+  .view:not(.on):not(.out):not(.pre){display:none!important}
+  /* تسخين قبل الحركة: الشاشة الهدف تدخل الـlayout والرسم وهي مش باينة */
+  .view.pre{display:block!important;visibility:hidden;opacity:0;pointer-events:none;z-index:7}
   /* انتقالات مقيسة فريم بفريم من الفيديو المعتمد: ٠.٦٨ ثانية (١٧ فريم) */
   .view.on{display:block;z-index:7;animation:vin .68s linear both}
   .view.out{display:block!important;z-index:6;pointer-events:none;animation:voutF .68s linear both}

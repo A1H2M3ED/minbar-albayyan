@@ -161,20 +161,25 @@
   const SH_SEL = '.big, .row2, .srow, .player, .stext, .ayah, .bio';
   let __shList = [], __shLast = 0;
   window.__shRefresh = function () {
-    /* الشاشة الظاهرة بس — من غير قراءة layout (offsetParent كان بيجبر reflow وسط الأنميشن) */
-    const all = document.querySelectorAll(SH_SEL), out = [];
+    /* لمعة واحدة في نفس الوقت: العنصر الأقرب لنص الشاشة في الشاشة الظاهرة */
+    const all = document.querySelectorAll(SH_SEL), cy = (window.innerHeight || 844) / 2;
+    let best = null, bd = 1e9;
     for (let i = 0; i < all.length; i++) {
-      const v = all[i].closest('.view');
-      if (!v || v.classList.contains('on')) out.push(all[i]);
+      const e = all[i], v = e.closest('.view');
+      if (v && !v.classList.contains('on')) continue;
+      const r = e.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > cy * 2) continue;
+      const d = Math.abs(r.top + r.height / 2 - cy);
+      if (d < bd) { bd = d; best = e; }
     }
-    __shList = out;
+    __shList = best ? [best] : [];
   };
   (function loop() {
     requestAnimationFrame(loop);
     const now = performance.now();
     if (now - __shLast < 33) return;
     __shLast = now;
-    if (document.hidden) return;
+    if (document.hidden || window.__busy) return;   // اللمعة تقف خالص وقت أي انتقال
     window.__shine(now / 1000, __shList);
   })();
 
@@ -184,25 +189,33 @@
   const stack = ['vSplash'];
   function show(id, noStack, dir) {
     if (!noStack) { try { history.pushState({ v: id }, ''); } catch (e) {} }
-    const cur = document.querySelector('.view.on');
-    if (cur && cur.id !== id) {                 // الشاشة الحالية تخرج بتلاشي وانسحاب بسيط
-      cur.classList.remove('on');
-      cur.classList.add('out');
-      if (dir === 'back') cur.classList.add('back');
-      const c = cur;
-      setTimeout(function () { c.classList.remove('out', 'back'); }, 440);
-    }
     const v = document.getElementById(id);
-    if (LAZY[id] && !LAZY[id].built) { LAZY[id](); LAZY[id].built = 1; }   // الشاشة تتبني مرة واحدة بس
-    void v.offsetWidth;
-    if (dir === 'back') v.classList.add('bin'); else v.classList.remove('bin');
-    v.classList.add('on');
-    if (!noStack && stack[stack.length - 1] !== id) stack.push(id);
+    if (!v) return;
+    if (LAZY[id] && !LAZY[id].built) { LAZY[id](); LAZY[id].built = 1; }   // الشاشة تتبني مرة واحدة بس — مش وقت الحركة
     $('#menu').classList.remove('on'); $('#scrim').classList.remove('on');
     if (id === 'vSources') renderSources();
-    window.scrollTo(0, 0);
-    const vh = v.querySelector('.vhead'); if (vh) vh.classList.remove('hid');
-    if (window.__shRefresh) setTimeout(window.__shRefresh, 420);
+    /* ١) تسخين: الشاشة الهدف في الـlayout والرسم وهي مش باينة (مفيش display:none وقت الحركة) */
+    v.classList.add('pre');
+    void v.offsetWidth;
+    /* ٢) الحركة تبدأ في الإطار اللي بعده — الرسم خلص خلاص */
+    requestAnimationFrame(function () {
+      const cur = document.querySelector('.view.on');
+      if (cur && cur.id !== id) {
+        cur.classList.remove('on');
+        cur.classList.add('out');
+        if (dir === 'back') cur.classList.add('back');
+        const c = cur;
+        setTimeout(function () { c.classList.remove('out', 'back'); }, 440);
+      }
+      v.classList.remove('pre');
+      if (dir === 'back') v.classList.add('bin'); else v.classList.remove('bin');
+      v.classList.add('on');
+      if (!noStack && stack[stack.length - 1] !== id) stack.push(id);
+      window.scrollTo(0, 0);
+      const vh = v.querySelector('.vhead'); if (vh) vh.classList.remove('hid');
+      window.__busy = 1;
+      setTimeout(function () { window.__busy = 0; if (window.__shRefresh) window.__shRefresh(); }, 440);
+    });
   }
   /* بناء الشاشات الثقيلة عند أول فتح (أو في وقت الخمول) — مش قبل أول رسم */
   const LAZY = {};
