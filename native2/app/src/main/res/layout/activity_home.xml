@@ -326,7 +326,7 @@
         <LinearLayout style="@style/MenuRow">
             <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="#EFE4C0" />
             <LinearLayout style="@style/MenuTexts">
-                <TextView style="@style/MenuTitle" android:textColor="#E8CF8A" android:text="أحمد محمد سلام" />
+                <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#E8CF8A" android:textSize="24sp" android:text="أحمد محمد سلام" />
                 <TextView style="@style/MenuSub" android:text="صاحب التطبيق" />
             </LinearLayout>
         </LinearLayout>

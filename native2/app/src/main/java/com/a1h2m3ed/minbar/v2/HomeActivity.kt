@@ -35,6 +35,7 @@ class HomeActivity : Activity() {
             }
         }
 
+        findViewById<TextView>(R.id.home_menu_owner)?.typeface = ruqaa
         val menu = findViewById<View>(R.id.home_menu)
         findViewById<View>(R.id.home_menu_btn)?.setOnClickListener {
             menu?.visibility = if (menu?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
