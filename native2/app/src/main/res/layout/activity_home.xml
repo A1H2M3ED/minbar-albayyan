@@ -26,23 +26,25 @@
                 android:textColor="@color/gold"
                 android:textSize="34sp" />
 
-            <ImageView
+            <TextView
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:layout_gravity="right|center_vertical"
                 android:background="@drawable/circle_glass"
-                android:padding="9dp"
-                android:src="@android:drawable/ic_menu_more"
-                android:contentDescription="القائمة" />
+                android:gravity="center"
+                android:text="⋮"
+                android:textColor="@color/gold_icon"
+                android:textSize="18sp" />
 
-            <ImageView
+            <TextView
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:layout_gravity="left|center_vertical"
                 android:background="@drawable/circle_glass"
-                android:padding="9dp"
-                android:src="@android:drawable/ic_menu_search"
-                android:contentDescription="بحث" />
+                android:gravity="center"
+                android:text="⌕"
+                android:textColor="@color/gold_icon"
+                android:textSize="18sp" />
         </FrameLayout>
 
         <LinearLayout
@@ -86,10 +88,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:gravity="center"
-                android:lineSpacingMultiplier="1.9"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:lineSpacingMultiplier="1.6"
                 android:text="إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ أَجْرًۭا كَبِيرًۭا"
                 android:textColor="@color/gold_light"
-                android:textSize="20sp" />
+                android:textSize="17sp" />
 
             <TextView
                 android:id="@+id/verse_ref"
@@ -152,7 +156,7 @@
                 android:layout_height="wrap_content"
                 android:text="‹"
                 android:textColor="@color/gold"
-                android:textSize="20sp" />
+                android:textSize="17sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -200,7 +204,7 @@
                 android:layout_height="wrap_content"
                 android:text="‹"
                 android:textColor="@color/gold"
-                android:textSize="20sp" />
+                android:textSize="17sp" />
         </LinearLayout>
 
         <Space

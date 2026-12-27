@@ -17,7 +17,8 @@ class HomeActivity : Activity() {
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
         findViewById<TextView>(R.id.home_title)?.typeface = ruqaa
         findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = ruqaa
-        findViewById<TextView>(R.id.verse_text)?.typeface = kufi
+        findViewById<TextView>(R.id.verse_text)?.typeface =
+            ResourcesCompat.getFont(this, R.font.amiri_quran)
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
 
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
