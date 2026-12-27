@@ -73,17 +73,17 @@ class SheikhActivity : Activity() {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding((16 * d).toInt(), (16 * d).toInt(), (16 * d).toInt(), (16 * d).toInt())
-            background = resources.getDrawable(R.drawable.glass_row, theme)
+            background = resources.getDrawable(R.drawable.card_glass, theme)
         }
         val lp = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = (12 * d).toInt() }
+        ).apply { bottomMargin = (19 * d).toInt() }
         card.layoutParams = lp
 
         val heading = TextView(this).apply {
             text = title
             typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_naskh_regular)
-            setTextColor(Color.parseColor("#e3cc8c"))
+            setTextColor(Color.parseColor("#E3CC8C"))
             textSize = 15f
             gravity = Gravity.RIGHT
         }
@@ -92,7 +92,7 @@ class SheikhActivity : Activity() {
             typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_naskh_regular)
             setTextColor(Color.parseColor("#f3f7f5"))
             textSize = 13.5f
-            setLineSpacing(0f, 1.6f)
+            setLineSpacing(0f, 1.45f)
             setPadding(0, (8 * d).toInt(), 0, 0)
         }
         card.addView(heading)

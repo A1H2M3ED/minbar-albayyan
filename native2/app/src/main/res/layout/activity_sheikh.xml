@@ -8,13 +8,14 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="84dp">
+        android:layout_height="78dp">
 
         <TextView
             android:id="@+id/sheikh_page_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="44dp"
             android:text="سيرة الشيخ"
             android:textColor="@color/gold"
             android:textSize="26sp" />
@@ -23,27 +24,27 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="84dp"
+        android:layout_marginTop="82dp"
         android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="18dp"
-            android:paddingRight="18dp"
+            android:paddingLeft="19dp"
+            android:paddingRight="19dp"
             android:paddingBottom="24dp">
 
             <FrameLayout
-                android:layout_width="186dp"
-                android:layout_height="186dp"
+                android:layout_width="182dp"
+                android:layout_height="182dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="8dp">
+                android:layout_marginTop="0dp">
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    app:cardCornerRadius="93dp"
+                    app:cardCornerRadius="91dp"
                     app:cardElevation="0dp"
                     app:cardBackgroundColor="#00000000">
 
@@ -66,37 +67,37 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="16dp"
-                android:textColor="@color/gold_light"
-                android:textSize="34sp" />
+                android:layout_marginTop="26dp"
+                android:textColor="#FBF7EE"
+                android:textSize="31sp" />
 
             <TextView
                 android:id="@+id/sheikh_years"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+                android:layout_marginTop="2dp"
+                android:textColor="#E9E4D5"
+                android:textSize="12.5sp" />
 
             <LinearLayout
                 android:id="@+id/sheikh_sections"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="56dp"
                 android:orientation="vertical" />
         </LinearLayout>
     </ScrollView>
 
     <ImageView
         android:id="@+id/sheikh_back"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="37dp"
+        android:layout_height="37dp"
         android:layout_gravity="right|top"
-        android:layout_marginTop="24dp"
-        android:layout_marginRight="18dp"
+        android:layout_marginTop="46dp"
+        android:layout_marginRight="19dp"
         android:background="@drawable/circle_glass"
-        android:padding="9dp"
+        android:padding="10dp"
             android:src="@drawable/ic_back"
             android:contentDescription="رجوع"  />
 </FrameLayout>
