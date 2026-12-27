@@ -38,6 +38,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    androidResources {
+        // الصوت لازم يتخزّن غير مضغوط عشان MediaPlayer يقراه من assets بـopenFd
+        noCompress += listOf("m4a", "mp3", "mp4")
+    }
     buildFeatures { viewBinding = true }
     testOptions { unitTests { isIncludeAndroidResources = true } }
 }

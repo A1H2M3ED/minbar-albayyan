@@ -46,8 +46,17 @@ class SermonPlayerActivity : Activity() {
         if (hasAudio) {
             try {
                 val mp = android.media.MediaPlayer()
-                assets.openFd(asset).use { fd ->
-                    mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                try {
+                    assets.openFd(asset).use { fd ->
+                        mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                    }
+                } catch (e: Exception) {
+                    // لو الـasset مضغوط، ننسخه لكاش وندرجه من المسار
+                    val tmp = java.io.File(cacheDir, "p$index.m4a")
+                    if (!tmp.exists()) {
+                        assets.open(asset).use { i -> tmp.outputStream().use { o -> i.copyTo(o) } }
+                    }
+                    mp.setDataSource(tmp.absolutePath)
                 }
                 mp.prepare()
                 player = mp
