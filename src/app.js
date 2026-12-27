@@ -146,18 +146,26 @@
 
   /* ---------- تنقّل ---------- */
   const stack = ['vSplash'];
-  function show(id, noStack) {
+  function show(id, noStack, dir) {
     if (!noStack) { try { history.pushState({ v: id }, ''); } catch (e) {} }
-    $$('.view').forEach(v => v.classList.remove('on'));
+    const cur = document.querySelector('.view.on');
+    if (cur && cur.id !== id) {                 // الشاشة الحالية تخرج بتلاشي وانسحاب بسيط
+      cur.classList.remove('on');
+      cur.classList.add('out');
+      if (dir === 'back') cur.classList.add('back');
+      const c = cur;
+      setTimeout(function () { c.classList.remove('out', 'back'); }, 440);
+    }
     const v = document.getElementById(id);
     void v.offsetWidth; v.classList.add('on');
     if (!noStack && stack[stack.length - 1] !== id) stack.push(id);
     $('#menu').classList.remove('on'); $('#scrim').classList.remove('on');
     window.scrollTo(0, 0);
+    const vh = v.querySelector('.vhead'); if (vh) vh.classList.remove('hid');
   }
   function back() {
     stack.pop();
-    show(stack[stack.length - 1] || 'vHome', true);
+    show(stack[stack.length - 1] || 'vHome', true, 'back');
   }
 
   /* زرار الرجوع في الأندرويد + زرار المتصفح */
@@ -375,11 +383,8 @@
     });
   });
   $('#startBtn').onclick = function () {
-    const s = $('#vSplash'); if (s.__leaving) return; s.__leaving = 1;
-    stack.length = 0;
-    s.classList.add('leave');                    // السبلاش يخرج بتلاشي وانسحاب خفيف
-    setTimeout(function () { show('vHome'); }, 100);   // والرئيسية تدخل بانتقال vin المعتمد
-    setTimeout(function () { s.classList.remove('leave', 'on'); }, 540);
+    if (window.__started) return; window.__started = 1;
+    stack.length = 0; show('vHome');             // crossfade ٠.٤ث زي الفيديو المعتمد
   };
   function renderSearch(q) {
     const box = $('#rowsSearch'); box.innerHTML = '';
@@ -432,9 +437,54 @@
   }
   initFlip();
 
+  /* ---------- شريط تقدّم السكرول + هيدر يختفي مع السكرول ---------- */
+  (function initScrollFX() {
+    [['rowsList', 'vList'], ['rowsSermSheikhs', 'vSermSheikhs'], ['sermRows', 'vSermList']].forEach(function (p) {
+      const box = document.getElementById(p[0]), view = document.getElementById(p[1]);
+      if (!box || !view || view.querySelector('.pbar')) return;
+      const bar = document.createElement('div'); bar.className = 'pbar';
+      const inner = document.createElement('i'); bar.appendChild(inner); view.appendChild(bar);
+      const upd = function () {
+        const max = box.scrollHeight - box.clientHeight;
+        inner.style.width = (max > 4 ? Math.min(100, box.scrollTop / max * 100) : 0).toFixed(1) + '%';
+      };
+      box.addEventListener('scroll', upd, { passive: true }); upd();
+    });
+    const sb = document.getElementById('sbody'), vh = document.querySelector('#vSheikh .vhead');
+    if (sb && vh) {
+      let last = 0;
+      sb.addEventListener('scroll', function () {
+        const y = sb.scrollTop;
+        if (y > last + 3 && y > 24) vh.classList.add('hid');
+        else if (y < last - 3) vh.classList.remove('hid');
+        last = y;
+      }, { passive: true });
+    }
+  })();
+
   /* ---------- وضع التسجيل: تنقّل تلقائي للمقارنة مع الفيديو ---------- */
+  /* خط زمني مرن للتسجيل: ?steps=1:start,5:vHome,9:vList,12:scroll:rowsList:420 */
+  const STEPS = new URLSearchParams(location.search).get('steps');
+  if (STEPS) {
+    STEPS.split(',').forEach(function (s) {
+      const p = s.split(':'), t = parseFloat(p[0]) * 1000, a = p[1];
+      setTimeout(function () {
+        if (a === 'start') { const b = $('#startBtn'); if (b) b.click(); }
+        else if (a === 'back') stepBack();
+        else if (a === 'menu') { $('#menu').classList.add('on'); $('#scrim').classList.add('on'); }
+        else if (a === 'closemenu') { $('#menu').classList.remove('on'); $('#scrim').classList.remove('on'); }
+        else if (a === 'sheikh') openSheikh(parseInt(p[2] || '0', 10));
+        else if (a === 'sermsheikh') show('vSermSheikhs');
+        else if (a === 'sermlist') openSermList(C.sheikhs[parseInt(p[2] || '0', 10)].n);
+        else if (a === 'sermon') openSermon(C.sermons[C.sheikhs[0].n][parseInt(p[2] || '0', 10)]);
+        else if (a === 'scroll') { const b = document.getElementById(p[2]); if (b) b.scrollTo({ top: parseInt(p[3] || '0', 10), behavior: 'smooth' }); }
+        else show(a);
+      }, t);
+    });
+  }
+
   const STARTAT = new URLSearchParams(location.search).get('start');
-  if (new URLSearchParams(location.search).get('demo')) {
+  if (new URLSearchParams(location.search).get('demo') && !STEPS) {
     let steps = [[0.2,'vHome'],[7.6,'vList'],[9.6,'sheikh'],[11.4,'hwback'],[12.2,'hwback'],[13.0,'menu'],[14.2,'vSaved'],[15.6,'vHome']];
     if (STARTAT) {                     // تسجيل: نبدأ من السبلاش ونضغط «ابدأ» بنفسنا
       const s0 = parseFloat(STARTAT) || 5;

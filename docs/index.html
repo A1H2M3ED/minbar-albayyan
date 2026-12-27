@@ -13,10 +13,14 @@
   @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/NotoNaskhArabic-Regular.ttf');font-display:block}
   html,body{height:100%;margin:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
   #stage{position:fixed;inset:0;overflow:hidden}
-  .view{position:absolute;inset:0;display:none;opacity:1}
-  .view:not(.on){display:none!important}
-  .view.on{display:block;animation:vin .5s cubic-bezier(.22,.61,.36,1) both}
+  .view{position:absolute;inset:0;display:none;opacity:1;will-change:opacity,transform}
+  .view:not(.on):not(.out){display:none!important}
+  .view.on{display:block;z-index:7;animation:vin .4s cubic-bezier(.22,.61,.36,1) both}
+  .view.out{display:block!important;z-index:6;pointer-events:none;animation:voutF .4s cubic-bezier(.22,.61,.36,1) both}
+  .view.out.back{animation:voutB .4s cubic-bezier(.22,.61,.36,1) both}
   @keyframes vin{from{opacity:0;transform:scale(1.045) translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes voutF{from{opacity:1;transform:none}to{opacity:0;transform:scale(.965) translateY(-10px)}}
+  @keyframes voutB{from{opacity:1;transform:none}to{opacity:0;transform:scale(.965) translateY(10px)}}
   .big,.srow{opacity:1!important;transform:none!important}
   #vList .rows{overflow-y:auto;overflow-x:hidden;perspective:1000px;-webkit-overflow-scrolling:touch}
   .row2,.srow,.big{cursor:pointer}
@@ -76,6 +80,7 @@
 
   <div class="view" id="vList">
     <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">سيرة المشايخ</div><div style="width:36px"></div></div>
+    <div class="lsub">ثمانية من أهل العلم · سير ودروس صوتية</div>
     <div class="rows" id="rowsList"></div>
   </div>
 

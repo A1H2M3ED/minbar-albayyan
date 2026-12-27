@@ -845,3 +845,33 @@ body{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a
 #vSplash .logo img{width:92%;height:92%;margin:4%;border-radius:50%;display:block;object-fit:contain}
 #vSplash.leave{display:flex!important;pointer-events:none;animation:vout .28s cubic-bezier(.4,0,.2,1) both}
 @keyframes vout{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.03) translateY(-6px)}}
+
+/* ===== حركة مطابقة للفيديو المعتمد (٥٦ث) ===== */
+/* شريط تقدّم السكرول */
+.pbar{position:absolute;left:16px;right:16px;top:82px;height:2px;border-radius:2px;z-index:6;
+  background:rgba(255,255,255,.09);overflow:hidden;pointer-events:none}
+.pbar i{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,rgba(246,220,164,.55),rgba(246,220,164,.95));transition:width .12s linear}
+/* الهيدر يختفي مع السكرول لتحت ويرجع مع الطلوع */
+#vSheikh .vhead{transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .28s ease}
+#vSheikh .vhead.hid{transform:translateY(-115%);opacity:0}
+/* القايمة ⋮ تفتح من مكان الزرار */
+#menu{transform-origin:calc(100% - 30px) -4px}
+#menu.on{animation:menuIn .22s cubic-bezier(.22,.61,.36,1) both}
+@keyframes menuIn{from{opacity:0;transform:scale(.92) translateY(-8px)}to{opacity:1;transform:none}}
+/* دخول عناصر السبلاش بالتدريج زي مقدمة الفيديو */
+@keyframes sIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#vSplash .topline{animation:sIn .55s cubic-bezier(.22,.61,.36,1) .05s both}
+#vSplash h1{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .16s both}
+#vSplash .logo{animation:sIn .7s cubic-bezier(.22,.61,.36,1) .30s both}
+#vSplash .dev{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .52s both}
+#vSplash .desc{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .62s both}
+#vSplash .start{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .74s both}
+#vSplash h1{animation-name:sInX}
+@keyframes sInX{from{opacity:0;transform:translateY(14px) scaleX(.77) scaleY(.985)}to{opacity:1;transform:scaleX(.77)}}
+
+/* صفوف القوايم أطول شوية زي الفيديو، فالقايمة بتسكرول وشريط التقدّم بيبان */
+#vList .row2,#vSermSheikhs .row2,#vSermList .row2{min-height:100px}
+#vList .row2 .av,#vSermSheikhs .row2 .av{width:58px;height:58px}
+
+#vList .lsub{position:absolute;top:100px;left:0;right:0;text-align:center;font-size:12px;color:#9db4aa;z-index:5;letter-spacing:.2px}
