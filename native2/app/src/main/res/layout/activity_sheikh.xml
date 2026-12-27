@@ -59,6 +59,7 @@
                 </androidx.cardview.widget.CardView>
 
                 <View
+                    android:id="@+id/sheikh_ring"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/ring_gold" />

@@ -66,6 +66,12 @@ class SheikhActivity : Activity() {
         photo?.scaleY = 0.8f
         photo?.animate()?.alpha(1f)?.scaleX(1f)?.scaleY(1f)?.setDuration(420L)?.start()
 
+        // حركة ٨: الحلقة الذهبية بتلف مرة وتظهر مع الدايرة
+        val ring = findViewById<View>(R.id.sheikh_ring)
+        ring?.alpha = 0f
+        ring?.rotation = -60f
+        ring?.animate()?.alpha(1f)?.rotation(0f)?.setDuration(720L)?.start()
+
         val container = findViewById<LinearLayout>(R.id.sheikh_sections)
         var idx = 0
         sectionTitles.forEach { (key, title) ->
