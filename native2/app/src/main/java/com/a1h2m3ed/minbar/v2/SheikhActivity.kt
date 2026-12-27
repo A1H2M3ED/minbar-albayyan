@@ -113,4 +113,9 @@ class SheikhActivity : Activity() {
         card.addView(content)
         return card
     }
+
+    override fun onResume() {
+        super.onResume()
+        BeamView.play(this)
+    }
 }

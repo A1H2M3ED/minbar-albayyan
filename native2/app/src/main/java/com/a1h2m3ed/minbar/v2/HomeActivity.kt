@@ -99,4 +99,9 @@ class HomeActivity : Activity() {
                 .start()
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        BeamView.play(this)
+    }
 }
