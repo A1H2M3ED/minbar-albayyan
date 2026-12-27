@@ -4,6 +4,12 @@
   const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
   const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
   const MB = d => AR(Math.max(1, Math.round((d || 0) * 0.469)));
+  let toastT = null;
+  function toast(msg) {
+    const t = document.getElementById('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
   const LS = 'minbar.content';
   const REMOTE = window.MINBAR_REMOTE || '';
 
@@ -310,26 +316,129 @@
       shn(d, 122, 0.24, 8.4, 10);
       d.querySelector('.si').onclick = ev => { ev.stopPropagation(); openSermon(o); };
       d.querySelector('.st').onclick = ev => { ev.stopPropagation(); openSermon(o); };
-      d.querySelector('.dl').onclick = ev => { ev.stopPropagation(); download(o, ev.currentTarget); };
+      const dlEl = d.querySelector('.dl');
+      dlPaint(dlEl, 'idle');
+      dlEl.onclick = ev => { ev.stopPropagation(); download(o, dlEl); };
+      cachedGet(o.audio).then(function (hit) { if (hit) dlPaint(dlEl, 'done'); });
       box.appendChild(d);
     });
     show('vSermList');
   }
 
-  /* ---------- تنزيل (تجريبي) ---------- */
-  function download(o, dlEl) {
-    if (dlEl.dataset.done) { toast('متنزلة بالفعل'); return; }
-    const pct = document.createElement('div'); pct.className = 'pct'; pct.textContent = '٠٪';
-    dlEl.appendChild(pct);
-    let p = 0;
-    const t = setInterval(function () {
-      p += 12 + Math.random() * 14;
-      if (p >= 100) {
-        clearInterval(t); dlEl.classList.add('done'); pct.remove();
-        dlEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.4 4.4L19 6.6" stroke="#a9e6bd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        dlEl.dataset.done = '1'; toast('تم التنزيل · تشتغل بدون إنترنت');
-      } else pct.textContent = AR(Math.round(p)) + '٪';
-    }, 220);
+  /* ---------- التنزيل (بإرادة المستخدم فقط) ---------- */
+  const ACACHE = 'minbar-audio-v1';
+  const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  const OK_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.4 4.4L19 6.6" stroke="#a9e6bd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DEL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9 7V5h6v2M8 7l1 12h6l1-12" stroke="#f0b9b9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* تخزين دائم جوّه التطبيق (IndexedDB) — مش كاش النظام، بيفضل بعد إغلاق التطبيق */
+  const DB_NAME = 'minbar-dl', DB_VER = 1, STORE = 'audio';
+  let dbP = null;
+  function db() {
+    if (dbP) return dbP;
+    dbP = new Promise(function (res, rej) {
+      if (!window.indexedDB) { rej(new Error('no idb')); return; }
+      const r = indexedDB.open(DB_NAME, DB_VER);
+      r.onupgradeneeded = function () { const d = r.result; if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: 'url' }); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+    return dbP;
+  }
+  function idbPut(rec) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        const tx = d.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(rec);
+        tx.oncomplete = res; tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
+  function idbGet(url) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        const rq = d.transaction(STORE, 'readonly').objectStore(STORE).get(url);
+        rq.onsuccess = function () { res(rq.result || null); };
+        rq.onerror = function () { rej(rq.error); };
+      });
+    }).catch(function () { return null; });
+  }
+  function idbDel(url) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        const tx = d.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).delete(url);
+        tx.oncomplete = res; tx.onerror = function () { rej(tx.error); };
+      });
+    }).catch(function () {});
+  }
+  function idbAll() {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        const rq = d.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+        rq.onsuccess = function () { res(rq.result || []); };
+        rq.onerror = function () { rej(rq.error); };
+      });
+    }).catch(function () { return []; });
+  }
+  function cachedGet(url) { return idbGet(url); }
+  function cachedDel(url) { return idbDel(url); }
+
+  /* يرسم حالة زرار التنزيل: idle / busy / done */
+  function dlPaint(el, st, pct) {
+    if (!el) return;
+    el.dataset.st = st;
+    el.classList.toggle('done', st === 'done');
+    el.classList.toggle('busy', st === 'busy');
+    const old = el.querySelector('.pct'); if (old) old.remove();
+    if (st === 'busy') {
+      el.innerHTML = DL_ICON;
+      const p = document.createElement('div'); p.className = 'pct'; p.textContent = AR(pct || 0) + '٪'; el.appendChild(p);
+    } else if (st === 'done') {
+      el.innerHTML = OK_ICON;
+      el.title = 'متنزلة · اضغط للمسح';
+    } else {
+      el.innerHTML = DL_ICON;
+      el.title = 'تنزيل الخطبة';
+    }
+  }
+
+  /* التنزيل الحقيقي: fetch + تقدم + تخزين في الكاش للعمل بدون إنترنت */
+  function download(o, el) {
+    if (!o || !o.audio) { toast('الملف غير متاح'); return; }
+    if (el.dataset.st === 'done') {
+      cachedDel(o.audio).then(function () {
+        dlPaint(el, 'idle');
+        if (curSermon && curSermon.audio === o.audio) syncOffChip();
+        toast('اتمسحت من التنزيلات');
+      });
+      return;
+    }
+    if (el.dataset.st === 'busy') return;
+    dlPaint(el, 'busy', 0);
+    fetch(o.audio, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      const total = +(r.headers.get('content-length') || 0);
+      if (!r.body || !total) return r.blob().then(b => { dlPaint(el, 'busy', 90); return b; });
+      const reader = r.body.getReader(); let got = 0; const chunks = [];
+      return (function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) return new Blob(chunks, { type: 'audio/mpeg' });
+          chunks.push(res.value); got += res.value.length;
+          dlPaint(el, 'busy', Math.min(99, Math.round(got / total * 100)));
+          return pump();
+        });
+      })();
+    }).then(function (blob) {
+      return idbPut({ url: o.audio, blob: blob, size: blob.size, at: Date.now() });
+    }).then(function () {
+      dlPaint(el, 'done');
+      if (curSermon && curSermon.audio === o.audio) syncOffChip();
+      toast('اتنزّلت · تشتغل بدون إنترنت');
+    }).catch(function () {
+      dlPaint(el, 'idle');
+      toast('التنزيل فشل — اتأكد من النت');
+    });
   }
 
   /* ---------- المشغّل ---------- */
@@ -342,11 +451,44 @@
     $('#sSub').textContent = curSermList + ' · ' + AR(o.d) + ' دقيقة';
     $('#offChip').textContent = 'متنزلة · ' + MB(o.d) + ' ميجا · تشتغل بدون إنترنت';
     $('#stextIn').innerHTML = String(o.text || '').split('\n').filter(Boolean).map(p => '<p class="seg">' + p + '</p>').join('');
-    au.src = o.audio || '';
+    au.pause();
+    au.removeAttribute('src'); au.load();
+    au.preload = 'none';
+    syncOffChip();
     $('#ptot').textContent = fmt((o.d || 0) * 60);
     paint(0, (o.d || 0) * 60);
     show('vSermon');
   }
+  /* الشريحة «متنزلة» تظهر فقط لو الخطبة متنزلة فعلاً */
+  function syncOffChip() {
+    const chip = $('#offChip'); if (!chip) return;
+    if (!curSermon || !curSermon.audio) { chip.style.display = 'none'; return; }
+    cachedGet(curSermon.audio).then(function (r) {
+      if (r) { chip.style.display = ''; chip.textContent = 'متنزلة · ' + MB(curSermon.d) + ' ميجا · تشتغل بدون إنترنت'; }
+      else chip.style.display = 'none';
+    });
+  }
+
+  /* التشغيل: من الكاش لو متنزلة، وإلا بث من الشبكة على طول — بدون أي تنزيل تلقائي */
+  let playBusy = false;
+  function playSermon() {
+    if (!curSermon || playBusy) return;
+    const url = curSermon.audio;
+    if (!url) { toast('الصوت غير متاح'); return; }
+    if (au.src && au.getAttribute('data-url') === url) { au.play().catch(function () {}); return; }
+    playBusy = true;
+    cachedGet(url).then(function (hit) {
+      playBusy = false;
+      if (hit && hit.blob) {
+        au.src = URL.createObjectURL(hit.blob); au.setAttribute('data-url', url);
+        return au.play();
+      }
+      if (navigator.onLine === false) { toast('محتاج نت للتشغيل، أو نزّل الخطبة الأول'); return; }
+      au.src = url; au.setAttribute('data-url', url);
+      return au.play().catch(function () { toast('محتاج نت للتشغيل، أو نزّل الخطبة الأول'); });
+    }).catch(function () { playBusy = false; toast('محتاج نت للتشغيل، أو نزّل الخطبة الأول'); });
+  }
+
   function paint(pos, dur) {
     const f = dur ? Math.min(1, pos / dur) : 0;
     $('#pfill').style.width = (f * 100).toFixed(2) + '%';
@@ -360,7 +502,7 @@
   au.addEventListener('play', () => { $('#pbPlay').textContent = '❚❚'; });
   au.addEventListener('pause', () => { $('#pbPlay').textContent = '▶'; });
   $('#pbPlay').onclick = function () {
-    if (au.paused) au.play().catch(() => toast('الصوت التجريبي غير متاح')); else au.pause();
+    if (!au.src || au.paused) playSermon(); else au.pause();
   };
   $('#pbBack').onclick = () => { au.currentTime = Math.max(0, au.currentTime - 15); };
   $('#pbFwd').onclick = () => { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 15); };
