@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layoutDirection="rtl"
     android:background="@drawable/bg_stage"
     android:fillViewport="true">
 
@@ -23,7 +24,7 @@
                 android:layout_gravity="center"
                 android:text="منبر البيان"
                 android:textColor="@color/gold"
-                android:textSize="26sp" />
+                android:textSize="30sp" />
 
             <ImageView
                 android:layout_width="36dp"
