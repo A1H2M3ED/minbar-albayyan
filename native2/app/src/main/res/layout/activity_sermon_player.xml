@@ -15,8 +15,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="19dp"
-            android:paddingRight="19dp"
+            android:paddingLeft="30dp"
+            android:paddingRight="30dp"
             android:paddingBottom="28dp">
 
             <FrameLayout
@@ -156,9 +156,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:lineSpacingExtra="7dp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
                 android:textColor="#D9E4DE"
-                android:textSize="14sp" />
+                android:textSize="13.5sp" />
         </LinearLayout>
     </ScrollView>
 

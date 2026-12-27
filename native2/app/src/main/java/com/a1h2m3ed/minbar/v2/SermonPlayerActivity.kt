@@ -34,6 +34,33 @@ class SermonPlayerActivity : Activity() {
         findViewById<TextView>(R.id.player_meta)?.text = sheikh.substringAfterLast(" ") + " · " + ar(s.optInt("d").toString()) + " دقيقة"
         findViewById<TextView>(R.id.player_chip)?.text =
             "✓ متنزلة · " + s.optString("size") + " ميجا · تشتغل بدون إنترنت"
-        findViewById<TextView>(R.id.player_text)?.text = s.optString("text").replace("\n", "\n\n")
+        val body = findViewById<TextView>(R.id.player_text)
+        val raw = s.optString("text")
+        body?.text = raw
+        body?.let { startKaraoke(it, raw, s.optInt("d", 42)) }
+    }
+
+    /** تتبّع الكلمة اللي بتتنطق — التوقيت تقديري (مفيش word timings ولا صوت مرفق). */
+    private fun startKaraoke(tv: TextView, text: String, minutes: Int) {
+        val ranges = Regex("\\S+").findAll(text).map { intArrayOf(it.range.first, it.range.last + 1) }.toList()
+        if (ranges.isEmpty()) return
+        val totalMs = minutes.coerceAtLeast(1) * 60_000L
+        val weights = ranges.map { it[1] - it[0] + 2 }
+        val totalW = weights.sum().toFloat()
+        var idx = 0
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        val step = object : Runnable {
+            override fun run() {
+                if (isFinishing || isDestroyed) return
+                val sp = android.text.SpannableString(text)
+                val w = ranges[idx]
+                sp.setSpan(WordHighlight(), w[0], w[1], android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                tv.text = sp
+                val delay = (totalMs * weights[idx] / totalW).coerceAtLeast(120L)
+                idx = (idx + 1) % ranges.size
+                handler.postDelayed(this, delay)
+            }
+        }
+        handler.postDelayed(step, 500)
     }
 }
