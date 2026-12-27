@@ -149,7 +149,7 @@
                     android:layout_height="wrap_content"
                     android:text="سيرة المشايخ"
                     android:textColor="#F6F1E2"
-                    android:textSize="26sp" />
+                    android:textSize="25sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -206,7 +206,7 @@
                     android:layout_height="wrap_content"
                     android:text="الخطب"
                     android:textColor="#F6F1E2"
-                    android:textSize="26sp" />
+                    android:textSize="25sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -292,7 +292,7 @@
         <LinearLayout style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_person" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
-                <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="26sp" android:text="أحمد محمد سلام" />
+                <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="25sp" android:text="أحمد محمد سلام" />
                 <TextView style="@style/MenuSub" android:textColor="#ADC6BC" android:text="صاحب التطبيق" />
             </LinearLayout>
         </LinearLayout>
