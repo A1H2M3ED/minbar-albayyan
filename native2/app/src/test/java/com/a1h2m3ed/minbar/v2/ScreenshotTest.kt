@@ -18,6 +18,7 @@ import java.io.File
 class ScreenshotTest {
 
     private fun capture(name: String, clazz: Class<out Activity>) {
+        Ticker.instant = true
         val activity = Robolectric.buildActivity(clazz).setup().get()
         val view: View = activity.window.decorView
         view.measure(
@@ -35,6 +36,7 @@ class ScreenshotTest {
     @Test fun splash() = capture("01-splash", SplashActivity::class.java)
     @Test fun home() = capture("02-home", HomeActivity::class.java)
     @Test fun homeMenu() {
+        Ticker.instant = true
         val a = Robolectric.buildActivity(HomeActivity::class.java).setup().get()
         a.findViewById<View>(R.id.home_menu_btn)?.performClick()
         val view = a.window.decorView
@@ -45,6 +47,7 @@ class ScreenshotTest {
         val out = File("build/screenshots").apply { mkdirs() }
         File(out, "03-home-menu.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+    @Test fun search() = capture("13-search", SearchActivity::class.java)
     @Test fun sheikhs() = capture("04-sheikhs-list", SheikhsActivity::class.java)
     @Test fun sheikh() = capture("05-sheikh-sharaawi", SheikhActivity::class.java)
     @Test fun sermonsChooser() = capture("10-sermons-chooser", SermonsSheikhsActivity::class.java)

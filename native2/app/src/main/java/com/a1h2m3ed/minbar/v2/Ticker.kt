@@ -9,7 +9,11 @@ import kotlin.math.min
  * عشان الحركة تشتغل حتى لو "مدة حركة الرسوم" في إعدادات الجهاز على صفر.
  */
 object Ticker {
+    /** لما تكون true (زي وقت تصوير الشاشات) الحركة بتتخطى والقيمة النهائية بتتحط فورًا. */
+    var instant = false
+
     fun run(durationMs: Long, delayMs: Long = 0L, onUpdate: (Float) -> Unit, onEnd: (() -> Unit)? = null) {
+        if (instant) { onUpdate(1f); onEnd?.invoke(); return }
         val start = SystemClock.uptimeMillis() + delayMs
         val c = Choreographer.getInstance()
         val cb = object : Choreographer.FrameCallback {
