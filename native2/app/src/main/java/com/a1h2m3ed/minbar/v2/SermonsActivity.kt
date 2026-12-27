@@ -71,7 +71,7 @@ class SermonsActivity : Activity() {
                 includeFontPadding = false
             })
             texts.addView(TextView(this).apply {
-                text = s.optInt("d") + " دقيقة · " + s.optString("size") + " ميجا"
+                text = s.optString("d") + " دقيقة · " + s.optString("size") + " ميجا"
                 typeface = kufi
                 setTextColor(0xFFB6C9C1.toInt())
                 textSize = 12f
