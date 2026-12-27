@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d2017">
+<meta name="color-scheme" content="dark">
+<meta name="msapplication-navbutton-color" content="#0d2017">
+<style>html,body{background:#0d2017;margin:0;min-height:100%}#stage{background:#0d2017}</style>
 <title>منبر البيان</title>
 <link rel="stylesheet" href="app.css">
 <style>
@@ -163,6 +167,11 @@
     <div class="rows" id="credRows"></div>
   </div>
 
+  <div class="view" id="vSources">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">مصادر السير</div><div style="width:36px"></div></div>
+    <div class="rows" id="srcRows"></div>
+  </div>
+
   <div id="scrim"></div>
   <div id="menu" class="glass">
     <div class="mi" data-go="vSaved"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-4-5 4V4z" stroke="#eef6ec" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><b>المحفوظات</b><i>متابعة من حيث توقفت</i></div></div>
@@ -282,4 +291,30 @@
   .spd{color:#eef6ec}
   .pdot{background:#eef6ec;box-shadow:0 0 10px rgba(238,246,236,.55)}
   .arw2{opacity:.85}
+</style>
+<style>
+  /* ===== v24: سلاسة ===== */
+  .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  #menu{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .blob{filter:none!important}
+  .csh{filter:none!important}
+  .view{will-change:auto;contain:paint}
+  .view.on,.view.out{will-change:opacity,transform}
+  #menu{contain:paint}
+  .view.on.bin{animation:vin .38s linear both}
+  .view.out.back{animation:voutB .30s linear both}
+  #menu{transition:opacity .22s ease,transform .22s cubic-bezier(.22,.61,.36,1)}
+</style>
+<style>
+  /* ===== مصادر السير ===== */
+  .srcbox{margin:16px 0 6px;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.045);
+    border:1px solid rgba(238,246,236,.18)}
+  .srcbox>summary{list-style:none;cursor:pointer;padding:12px 0;font-family:'Noto Kufi Arabic',sans-serif;
+    font-size:12px;color:#e3cc8c;display:flex;align-items:center;gap:6px}
+  .srcbox>summary::-webkit-details-marker{display:none}
+  .srcbox>summary::after{content:'›';margin-right:auto;font-size:15px;color:#9fb6ad}
+  .srcbox[open]>summary::after{transform:rotate(90deg)}
+  .srcbox a{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;line-height:1.8;
+    color:#b9c9c0;text-decoration:none;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+  #vSources .src-name{padding:14px 4px 6px;font-family:'Aref Ruqaa',serif;font-size:17px;color:#f6dca4;text-align:right}
 </style>

@@ -133,7 +133,7 @@
 
   /* ---------- اللمعة ---------- */
   window.__shine = function (t, sel) {
-    const list = document.querySelectorAll(sel);
+    const list = (typeof sel === 'string') ? document.querySelectorAll(sel) : sel;
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
       const cfg = (e.dataset.shine || '115,0.06,7.4,18').split(',');
@@ -154,7 +154,21 @@
       s2.style.opacity = (p < win ? Math.sin(Math.PI * q) : 0).toFixed(3);
     }
   };
-  (function loop() { window.__shine(performance.now() / 1000, '.big, .row2, .srow, .player, .stext, .ayah, .bio'); requestAnimationFrame(loop); })();
+  const SH_SEL = '.big, .row2, .srow, .player, .stext, .ayah, .bio';
+  let __shList = [], __shLast = 0;
+  window.__shRefresh = function () {
+    const all = document.querySelectorAll(SH_SEL), out = [];
+    for (let i = 0; i < all.length; i++) if (all[i].offsetParent !== null) out.push(all[i]);
+    __shList = out;
+  };
+  (function loop() {
+    requestAnimationFrame(loop);
+    const now = performance.now();
+    if (now - __shLast < 33) return;
+    __shLast = now;
+    if (document.hidden) return;
+    window.__shine(now / 1000, __shList);
+  })();
 
   function shn(el, ang, op, per, wid) { el.dataset.shine = [ang, op, per, wid || 11].join(','); return el; }
 
@@ -171,11 +185,15 @@
       setTimeout(function () { c.classList.remove('out', 'back'); }, 440);
     }
     const v = document.getElementById(id);
-    void v.offsetWidth; v.classList.add('on');
+    void v.offsetWidth;
+    if (dir === 'back') v.classList.add('bin'); else v.classList.remove('bin');
+    v.classList.add('on');
     if (!noStack && stack[stack.length - 1] !== id) stack.push(id);
     $('#menu').classList.remove('on'); $('#scrim').classList.remove('on');
+    if (id === 'vSources') renderSources();
     window.scrollTo(0, 0);
     const vh = v.querySelector('.vhead'); if (vh) vh.classList.remove('hid');
+    if (window.__shRefresh) setTimeout(window.__shRefresh, 320);
   }
   function back() {
     stack.pop();
@@ -189,6 +207,7 @@
     return false;
   }
   window.addEventListener('popstate', function () { stepBack(); });
+  window.appBack = function () { return stepBack(); };
   (function wireBack() {
     const Cap = window.Capacitor;
     const App = Cap && Cap.Plugins && Cap.Plugins.App;
@@ -265,6 +284,15 @@
       + '<div style="font-size:11.5px;line-height:2;color:#b6c9c1;text-align:right">الإصدار: ' + AR((C.version || 1)) + '<br>المطور: A1H2M3ED</div>'
       + '<div style="font-size:11.5px;line-height:1.9;color:#9fb6ad;text-align:right;margin-top:8px">محتوى السير والخطب للقراءة والاستماع، ويعمل بدون إنترنت</div>';
     CR.appendChild(info);
+    const bioSrc = srcAll();
+    if (bioSrc.length) {
+      const srow = document.createElement('div');
+      srow.className = 'row2 glass'; srow.style.cursor = 'pointer';
+      srow.onclick = function () { show('vSources'); };
+      srow.innerHTML = '<div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 4h9l5 5v11H5z" stroke="#eef6ec" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10h8M8 14h8" stroke="#eef6ec" stroke-width="1.7" stroke-linecap="round"/></svg></div>'
+        + '<div class="rt" style="text-align:right"><b style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:13px">مصادر السير</b><i>' + AR(bioSrc.length) + ' مصدر</i></div>';
+      CR.appendChild(srow);
+    }
     const sub = document.createElement('div');
     sub.style.cssText = 'padding:16px 4px 8px;font-family:\'Noto Kufi Arabic\',sans-serif;font-size:12px;color:#f6dca4;text-align:right';
     sub.textContent = 'مصادر الصور والرخص';
@@ -277,6 +305,26 @@
     });
   }
 
+  /* ---------- مصادر السير ---------- */
+  function srcAll() { const a = (C && Array.isArray(C.sources)) ? C.sources : []; return a.filter(function (x) { return x && x.u; }); }
+  function srcFor(name) { return srcAll().filter(function (x) { return !x.n || x.n === name || x.n === '*'; }); }
+  function renderSources() {
+    const box = $('#srcRows'); if (!box) return; box.innerHTML = '';
+    const all = srcAll(); if (!all.length) return;
+    let last = null;
+    all.forEach(function (x) {
+      if (x.n && x.n !== last && x.n !== '*') {
+        last = x.n;
+        const h = document.createElement('div'); h.className = 'src-name'; h.textContent = x.n; box.appendChild(h);
+      }
+      const d = document.createElement('div'); d.className = 'row2 glass'; d.style.padding = '11px 14px';
+      const lnk = document.createElement('a'); lnk.href = x.u; lnk.target = '_blank'; lnk.rel = 'noopener';
+      lnk.style.cssText = 'display:block;width:100%;text-align:right;text-decoration:none;color:inherit';
+      lnk.innerHTML = '<div class="rt" style="text-align:right"><b style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:12.5px;line-height:1.6">' + (x.t || x.u) + '</b><i>' + x.u + '</i></div>';
+      d.appendChild(lnk); box.appendChild(d);
+    });
+  }
+
   /* ---------- صفحة الشيخ ---------- */
   let curSheikh = 0;
   function openSheikh(i) {
@@ -284,12 +332,18 @@
     $('#shName').textContent = s.n;
     const b = $('#sbody');
     b.innerHTML =
-      '<div class="hero">' + (s.img ? '<img src="' + s.img + '" alt="">' : '<div class="heroL">' + (s.letter || '') + '</div>') +
+      '<div class="hero">' + (s.img ? '<img src="' + s.img + '" alt="" decoding="async">' : '<div class="heroL">' + (s.letter || '') + '</div>') +
       '<div class="heroT"><b>' + s.n + '</b><i>' + (s.short || '') + '</i></div></div>' +
       '<div class="bio shine" data-shine="92,0.44,9.2,16,0"><h3>المولد والنشأة</h3><p>' + (s.born || '—') + '</p></div>' +
       '<div class="bio shine" data-shine="124,0.36,9.2,16,0.06"><h3>التعليم والعمل</h3><p>' + (s.edu || '—') + '</p></div>' +
       '<div class="bio shine" data-shine="150,0.40,9.2,16,0.12"><h3>الوفاة</h3><p>' + (s.died || '—') + '</p></div>' +
       '<div class="bio shine" data-shine="100,0.36,10.6,15,0.3"><h3>من آثاره</h3><p>' + (s.works || '—') + '</p></div>';
+    const ssrc = srcFor(s.n);
+    if (ssrc.length) {
+      b.innerHTML += '<details class="srcbox"><summary>المصادر</summary>'
+        + ssrc.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + (x.t || x.u) + '</a>'; }).join('')
+        + '</details>';
+    }
     show('vSheikh');
   }
 
@@ -553,10 +607,18 @@
   $('#searchBtn').onclick = function () { show('vSearch'); renderSearch($('#q').value.trim()); };
   $('#q').addEventListener('input', function () { renderSearch(this.value.trim()); });
 
+  /* تسخين صور المشايخ في الخلفية بعد التحميل */
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      try { (C.sheikhs || []).forEach(function (sh) { if (sh.img) { var im = new Image(); im.decoding = 'async'; im.src = sh.img; if (im.decode) im.decode().catch(function () {}); } }); } catch (e) {}
+    }, 700);
+  });
+
   /* ---------- تشغيل ---------- */
   /* تتابع صفوف القايمة بترتيبها المرئي — ٠.١٠ث للصف الأول و٠.٠٤ث بين كل صف وصف (مقيس من الفيديو) */
   (function(){ document.querySelectorAll('#menu .mi').forEach(function(m, i){ m.style.animationDelay = (0.10 + i * 0.04).toFixed(2) + 's'; }); })();
   renderAll();
+  if (window.__shRefresh) window.__shRefresh();
   ota(false);
 
   /* ---------- تقليب الصفوف وقت السكرول (نفس مواصفات MOTION-FLIP) ---------- */

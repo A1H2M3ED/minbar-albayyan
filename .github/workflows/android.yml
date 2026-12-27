@@ -57,6 +57,9 @@ jobs:
           java -version
           grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
 
+      - name: Patch Android shell (back button + dark background)
+        run: node scripts/android-patch.mjs
+
       - name: Launcher icons
         run: |
           set -e

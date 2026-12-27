@@ -4,5 +4,16 @@
   "webDir": "dist/user",
   "bundledWebRuntime": false,
   "android": { "allowMixedContent": true },
-  "server": { "androidScheme": "https" }
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#0d2017",
+      "launchAutoHide": true,
+      "launchShowDuration": 0,
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false,
+      "androidScaleType": "CENTER_CROP"
+    }
+  }
 }
