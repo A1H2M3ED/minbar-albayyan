@@ -51,12 +51,10 @@ fun HomeScreen(onOpenSheikhs: () -> Unit, onOpenSermons: () -> Unit) {
                 .fillMaxSize()
                 .statusBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 18.dp)
+                .padding(horizontal = 16.dp)
         ) {
-            Spacer(Modifier.height(20.dp))
-
             Enter(delayMs = 60, durationMs = 350, fromY = 14) {
-                Box(Modifier.fillMaxWidth()) {
+                Box(Modifier.fillMaxWidth().height(84.dp)) {
                     Row(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -73,15 +71,17 @@ fun HomeScreen(onOpenSheikhs: () -> Unit, onOpenSermons: () -> Unit) {
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
 
             Enter(delayMs = 120) {
                 Column(
                     Modifier
                         .fillMaxWidth()
+                        .height(226.dp)
                         .glass(RCardXl)
-                        .padding(horizontal = 16.dp, vertical = 18.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                        .padding(horizontal = 16.dp, vertical = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
                     Ornament()
                     Spacer(Modifier.height(14.dp))
@@ -104,12 +104,12 @@ fun HomeScreen(onOpenSheikhs: () -> Unit, onOpenSermons: () -> Unit) {
                 }
             }
 
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
 
             Enter(delayMs = 200) {
                 RowCard(Icons.Filled.Person, "سيرة المشايخ", "ثمانية من علماء الأمة", onOpenSheikhs)
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(14.dp))
             Enter(delayMs = 280) {
                 RowCard(Icons.Filled.PlayArrow, "الخطب", "خواطر ودروس مسموعة", onOpenSermons)
             }
@@ -161,18 +161,19 @@ private fun RowCard(icon: ImageVector, title: String, sub: String, onClick: () -
         Modifier
             .fillMaxWidth()
             .pressedTransform(src)
+            .height(132.dp)
             .glass(RCardLg)
             .clickable(interactionSource = src, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 11.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             Modifier
-                .size(46.dp)
+                .size(56.dp)
                 .background(Brush.verticalGradient(listOf(CreamTop, CreamBottom)), RCard),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, null, tint = TextOnCream, modifier = Modifier.size(22.dp))
+            Icon(icon, null, tint = TextOnCream, modifier = Modifier.size(26.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {

@@ -40,11 +40,12 @@ val Ui = FontFamily(
 )
 val Ruqaa = FontFamily(Font(R.font.aref_ruqaa_700, FontWeight.Bold))
 val Naskh = FontFamily(Font(R.font.noto_naskh_arabic_regular, FontWeight.Normal))
+val Quran = FontFamily(Font(R.font.amiri_quran, FontWeight.Normal))
 
 // type_scale
 val PageTitle = TextStyle(fontFamily = Ruqaa, fontSize = 26.sp, lineHeight = 34.sp, color = GoldAccent)
 val SheikhNamePage = TextStyle(fontFamily = Ruqaa, fontSize = 34.sp, lineHeight = 44.sp, color = GoldLight)
-val AyahHome = TextStyle(fontFamily = Naskh, fontSize = 22.sp, lineHeight = 42.sp, color = GoldLight)
+val AyahHome = TextStyle(fontFamily = Quran, fontSize = 22.sp, lineHeight = 42.sp, color = GoldLight)
 val RowTitle = TextStyle(fontFamily = Ruqaa, fontSize = 19.sp, lineHeight = 26.sp, color = GoldLight)
 val RowSub = TextStyle(fontFamily = Ui, fontSize = 11.5.sp, lineHeight = 17.sp, color = TextMuted)
 val Body = TextStyle(fontFamily = Naskh, fontSize = 13.5.sp, lineHeight = 26.sp, color = TextPrimary)
