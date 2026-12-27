@@ -729,7 +729,7 @@
 #vHome .ayah{min-height:198px;display:flex;flex-direction:column;justify-content:center}
 
 /* ====== مطابقة الواجهة المعتمدة ====== */
-body{background:radial-gradient(120% 90% at 50% 0%, #163a2c 0%, #0a1a13 42%, #030704 100%)
+body{background:linear-gradient(180deg,#0e2319 0%,#11281e 10%,#0a1d14 45%,#061009 72%,#020704 100%)
 #vSplash{background:linear-gradient(180deg,
   #0c2015 0%, #0c2118 6%, #0e2418 15%, #1c2a1b 30%, #162216 45%,
   #0b180f 60%, #101a12 75%, #191e17 90%, #191c15 98%, #191c15 100%)}}
@@ -843,9 +843,9 @@ body{background:radial-gradient(120% 90% at 50% 0%, #163a2c 0%, #0a1a13 42%, #03
 #vSplash .dev{font-family:'Noto Kufi Arabic',sans-serif;letter-spacing:7px;font-size:13px;color:#cbd8d1;margin:0 0 26px}
 #vSplash .desc{font-family:'Noto Kufi Arabic',sans-serif;font-size:12.5px;color:#b2c2ba;line-height:2.05;margin:0;max-width:330px}
 #vSplash .start{margin:auto 0 0;width:214px;height:58px;padding:0;display:flex;align-items:center;justify-content:center;
-  font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:17px;color:#231a08;border-radius:999px;
-  background:linear-gradient(170deg,#f3e2b8 0%,#ddbf7e 55%,#c69b4f 100%);
-  box-shadow:0 12px 30px rgba(198,155,79,.30),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(120,86,30,.25)}
+  font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:17px;color:#d9d0b3;border-radius:999px;
+  background:linear-gradient(170deg,#8a7c50 0%,#6b6140 52%,#4a3f1d 100%);
+  box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -18px 26px rgba(133,126,98,.22)}
 
 #vSplash .logo img{width:92%;height:92%;margin:4%;border-radius:50%;display:block;object-fit:contain}
 #vSplash.leave{display:flex!important;pointer-events:none;animation:vout .28s cubic-bezier(.4,0,.2,1) both}
@@ -868,11 +868,11 @@ body{background:radial-gradient(120% 90% at 50% 0%, #163a2c 0%, #0a1a13 42%, #03
 @keyframes sIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 #vSplash .topline{animation:sIn .55s cubic-bezier(.22,.61,.36,1) .05s both}
 #vSplash h1{animation:sIn .7s cubic-bezier(.22,.61,.36,1) .14s both}
-#vSplash .logo{animation:sInLogo .85s cubic-bezier(.22,.61,.36,1) .30s both}
-@keyframes sInLogo{from{opacity:0;transform:scale(.86) translateY(10px)}60%{opacity:1}to{opacity:1;transform:none}}
-#vSplash .dev{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .52s both}
-#vSplash .desc{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .62s both}
-#vSplash .start{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .74s both}
+#vSplash .logo{transform-origin:top center;animation:logoGrow .24s cubic-bezier(.18,.72,.32,1) .80s both}
+@keyframes logoGrow{from{opacity:0;transform:scale(.44)}12%{opacity:1;transform:scale(.52)}45%{opacity:1;transform:scale(.86)}75%{opacity:1;transform:scale(.96)}to{opacity:1;transform:none}}
+#vSplash .dev{animation:sIn .55s cubic-bezier(.22,.61,.36,1) 1.43s both}
+#vSplash .desc{animation:sIn .55s cubic-bezier(.22,.61,.36,1) 1.52s both}
+#vSplash .start{animation:sIn .55s cubic-bezier(.22,.61,.36,1) 1.64s both}
 #vSplash h1{animation-name:sInX}
 @keyframes sInX{from{opacity:0;transform:translateY(16px) scaleX(.70) scaleY(.96)}to{opacity:1;transform:scaleX(.77)}}
 
@@ -909,3 +909,8 @@ body{background:radial-gradient(120% 90% at 50% 0%, #163a2c 0%, #0a1a13 42%, #03
 #vSermSheikhs.on .rows .row2:nth-child(7),#vSermList.on .rows .row2:nth-child(7){animation-delay:0.30s}
 #vSermSheikhs.on .rows .row2:nth-child(8),#vSermList.on .rows .row2:nth-child(8){animation-delay:0.34s}
 #vSermSheikhs.on .rows .row2:nth-child(9),#vSermList.on .rows .row2:nth-child(9){animation-delay:0.38s}
+
+/* ظهور زرار التلات نقط في هيدر الرئيسية — ٠.١٥ ثانية، النقط مع بعض */
+@keyframes dotsIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#vHome.on .dots{animation:dotsIn .15s cubic-bezier(.2,.7,.3,1) .18s both}
+#vHome.on .dots span{animation:none}
