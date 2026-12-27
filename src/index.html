@@ -214,3 +214,38 @@
   #vSermon .stext{margin:300px 16px 18px;padding:20px 18px 22px;border-radius:22px;font-size:15px;line-height:1.95;color:#dfe9e3}
   #vSermon .stext .seg{margin:0 0 14px}
 </style>
+<style>
+  /* السبلاش: لمعة دهبي على العنوان + سطح لامع على زرار «ابدأ» */
+  #vSplash h1{background:linear-gradient(180deg,#fdf6d2 0%,#f4e2ac 30%,#dcc084 62%,#bf9e5c 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:0 0 20px rgba(246,220,164,.40),0 0 4px rgba(253,246,210,.35)}
+  #vSplash .start{overflow:hidden}
+  #vSplash .start::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.10) 38%,rgba(255,255,255,0) 62%),
+               linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.10) 50%,rgba(255,255,255,0) 100%)}
+  #vSplash .start::after{animation:btnSweep 1.6s cubic-bezier(.3,.6,.4,1) 2.35s 1 forwards,btnSweep 1.6s cubic-bezier(.3,.6,.4,1) 9.4s 1 forwards}
+</style>
+<style>
+  /* زرار «ابدأ»: سطح مصقول — حد فاتح رفيع + sheen علوي + جلو خارجي خفيف */
+  #vSplash .start{border:1px solid rgba(246,224,170,.28);
+    box-shadow:0 14px 28px rgba(0,0,0,.45),0 0 0 1px rgba(246,220,164,.08),0 0 22px rgba(246,220,164,.14),
+      inset 0 1px 0 rgba(255,255,255,.55),inset 0 -18px 26px rgba(133,126,98,.22)}
+  #vSplash .start::before{background:linear-gradient(180deg,rgba(255,248,220,.20) 0%,rgba(255,248,220,.07) 30%,rgba(255,255,255,0) 52%),
+      linear-gradient(90deg,rgba(255,240,200,0) 0%,rgba(255,240,200,.10) 48%,rgba(255,240,200,0) 100%)}
+</style>
+<style>
+  /* صفحة الشيخ: صورة كبيرة من غير كارت + اسم أكبر (مطابقة للفيديو) */
+  #vSheikh .hero{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-align:center;margin:2px 0 18px!important}
+  #vSheikh .hero img{width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:50% 18%;
+    display:block;margin:0 auto;box-shadow:0 0 0 2px rgba(212,168,79,.55),0 18px 40px rgba(0,0,0,.45)}
+  #vSheikh .heroT{margin-top:16px}
+  #vSheikh .heroT b{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:34px;line-height:1.25;color:#f6dca4;display:block}
+  #vSheikh .heroT i{display:block;font-style:normal;font-size:12.5px;color:#b9c9c0;margin-top:9px}
+</style>
+
+<style>
+  /* سطر آية السبلاش: أكبر وأوضح، سطر واحد، نفس المكان */
+  #vSplash .topline{color:#e6eedf;font-size:16px;text-shadow:0 0 10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.5)}
+  #vSplash .topline i{font-size:13px;color:#d8ae62;font-weight:600}
+</style>

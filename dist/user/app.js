@@ -110,9 +110,9 @@
     let i = 0;
     function fit() {
       const wrap = t.parentNode; if (!wrap) return;
-      let s = 13; t.style.fontSize = s + 'px'; r.style.fontSize = '11.5px';
+      let s = 16; t.style.fontSize = s + 'px'; r.style.fontSize = '13px';
       let guard = 0;
-      while (s > 8.5 && (wrap.scrollWidth > wrap.clientWidth + 1) && guard++ < 30) {
+      while (s > 10 && (wrap.scrollWidth > wrap.clientWidth + 1) && guard++ < 30) {
         s -= 0.5; t.style.fontSize = s + 'px'; r.style.fontSize = Math.max(8, s - 1.5) + 'px';
       }
     }
