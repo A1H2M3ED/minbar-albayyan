@@ -80,7 +80,7 @@ class SermonsSheikhsActivity : Activity() {
             })
             texts.addView(TextView(this).apply {
                 val count = root.optJSONObject("sermons")?.optJSONArray(s.optString("n"))?.length() ?: 0
-                text = "$count خطب · ${s.optString("short")}"
+                text = s.optString("short")  // زي الفيديو: الدور والسنين بس، من غير عدد الخطب
                 typeface = kufi
                 setTextColor(0xFFB6C9C1.toInt())
                 textSize = 11.5f

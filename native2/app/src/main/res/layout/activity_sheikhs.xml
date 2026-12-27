@@ -37,7 +37,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="4dp"
-        android:text="ثمانية من أهل العلم — سير ومواقف"
+        android:text="ثمانية من أهل العلم · سير ودروس صوتية"
         android:textColor="@color/text_muted"
         android:textSize="12sp" />
 
