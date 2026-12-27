@@ -8,12 +8,13 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="84dp">
+        android:layout_height="94dp">
 
         <TextView
             android:id="@+id/list_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:layout_gravity="center"
             android:text="سيرة المشايخ"
             android:textColor="@color/title_gold"
@@ -53,7 +54,7 @@
             android:orientation="vertical"
             android:paddingLeft="19dp"
             android:paddingRight="19dp"
-            android:paddingTop="24dp"
+            android:paddingTop="32dp"
             android:paddingBottom="24dp" />
     </ScrollView>
 </LinearLayout>
