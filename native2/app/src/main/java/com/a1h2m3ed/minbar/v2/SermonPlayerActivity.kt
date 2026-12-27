@@ -40,7 +40,7 @@ class SermonPlayerActivity : Activity() {
         body?.let { startKaraoke(it, raw, s.optInt("d", 42)) }
 
         // الصوت من داخل الـAPK (assets/audio/pN.mp3) — بيشتغل بدون إنترنت
-        val asset = "audio/p$index.mp3"
+        val asset = s.optString("audio").ifEmpty { "audio/p" + (index + 1) + ".mp3" }
         val hasAudio = try { assets.open(asset).close(); true } catch (e: Exception) { false }
         val play = findViewById<TextView>(R.id.player_play)
         if (hasAudio) {
