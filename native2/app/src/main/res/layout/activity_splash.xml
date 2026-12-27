@@ -26,6 +26,39 @@
         android:textSize="44sp"
         android:includeFontPadding="false" />
 
+
+    <!-- آية أعلى الشاشة بتظهر وتتغير زي الفيديو -->
+    <TextView
+        android:id="@+id/splash_verse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="42dp"
+        android:layout_marginLeft="26dp"
+        android:layout_marginRight="26dp"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:lineSpacingMultiplier="1.15"
+        android:textColor="#F0DFB4"
+        android:textSize="15sp"
+        android:alpha="0" />
+
+    <!-- لمعة بتعدّي على الشعار -->
+    <FrameLayout
+        android:layout_width="210dp"
+        android:layout_height="210dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="392dp"
+        android:clipChildren="true">
+
+        <View
+            android:id="@+id/splash_gloss"
+            android:layout_width="54dp"
+            android:layout_height="300dp"
+            android:rotation="-18"
+            android:background="@drawable/splash_gloss_band" />
+    </FrameLayout>
+
     <!-- زر «ابدأ» الحقيقي فوق الزر المرسوم (شفاف عشان الشكل يفضل زي الفيديو) -->
     <View
         android:id="@+id/start"
