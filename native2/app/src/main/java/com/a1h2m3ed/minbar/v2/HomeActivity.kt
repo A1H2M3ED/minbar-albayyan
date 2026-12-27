@@ -1,0 +1,34 @@
+package com.a1h2m3ed.minbar.v2
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+
+/** الشاشة الرئيسية — Views، مقاساتها من SPEC.md */
+class HomeActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_home)
+
+        val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
+        val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
+        findViewById<TextView>(R.id.home_title)?.typeface = ruqaa
+        findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = ruqaa
+        findViewById<TextView>(R.id.verse_text)?.typeface = kufi
+        findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
+
+        val ids = listOf(R.id.home_title, R.id.verse_card, R.id.row_sheikhs, R.id.row_sermons)
+        val d = resources.displayMetrics.density
+        ids.forEachIndexed { i, id ->
+            val v = findViewById<View>(id) ?: return@forEachIndexed
+            v.alpha = 0f
+            v.translationY = 18f * d
+            v.animate().alpha(1f).translationY(0f)
+                .setStartDelay(60L + i * 80L)
+                .setDuration(420L)
+                .start()
+        }
+    }
+}
