@@ -68,6 +68,23 @@ class HomeActivity : Activity() {
             }
         }
 
+        // لون البلاطة مشتق من لون الكارت اللي وراها (زي الفيديو) بدل لون ثابت
+        fun tintTile(id: Int, cardMid: IntArray, d: Float) {
+            val v = findViewById<View>(id) ?: return
+            val gold = intArrayOf(0xD8, 0xA8, 0x7C)
+            val mix = 0.42f
+            val r = (cardMid[0] + (gold[0] - cardMid[0]) * mix).toInt()
+            val g = (cardMid[1] + (gold[1] - cardMid[1]) * mix).toInt()
+            val b = (cardMid[2] + (gold[2] - cardMid[2]) * mix).toInt()
+            val bg = android.graphics.drawable.GradientDrawable()
+            bg.cornerRadius = 15f * d
+            bg.setColor(android.graphics.Color.argb(0x2E, r, g, b))
+            bg.setStroke((1.1f * d).toInt(), android.graphics.Color.argb(0x8C, 0x91, 0x64, 0x62))
+            v.background = bg
+        }
+        tintTile(R.id.tile_sheikhs, intArrayOf(0x1B, 0x3D, 0x2E), resources.displayMetrics.density)
+        tintTile(R.id.tile_sermons, intArrayOf(0x20, 0x42, 0x34), resources.displayMetrics.density)
+
         // البحث
         findViewById<View>(R.id.home_search_btn)?.setOnClickListener {
             startActivity(Intent(this, SearchActivity::class.java))
