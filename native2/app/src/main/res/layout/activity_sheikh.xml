@@ -18,7 +18,7 @@
             android:layout_marginTop="44dp"
             android:text="سيرة الشيخ"
             android:textColor="@color/gold"
-            android:textSize="26sp" />
+            android:textSize="30sp" />
     </FrameLayout>
 
     <ScrollView

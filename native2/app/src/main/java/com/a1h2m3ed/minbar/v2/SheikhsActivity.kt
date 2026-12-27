@@ -23,7 +23,8 @@ class SheikhsActivity : Activity() {
         val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
         val d = resources.displayMetrics.density
 
-        findViewById<TextView>(R.id.list_title)?.typeface = naskh
+        findViewById<TextView>(R.id.list_title)?.typeface =
+            ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         findViewById<View>(R.id.list_back)?.setOnClickListener { finish() }
 
         val root = org.json.JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })

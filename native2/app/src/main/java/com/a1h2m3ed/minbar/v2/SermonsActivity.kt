@@ -20,7 +20,8 @@ class SermonsActivity : Activity() {
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
         val d = resources.displayMetrics.density
 
-        findViewById<TextView>(R.id.sermons_title)?.typeface = ruqaa
+        findViewById<TextView>(R.id.sermons_title)?.typeface =
+            ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         findViewById<View>(R.id.sermons_back)?.setOnClickListener { finish() }
 
         val root = JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })

@@ -15,7 +15,8 @@ class HomeActivity : Activity() {
 
         val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
-        findViewById<TextView>(R.id.home_title)?.typeface = ruqaa
+        findViewById<TextView>(R.id.home_title)?.typeface =
+            ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = ruqaa
         findViewById<TextView>(R.id.verse_text)?.typeface =
             ResourcesCompat.getFont(this, R.font.amiri_quran)

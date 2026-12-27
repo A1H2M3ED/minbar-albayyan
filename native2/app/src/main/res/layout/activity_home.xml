@@ -24,7 +24,7 @@
                 android:layout_gravity="center"
                 android:text="منبر البيان"
                 android:textColor="@color/gold"
-                android:textSize="34sp" />
+                android:textSize="38sp" />
 
             <TextView
                 android:layout_width="36dp"

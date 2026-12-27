@@ -17,7 +17,7 @@
             android:layout_gravity="center"
             android:text="الخطب"
             android:textColor="@color/gold"
-            android:textSize="26sp" />
+            android:textSize="30sp" />
 
         <ImageView
             android:id="@+id/sermons_back"
