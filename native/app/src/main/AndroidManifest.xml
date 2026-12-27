@@ -8,7 +8,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Minbar">
         <activity
-            android:name=".MainActivity"
+            android:name="com.a1h2m3ed.minbar.app.MainActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|uiMode|locale|layoutDirection"
             android:hardwareAccelerated="true"
