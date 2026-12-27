@@ -14,6 +14,18 @@
         android:src="@drawable/splash_bg"
         android:contentDescription="منبر البيان" />
 
+    <!-- عنوان التطبيق بخط Scheherazade (الخط المختار) -->
+    <TextView
+        android:id="@+id/splash_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="126dp"
+        android:text="منبر البيان"
+        android:textColor="#EBD9A6"
+        android:textSize="44sp"
+        android:includeFontPadding="false" />
+
     <!-- زر «ابدأ» الحقيقي فوق الزر المرسوم (شفاف عشان الشكل يفضل زي الفيديو) -->
     <View
         android:id="@+id/start"

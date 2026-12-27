@@ -14,6 +14,9 @@ class SplashActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
+        findViewById<android.widget.TextView>(R.id.splash_title)?.typeface =
+            androidx.core.content.res.ResourcesCompat.getFont(this, R.font.scheherazade_regular)
+
         val bg = findViewById<View>(R.id.splash_bg)
         bg.alpha = 0f
         bg.animate().alpha(1f).setDuration(500).start()
