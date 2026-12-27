@@ -28,12 +28,12 @@ val ElinEase = CubicBezierEasing(0.22f, 0.61f, 0.36f, 1f)
 @Composable
 fun Modifier.pressedTransform(src: MutableInteractionSource): Modifier {
     val pressed by src.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed) 0.98f else 1f, tween(120), label = "pressScale")
-    val alpha by animateFloatAsState(if (pressed) 0.85f else 1f, tween(120), label = "pressAlpha")
+    val pressedScale by animateFloatAsState(if (pressed) 0.98f else 1f, tween(120), label = "pressScale")
+    val pressedAlpha by animateFloatAsState(if (pressed) 0.85f else 1f, tween(120), label = "pressAlpha")
     return this.graphicsLayer {
-        scaleX = scale
-        scaleY = scale
-        alpha = alpha
+        scaleX = pressedScale
+        scaleY = pressedScale
+        alpha = pressedAlpha
     }
 }
 
