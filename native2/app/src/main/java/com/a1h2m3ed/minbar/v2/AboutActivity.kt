@@ -18,6 +18,7 @@ class AboutActivity : Activity() {
 
         val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
+        val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
         val d = resources.displayMetrics.density
 
         findViewById<TextView>(R.id.about_title)?.typeface =
@@ -55,17 +56,17 @@ class AboutActivity : Activity() {
             }
             row.addView(TextView(this).apply {
                 text = title
-                typeface = ruqaa
-                setTextColor(0xFFF6EFDD.toInt())
-                textSize = 16f
+                typeface = naskh
+                setTextColor(0xFFFFFBF0.toInt())
+                textSize = 17.5f
                 gravity = Gravity.RIGHT
                 includeFontPadding = false
             })
             row.addView(TextView(this).apply {
                 text = sub
                 typeface = kufi
-                setTextColor(0xFFB6C9C1.toInt())
-                textSize = 11.5f
+                setTextColor(0xFFC6D8CF.toInt())
+                textSize = 12.5f
                 gravity = Gravity.RIGHT
                 setPadding(0, (4 * d).toInt(), 0, 0)
             })
