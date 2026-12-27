@@ -10,7 +10,7 @@
   html,body{height:100%;width:100%}
   body{background:#08120e;color:var(--text);
     font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;overflow:hidden}
-  #stage{position:relative;width:100%;height:100%;overflow:hidden;background:#0b1d17}
+  #stage{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#0c1e15 0%,#0e221a 10%,#091911 45%,#050e08 72%,#020603 100%)}
   #fade{position:absolute;inset:0;background:#000;z-index:20;pointer-events:none;opacity:1}
 
   /* خلفية */
@@ -128,7 +128,7 @@
     background:radial-gradient(120% 90% at 50% 0%, rgba(4,12,9,.55), rgba(4,12,9,.35))}
   #menu{position:absolute;top:64px;right:14px;width:300px;z-index:12;border-radius:22px;padding:8px;
     opacity:0;transform-origin:top right}
-  .mi{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:16px}
+  .mi{display:flex;align-items:center;gap:12px;padding:28px 10px;border-radius:16px}
   .mico{width:36px;height:36px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
     background:linear-gradient(160deg, rgba(255,255,255,.20), rgba(212,168,79,.16));
     border:1px solid rgba(246,215,150,.38);
@@ -283,7 +283,7 @@
   html,body{height:100%;width:100%}
   body{background:#08120e;color:var(--text);
     font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;overflow:hidden}
-  #stage{position:relative;width:100%;height:100%;overflow:hidden;background:#0b1d17}
+  #stage{position:relative;min-height:100%;background:linear-gradient(180deg,#0c1e15 0%,#0e221a 10%,#091911 45%,#050e08 72%,#020603 100%)}
   #fade{position:absolute;inset:0;background:#000;z-index:20;pointer-events:none;opacity:1}
 
   /* خلفية */
@@ -733,7 +733,7 @@ body{background:linear-gradient(180deg,#0e2319 0%,#11281e 10%,#0a1d14 45%,#06100
 #vSplash{background:linear-gradient(180deg,
   #0c2015 0%, #0c2118 6%, #0e2418 15%, #1c2a1b 30%, #162216 45%,
   #0b180f 60%, #101a12 75%, #191e17 90%, #191c15 98%, #191c15 100%)}}
-#stage{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a1c14 100%)}
+#stage{background:linear-gradient(180deg,#0c1e15 0%,#0e221a 10%,#091911 45%,#050e08 72%,#020603 100%)}
 #vHome .vhead,#vList .vhead,#vSaved .vhead,#vCredits .vhead,#vSearch .vhead,#vSermSheikhs .vhead,#vSermList .vhead,#vSermon .vhead{position:relative;z-index:5}
 #vHome .vtitle,.vtitle{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:19px;color:#f2dfae;letter-spacing:0}
 .sicon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -861,9 +861,9 @@ body{background:linear-gradient(180deg,#0e2319 0%,#11281e 10%,#0a1d14 45%,#06100
 #vSheikh .vhead{transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .28s ease}
 #vSheikh .vhead.hid{transform:translateY(-115%);opacity:0}
 /* القايمة ⋮ تفتح من مكان الزرار */
-#menu{transform-origin:calc(100% - 30px) -4px}
-#menu.on{animation:menuIn .22s cubic-bezier(.22,.61,.36,1) both}
-@keyframes menuIn{from{opacity:0;transform:scale(.92) translateY(-8px)}to{opacity:1;transform:none}}
+#menu{transform-origin:top right}
+#menu.on{animation:menuIn .30s cubic-bezier(.22,.61,.36,1) both}
+@keyframes menuIn{from{opacity:0;transform:translateX(15px) translateY(-4px)}to{opacity:1;transform:none}}
 /* دخول عناصر السبلاش بالتدريج زي مقدمة الفيديو */
 @keyframes sIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 #vSplash .topline{animation:sIn .55s cubic-bezier(.22,.61,.36,1) .05s both}
@@ -914,3 +914,15 @@ body{background:linear-gradient(180deg,#0e2319 0%,#11281e 10%,#0a1d14 45%,#06100
 @keyframes dotsIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 #vHome.on .dots{animation:dotsIn .15s cubic-bezier(.2,.7,.3,1) .18s both}
 #vHome.on .dots span{animation:none}
+
+/* زرار «ابدأ»: تمريرة لمعة خفيفة كل 4.2s — مقيسة من الفيديو (4.20s) */
+#vSplash .start{position:relative;overflow:hidden}
+#vSplash .start::after{content:'';position:absolute;top:-60%;bottom:-60%;left:-40%;width:34%;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 100%);
+  filter:blur(6px);pointer-events:none;animation:btnSweep 4.2s ease-in-out 2.6s infinite}
+@keyframes btnSweep{0%{transform:translateX(0)}18%{transform:translateX(420%)}100%{transform:translateX(420%)}}
+
+/* صفحة الشيخ — الهيدر ثابت زي الفيديو (٢١.٢٠→٢٣.٤٤) + بارالاكس على صورة الشيخ */
+#vSheikh .vhead.hid{transform:none!important;opacity:1!important}
+#vSheikh .heroAv.xl img{transform:translateY(calc(var(--sy,0px) * -0.5)) scale(1.12);will-change:transform}
+#vSheikh .heroAv.xl{will-change:transform}

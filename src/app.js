@@ -529,3 +529,12 @@
   new MutationObserver(apply).observe(box,{childList:true,subtree:true,characterData:true});
   setTimeout(apply,60); setTimeout(apply,400);
 })();
+
+/* بارالاكس صفحة الشيخ: الصورة تتحرك 0.5× سرعة السكرول والهيدر ثابت */
+(function(){
+  var v=document.getElementById('vSheikh'); if(!v) return;
+  v.addEventListener('scroll',function(){
+    var y=v.scrollTop||0;
+    v.style.setProperty('--sy',(y*0.5).toFixed(1)+'px');
+  },{passive:true});
+})();

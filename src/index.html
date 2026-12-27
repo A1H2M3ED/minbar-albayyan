@@ -54,15 +54,26 @@
 
   /* قايمة ⋮ — تخطيط خاص بالتطبيق */
   #menu{position:absolute;top:64px;left:14px;right:14px;z-index:40;padding:10px 10px 16px;border-radius:22px;box-sizing:border-box}
-  #menu .mi{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:16px;position:relative}
+  #menu .mi{display:flex;align-items:center;gap:11px;padding:20px 10px;border-radius:16px;position:relative}
   #menu .mi .mico{width:34px;height:34px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
     background:rgba(246,215,150,.12);border:1px solid rgba(246,215,150,.30)}
   #menu .mi>div:last-child{flex:1;min-width:0;text-align:right}
-  #menu .mi b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:12.5px;font-weight:700;color:#f3f7f5;line-height:1.5}
-  #menu .mi i{display:block;font-style:normal;font-size:10.5px;color:#b6c9c1;margin-top:1px;line-height:1.5}
+  #menu .mi b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:14.5px;font-weight:700;color:#f3f7f5;line-height:1.5}
+  #menu .mi i{display:block;font-style:normal;font-size:11.5px;color:#b6c9c1;margin-top:3px;line-height:1.5}
   #menu .msep{height:1px;background:rgba(255,255,255,.13);margin:5px 8px}
+  #menu{padding:20px 10px 110.1px!important}
+  #menu .mi{padding:9px 10px}
+  #menu .msep{margin:0.5px 8px}
+  #menu .msep2{margin:19.75px 8px}
+  #menu .msep3{margin:9.5px 8px}
+  #menu a.mi{color:inherit;text-decoration:none}
+  #menu a.mi b{color:#f3f7f5}
+  #menu a.mi i{color:#b6c9c1}
   #menu .mi .mico svg{display:block}
-  #menu.on{display:block!important;opacity:1!important;transform:none!important;visibility:visible!important;animation:vin .28s ease both}
+  #menu.on{display:block!important;opacity:1!important;transform:none!important;visibility:visible!important;animation:menuIn .30s cubic-bezier(.22,.61,.36,1) both}
+  #menu.on .mi{animation:miIn .34s cubic-bezier(.22,.61,.36,1) both}
+  #menu.on .mi:nth-child(1){animation-delay:.03s}#menu.on .mi:nth-child(2){animation-delay:.06s}#menu.on .mi:nth-child(3){animation-delay:.09s}#menu.on .mi:nth-child(4){animation-delay:.12s}#menu.on .mi:nth-child(5){animation-delay:.15s}#menu.on .mi:nth-child(6){animation-delay:.18s}#menu.on .mi:nth-child(7){animation-delay:.21s}#menu.on .mi:nth-child(8){animation-delay:.24s}
+  @keyframes miIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   #scrim{position:absolute;inset:0;background:rgba(4,12,9,.45);z-index:35;display:none}
   #scrim.on{display:block}
   .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:36px;z-index:90;padding:10px 18px;border-radius:999px;
@@ -156,9 +167,11 @@
     <div class="mi" data-go="vSaved"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-4-5 4V4z" stroke="#fbe8bb" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><b>المحفوظات</b><i>متابعة من حيث توقفت</i></div></div>
     <div class="mi" data-go="vCredits"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#fbe8bb" stroke-width="1.7"/><path d="M12 11v5" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="#fbe8bb"/></svg></div><div><b>عن التطبيق</b><i>مصادر الصور ورخصها</i></div></div>
     <div class="mi" id="upd"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 11-2.4-5.7" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/><path d="M20 4v4h-4" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>تحديث يدوي</b><i>جلب أحدث السير والخطب</i></div></div>
+    <div class="msep"></div>
     <div class="mi"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="#fbe8bb" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>للتواصل</b><i>ahsal126g@gmail.com</i></div></div>
-    <a class="mi" href="https://wa.me/201553250490" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16v10H9l-5 4v-14z" stroke="#fbe8bb" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><b>مراسلة عبر واتساب</b><i>للاقتراحات والملاحظات</i></div></a>
-    <div class="mi"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 12a3.6 3.6 0 100-7.2 3.6 3.6 0 000 7.2z" stroke="#fbe8bb" stroke-width="1.7"/><path d="M5 20c.6-3.3 3.5-5 7-5s6.4 1.7 7 5" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/></svg></div><div><b>صاحب التطبيق</b><i>A1H2M3ED</i></div></div>
+    <div class="msep msep3"></div><a class="mi" href="https://wa.me/201553250490" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16v10H9l-5 4v-14z" stroke="#fbe8bb" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><b>للتواصل واتساب</b><i>201553250490</i></div></a>
+    <div class="msep msep2"></div>
+    <div class="mi"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 12a3.6 3.6 0 100-7.2 3.6 3.6 0 000 7.2z" stroke="#fbe8bb" stroke-width="1.7"/><path d="M5 20c.6-3.3 3.5-5 7-5s6.4 1.7 7 5" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/></svg></div><div><b class="nm" style="font-family:'Aref Ruqaa',serif;font-weight:700;font-size:31px;line-height:1.12;color:#76774f;-webkit-text-fill-color:#76774f;background:none;display:block">أحمد محمد سلام</b><i>صاحب التطبيق</i></div></div>
   </div>
   <div class="toast" id="toast"></div>
 </div>
