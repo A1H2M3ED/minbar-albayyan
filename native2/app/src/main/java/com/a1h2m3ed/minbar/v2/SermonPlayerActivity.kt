@@ -31,7 +31,7 @@ class SermonPlayerActivity : Activity() {
         val s = list.optJSONObject(index.coerceIn(0, list.length() - 1)) ?: return
 
         findViewById<TextView>(R.id.player_sermon)?.text = s.optString("t")
-        findViewById<TextView>(R.id.player_meta)?.text = sheikh + " · " + s.optInt("d") + " دقيقة"
+        findViewById<TextView>(R.id.player_meta)?.text = sheikh.substringAfterLast(" ") + " · " + ar(s.optInt("d").toString()) + " دقيقة"
         findViewById<TextView>(R.id.player_chip)?.text =
             "✓ متنزلة · " + s.optString("size") + " ميجا · تشتغل بدون إنترنت"
         findViewById<TextView>(R.id.player_text)?.text = s.optString("text").replace("\n", "\n\n")

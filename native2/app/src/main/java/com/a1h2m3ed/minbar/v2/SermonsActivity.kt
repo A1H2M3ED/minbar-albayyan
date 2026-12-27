@@ -11,6 +11,11 @@ import androidx.core.content.res.ResourcesCompat
 import org.json.JSONObject
 
 /** قائمة الخطب — صفوف ٣٥٢×٧٢dp بزرار تشغيل */
+internal fun ar(s: String): String {
+    val d = charArrayOf('٠','١','٢','٣','٤','٥','٦','٧','٨','٩')
+    return s.map { if (it in '0'..'9') d[it - '0'] else it }.joinToString("")
+}
+
 class SermonsActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +34,7 @@ class SermonsActivity : Activity() {
             ?: root.optJSONArray("sheikhs")?.getJSONObject(0)?.optString("n") ?: ""
         findViewById<TextView>(R.id.sermons_sub)?.apply {
             typeface = kufi
-            text = sheikhName + " · " + (root.optJSONObject("sermons")?.optJSONArray(sheikhName)?.length() ?: 0) + " خطب"
+            text = sheikhName.substringAfterLast(" ") + " · " + ar(((root.optJSONObject("sermons")?.optJSONArray(sheikhName)?.length() ?: 0)).toString()) + " خطب"
         }
 
         val sermons = root.optJSONObject("sermons")?.optJSONArray(sheikhName) ?: return
@@ -71,7 +76,7 @@ class SermonsActivity : Activity() {
                 includeFontPadding = false
             })
             texts.addView(TextView(this).apply {
-                text = s.optString("d") + " دقيقة · " + s.optString("size") + " ميجا"
+                text = ar(s.optString("d")) + " دقيقة · " + s.optString("size") + " ميجا"
                 typeface = kufi
                 setTextColor(0xFFB6C9C1.toInt())
                 textSize = 12f
@@ -86,9 +91,9 @@ class SermonsActivity : Activity() {
                 textSize = 15f
             }
 
-            row.addView(status)
-            row.addView(texts)
             row.addView(play)
+            row.addView(texts)
+            row.addView(status)
             row.setOnClickListener {
                 startActivity(
                     android.content.Intent(this, SermonPlayerActivity::class.java)

@@ -121,20 +121,9 @@
                         android:layout_height="33dp"
                         android:background="@drawable/ctrl_small"
                         android:gravity="center"
-                        android:text="١×"
-                        android:textColor="#F6DCA4"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:layout_width="33dp"
-                        android:layout_height="33dp"
-                        android:layout_marginStart="22dp"
-                        android:background="@drawable/ctrl_small"
-                        android:gravity="center"
-                        android:text="»"
+                        android:text="«"
                         android:textColor="#F3F7F5"
                         android:textSize="18sp" />
-
                     <TextView
                         android:layout_width="54dp"
                         android:layout_height="54dp"
@@ -145,16 +134,23 @@
                         android:text="▶"
                         android:textColor="#14261F"
                         android:textSize="18sp" />
-
                     <TextView
                         android:layout_width="33dp"
                         android:layout_height="33dp"
-                        android:layout_marginEnd="22dp"
+                        android:layout_marginEnd="20dp"
                         android:background="@drawable/ctrl_small"
                         android:gravity="center"
-                        android:text="«"
+                        android:text="»"
                         android:textColor="#F3F7F5"
                         android:textSize="18sp" />
+                    <TextView
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:background="@drawable/ctrl_small"
+                        android:gravity="center"
+                        android:text="١×"
+                        android:textColor="#F6DCA4"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
