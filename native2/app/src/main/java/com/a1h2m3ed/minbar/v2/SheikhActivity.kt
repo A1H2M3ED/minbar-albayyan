@@ -93,7 +93,7 @@ class SheikhActivity : Activity() {
             typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_naskh_regular)
             setTextColor(Color.parseColor("#f3f7f5"))
             textSize = 13.5f
-            setLineSpacing(0f, 1.45f)
+            setLineSpacing(0f, 1.25f)
             setPadding(0, (8 * d).toInt(), 0, 0)
         }
         card.addView(heading)
