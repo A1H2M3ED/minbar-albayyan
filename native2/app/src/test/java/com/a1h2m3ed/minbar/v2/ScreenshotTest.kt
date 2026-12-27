@@ -49,5 +49,16 @@ class ScreenshotTest {
     @Test fun sheikh() = capture("05-sheikh-sharaawi", SheikhActivity::class.java)
     @Test fun sermonsChooser() = capture("10-sermons-chooser", SermonsSheikhsActivity::class.java)
     @Test fun sermons() = capture("09-sermons-sheikhs", SermonsActivity::class.java)
+    @Test fun sermonPlayer() {
+        val i = android.content.Intent(Robolectric.buildActivity(SermonsActivity::class.java).setup().get(), SermonPlayerActivity::class.java)
+        val a = Robolectric.buildActivity(SermonPlayerActivity::class.java, i).setup().get()
+        val view = a.window.decorView
+        view.measure(View.MeasureSpec.makeMeasureSpec(1236, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(2745, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, 1236, 2745)
+        val bmp = Bitmap.createBitmap(1236, 2745, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bmp))
+        val out = File("build/screenshots").apply { mkdirs() }
+        File(out, "11-sermon-player.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
     @Test fun about() = capture("12-about", AboutActivity::class.java)
 }

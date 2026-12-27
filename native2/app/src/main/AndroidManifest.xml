@@ -42,6 +42,9 @@
             android:theme="@style/Theme.Minbar2" />
 
         <activity
+            android:name=".SermonPlayerActivity"
+            android:exported="false" />
+        <activity
             android:name=".AboutActivity"
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />

@@ -29,7 +29,7 @@ class SermonsActivity : Activity() {
             ?: root.optJSONArray("sheikhs")?.getJSONObject(0)?.optString("n") ?: ""
         findViewById<TextView>(R.id.sermons_sub)?.apply {
             typeface = kufi
-            text = sheikhName
+            text = sheikhName + " · " + (root.optJSONObject("sermons")?.optJSONArray(sheikhName)?.length() ?: 0) + " خطب"
         }
 
         val sermons = root.optJSONObject("sermons")?.optJSONArray(sheikhName) ?: return
@@ -40,42 +40,62 @@ class SermonsActivity : Activity() {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding((14 * d).toInt(), 0, (14 * d).toInt(), 0)
-                background = resources.getDrawable(R.drawable.glass_row, theme)
+                setPadding((16 * d).toInt(), 0, (16 * d).toInt(), 0)
+                background = resources.getDrawable(R.drawable.row_glass, theme)
                 layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, (72 * d).toInt()
-                ).apply { bottomMargin = (10 * d).toInt() }
+                    ViewGroup.LayoutParams.MATCH_PARENT, (77 * d).toInt()
+                ).apply { bottomMargin = (16 * d).toInt() }
+                isClickable = true
             }
 
-            val play = TextView(this).apply {
-                layoutParams = LinearLayout.LayoutParams((44 * d).toInt(), (44 * d).toInt())
-                background = resources.getDrawable(R.drawable.cream_circle, theme)
+            val status = TextView(this).apply {
+                layoutParams = LinearLayout.LayoutParams((33 * d).toInt(), (33 * d).toInt())
+                background = resources.getDrawable(R.drawable.ctrl_small, theme)
                 gravity = Gravity.CENTER
-                text = "▶"
-                setTextColor(0xFF14261F.toInt())
-                textSize = 16f
+                text = if (i == 0) "✓" else "٠"
+                setTextColor(0xFFCFE0D6.toInt())
+                textSize = 13f
             }
 
             val texts = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-                    .apply { marginStart = (12 * d).toInt() }
+                    .apply { marginStart = (14 * d).toInt(); marginEnd = (14 * d).toInt() }
             }
             texts.addView(TextView(this).apply {
                 text = s.optString("t")
                 typeface = ruqaa
-                setTextColor(0xFFF6DCA4.toInt())
-                textSize = 18f
+                setTextColor(0xFFF6EFDD.toInt())
+                textSize = 22f
+                includeFontPadding = false
             })
             texts.addView(TextView(this).apply {
-                text = s.optString("d") + " دقيقة · " + s.optString("size") + " ميجا"
+                text = s.optInt("d") + " دقيقة · " + s.optString("size") + " ميجا"
                 typeface = kufi
                 setTextColor(0xFFB6C9C1.toInt())
-                textSize = 11.5f
+                textSize = 12f
             })
 
-            row.addView(play)
+            val play = TextView(this).apply {
+                layoutParams = LinearLayout.LayoutParams((46 * d).toInt(), (46 * d).toInt())
+                background = resources.getDrawable(R.drawable.play_gold, theme)
+                gravity = Gravity.CENTER
+                text = "▶"
+                setTextColor(0xFF14261F.toInt())
+                textSize = 15f
+            }
+
+            row.addView(status)
             row.addView(texts)
+            row.addView(play)
+            row.setOnClickListener {
+                startActivity(
+                    android.content.Intent(this, SermonPlayerActivity::class.java)
+                        .putExtra("sheikh", sheikhName)
+                        .putExtra("index", i)
+                )
+            }
             container?.addView(row)
         }
     }
