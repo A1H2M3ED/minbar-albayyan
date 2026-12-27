@@ -50,8 +50,8 @@
             android:id="@+id/verse_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="196dp"
-            android:layout_marginTop="17dp"
+            android:minHeight="179dp"
+            android:layout_marginTop="25dp"
             android:background="@drawable/home_verse_card"
             android:gravity="center"
             android:orientation="vertical"
@@ -91,8 +91,8 @@
                 android:includeFontPadding="false"
                 android:lineSpacingMultiplier="1.0"
                 android:text="إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ أَجْرًۭا كَبِيرًۭا"
-                android:textColor="@color/gold_light"
-                android:textSize="23sp" />
+                android:textColor="#E7D5A4"
+                android:textSize="25sp" />
 
             <TextView
                 android:id="@+id/verse_ref"
