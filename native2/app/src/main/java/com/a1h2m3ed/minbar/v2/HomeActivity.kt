@@ -45,7 +45,8 @@ class HomeActivity : Activity() {
                 val fm = owner.paint.fontMetrics
                 owner.paint.shader = LinearGradient(
                     0f, fm.ascent, 0f, fm.descent,
-                    Color.rgb(255, 245, 205), Color.rgb(214, 176, 99),
+                    intArrayOf(Color.rgb(255, 250, 220), Color.rgb(219, 182, 105), Color.rgb(206, 166, 90)),
+                    floatArrayOf(0f, 0.45f, 1f),
                     Shader.TileMode.CLAMP
                 )
                 owner.invalidate()
