@@ -21,9 +21,8 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.home_title)?.typeface =
             ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
-        val kufiBold = android.graphics.Typeface.create(kufi, android.graphics.Typeface.BOLD)
-        findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = kufiBold
-        findViewById<TextView>(R.id.row_sermons_title)?.typeface = kufiBold
+        findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = kufi
+        findViewById<TextView>(R.id.row_sermons_title)?.typeface = kufi
         findViewById<TextView>(R.id.verse_text)?.typeface =
             ResourcesCompat.getFont(this, R.font.amiri_quran)
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
@@ -46,7 +45,7 @@ class HomeActivity : Activity() {
                 val fm = owner.paint.fontMetrics
                 owner.paint.shader = LinearGradient(
                     0f, fm.ascent, 0f, fm.descent,
-                    Color.rgb(242, 229, 186), Color.rgb(191, 152, 73),
+                    Color.rgb(255, 245, 205), Color.rgb(214, 176, 99),
                     Shader.TileMode.CLAMP
                 )
                 owner.invalidate()
