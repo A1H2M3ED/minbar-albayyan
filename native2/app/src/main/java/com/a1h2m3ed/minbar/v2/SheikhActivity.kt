@@ -60,11 +60,24 @@ class SheikhActivity : Activity() {
             photo?.visibility = View.INVISIBLE
         }
 
+        // حركة صفحة الشيخ زي الفيديو: الدايرة تكبر ٨٠→١٠٠٪ والكروت تطلع من تحت بالتتابع
+        photo?.alpha = 0f
+        photo?.scaleX = 0.8f
+        photo?.scaleY = 0.8f
+        photo?.animate()?.alpha(1f)?.scaleX(1f)?.scaleY(1f)?.setDuration(420L)?.start()
+
         val container = findViewById<LinearLayout>(R.id.sheikh_sections)
+        var idx = 0
         sectionTitles.forEach { (key, title) ->
             val body = s.optString(key, "")
             if (body.isBlank()) return@forEach
-            container?.addView(card(title, body, d))
+            val c = card(title, body, d)
+            container?.addView(c)
+            c.alpha = 0f
+            c.translationY = 20f * d
+            c.animate().alpha(1f).translationY(0f)
+                .setStartDelay(260L + idx * 110L).setDuration(380L).start()
+            idx++
         }
 
         findViewById<View>(R.id.sheikh_back)?.setOnClickListener { finish() }
