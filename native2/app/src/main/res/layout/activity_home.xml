@@ -51,7 +51,7 @@
             android:id="@+id/verse_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="195dp"
+            android:minHeight="200dp"
             android:layout_marginTop="4dp"
             android:background="@drawable/home_verse_card"
             android:gravity="center"
@@ -93,7 +93,7 @@
                 android:lineSpacingMultiplier="1.0"
                 android:text="إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ أَجْرًۭا كَبِيرًۭا"
                 android:textColor="@color/gold_light"
-                android:textSize="21sp" />
+                android:textSize="23sp" />
 
             <TextView
                 android:id="@+id/verse_ref"
@@ -142,14 +142,14 @@
                     android:layout_height="wrap_content"
                     android:text="سيرة المشايخ"
                     android:textColor="#F6F1E2"
-                    android:textSize="21sp" />
+                    android:textSize="23sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ثمانية من علماء الأمة"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp" />
+                    android:textColor="#C8D6CE"
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
             <ImageView
@@ -191,14 +191,14 @@
                     android:layout_height="wrap_content"
                     android:text="الخطب"
                     android:textColor="#F6F1E2"
-                    android:textSize="21sp" />
+                    android:textSize="23sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="خواطر ودروس مسموعة"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp" />
+                    android:textColor="#C8D6CE"
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
             <ImageView
