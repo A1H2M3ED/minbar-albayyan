@@ -3,6 +3,7 @@
   const $ = s => document.querySelector(s);
   const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
   const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  const MB = d => AR(Math.max(1, Math.round((d || 0) * 0.469)));
   const LS = 'minbar.content';
   const REMOTE = window.MINBAR_REMOTE || '';
 
@@ -13,6 +14,57 @@
     if (s) { const j = JSON.parse(s); if ((j.version || 0) > (C.version || 0)) C = j; }
   } catch (e) {}
   function saveC(j) { C = j; try { localStorage.setItem(LS, JSON.stringify(j)); } catch (e) {} }
+  /* ---------- المحفوظات ---------- */
+  const LSS = 'minbar.saved';
+  const QS = new URLSearchParams(location.search);
+  const DEMO = QS.get('demo') === '1' || QS.get('seed') === '1';
+  let MEM = DEMO ? { 'محمد متولي الشعراوي': { t: 760, d: 2460 }, 'أبو إسحاق الحويني': { t: 0, d: 0 } } : null;
+  function savedAll() {
+    if (MEM) return MEM;
+    try { return JSON.parse(localStorage.getItem(LSS) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function savedSet(o) {
+    if (MEM) { MEM = o; return; }
+    try { localStorage.setItem(LSS, JSON.stringify(o)); } catch (e) {}
+  }
+  window.__markPos = function (name, t, dur) {
+    if (!name) return; const m = savedAll();
+    m[name] = { t: t || 0, d: dur || 0, at: Date.now() };
+    savedSet(m); renderSaved();
+  };
+  function posLabel(e) {
+    if (!e || !e.t) return 'بداية السيرة';
+    const m = Math.floor(e.t / 60), ss = Math.floor(e.t % 60);
+    return AR(m) + ':' + (ss < 10 ? '٠' : '') + AR(ss) + ' من ' + AR(Math.round((e.d || 0) / 60)) + ' دقيقة';
+  }
+  function renderSaved() {
+    const SV = $('#rowsSaved'); if (!SV) return;
+    SV.innerHTML = '';
+    const map = savedAll(), names = Object.keys(map);
+    if (!names.length) {
+      const e = document.createElement('div'); e.className = 'empty glass';
+      e.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-4-5 4V4z" stroke="#f6dca4" stroke-width="1.5" stroke-linejoin="round" opacity=".8"/></svg>'
+        + '<b>لسه مفيش محفوظات</b><i>لما تبدأ تسمع سيرة أو خطبة هتلاقيها هنا</i>';
+      SV.appendChild(e); return;
+    }
+    names.forEach(function (n) {
+      const i = C.sheikhs.findIndex(s => s.n === n);
+      const sh = i >= 0 ? C.sheikhs[i] : { n: n };
+      const d = row(sh, 'آخر موضع: ' + posLabel(map[n]), function () { if (i >= 0) openSheikh(i); });
+      const del = document.createElement('div'); del.className = 'delb';
+      del.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" stroke="#f0a0a0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      del.onclick = function (ev) { ev.stopPropagation(); askDelete(n); };
+      d.appendChild(del);
+      SV.appendChild(d);
+    });
+  }
+  function askDelete(n) {
+    const w = document.createElement('div'); w.className = 'cfm';
+    w.innerHTML = '<div class="cfmC glass"><b>تشيل «' + n + '» من المحفوظات؟</b><div class="cfmB"><div class="cfmY">أيوة، شيلها</div><div class="cfmN">لأ</div></div></div>';
+    w.querySelector('.cfmY').onclick = function () { const m = savedAll(); delete m[n]; savedSet(m); w.remove(); renderSaved(); };
+    w.querySelector('.cfmN').onclick = function () { w.remove(); };
+    document.body.appendChild(w);
+  }
 
   async function ota(manual) {
     if (!REMOTE) { if (manual) toast('التطبيق محدَّث'); return; }
@@ -120,13 +172,22 @@
     });
 
     /* المحفوظات */
-    const SV = $('#rowsSaved'); SV.innerHTML = '';
-    const saved = C.sheikhs.slice(0, 2);
-    if (!saved.length) SV.innerHTML = '<div class="row2 glass"><div class="rt"><b>لا محفوظات بعد</b><i>ابدأ بسماع خطبة</i></div></div>';
-    saved.forEach(s => SV.appendChild(row(s, 'آخر موضع: بداية السيرة', () => show('vSheikh'))));
+    renderSaved();
 
     /* المصادر */
     const CR = $('#credRows'); CR.innerHTML = '';
+    const info = document.createElement('div');
+    info.className = 'row2 glass'; info.style.padding = '16px 16px 14px'; info.style.display = 'block';
+    info.style.direction = 'rtl'; info.style.textAlign = 'right';
+    info.innerHTML = '<div style="font-family:\'Aref Ruqaa\',serif;font-size:21px;color:#f6dca4;text-align:center;margin-bottom:6px">منبر البيان</div>'
+      + '<div style="font-size:12.5px;line-height:1.9;color:#dbe9e2;text-align:center;margin-bottom:10px">سير المشايخ وأعلامهم، وخطبهم صوتًا ونصًا</div>'
+      + '<div style="font-size:11.5px;line-height:2;color:#b6c9c1;text-align:right">الإصدار: ' + AR((C.version || 1)) + '<br>المطور: A1H2M3ED</div>'
+      + '<div style="font-size:11.5px;line-height:1.9;color:#9fb6ad;text-align:right;margin-top:8px">محتوى السير والخطب للقراءة والاستماع، ويعمل بدون إنترنت</div>';
+    CR.appendChild(info);
+    const sub = document.createElement('div');
+    sub.style.cssText = 'padding:16px 4px 8px;font-family:\'Noto Kufi Arabic\',sans-serif;font-size:12px;color:#f6dca4;text-align:right';
+    sub.textContent = 'مصادر الصور والرخص';
+    CR.appendChild(sub);
     (C.credits || []).forEach(function (o) {
       const d = document.createElement('div'); d.className = 'row2 glass';
       d.style.padding = '12px 14px';
@@ -169,7 +230,7 @@
     list.forEach(function (o, i) {
       const d = document.createElement('div'); d.className = 'srow glass';
       d.innerHTML = '<div class="si"><svg width="13" height="13" viewBox="0 0 24 24" fill="#20180a"><path d="M8 5l11 7-11 7z"/></svg></div>' +
-        '<div class="st"><b>' + o.t + '</b><i>' + AR(o.d) + ' دقيقة · ' + o.size + ' ميجا</i></div>' +
+        '<div class="st"><b>' + o.t + '</b><i>' + AR(o.d) + ' دقيقة · ' + MB(o.d) + ' ميجا</i></div>' +
         '<div class="dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/></svg></div>';
       shn(d, 122, 0.24, 8.4, 10);
       d.querySelector('.si').onclick = ev => { ev.stopPropagation(); openSermon(o); };
@@ -204,7 +265,7 @@
     curSermon = o;
     $('#sTitle').textContent = o.t;
     $('#sSub').textContent = curSermList + ' · ' + AR(o.d) + ' دقيقة';
-    $('#offChip').textContent = 'متنزلة · ' + o.size + ' ميجا · تشتغل بدون إنترنت';
+    $('#offChip').textContent = 'متنزلة · ' + MB(o.d) + ' ميجا · تشتغل بدون إنترنت';
     $('#stextIn').innerHTML = String(o.text || '').split('\n').filter(Boolean).map(p => '<p class="seg">' + p + '</p>').join('');
     au.src = o.audio || '';
     $('#ptot').textContent = fmt((o.d || 0) * 60);
