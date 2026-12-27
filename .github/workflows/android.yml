@@ -57,7 +57,10 @@ jobs:
           java -version
           grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
 
-      - name: Patch Android shell (back button + dark background)
+      - name: Patch Android shell (back button, dark background, perf)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: node scripts/android-patch.mjs
 
       - name: Launcher icons
@@ -84,22 +87,39 @@ jobs:
           XML
           done
 
-      - name: Assemble debug APK
-        run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Assemble APK
+        run: |
+          set -e
+          cd android
+          VARIANT=$(cat .build-variant 2>/dev/null || echo debug)
+          echo "build variant: $VARIANT"
+          if [ "$VARIANT" = "release" ]; then
+            ./gradlew assembleRelease --no-daemon --stacktrace
+          else
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          fi
+          ls -la app/build/outputs/apk/*/*.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: minbar-albayyan-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: minbar-albayyan-apk
+          path: android/app/build/outputs/apk/*/*.apk
           if-no-files-found: error
 
       - name: Publish APK to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -e
           gh release view apk-debug >/dev/null 2>&1 || gh release create apk-debug \
-            --title "منبر البيان — Debug APK" \
-            --notes "نسخة debug للتجربة (من غير توقيع release)." \
+            --title "منبر البيان — APK" \
+            --notes "نسخة جاهزة للتجربة." \
             --prerelease
-          gh release upload apk-debug android/app/build/outputs/apk/debug/app-debug.apk --clobber
+          SRC=$(ls android/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1 || true)
+          if [ -z "$SRC" ]; then SRC=$(ls android/app/build/outputs/apk/debug/*.apk | head -1); fi
+          echo "uploading $SRC"
+          cp "$SRC" /tmp/minbar-albayyan.apk
+          gh release upload apk-debug /tmp/minbar-albayyan.apk --clobber
+          gh release delete-asset apk-debug app-debug.apk -y 2>/dev/null || true
+          echo "size: $(stat -c%s /tmp/minbar-albayyan.apk) bytes"

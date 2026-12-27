@@ -4,3 +4,6 @@ android/
 *.jks
 *.keystore
 .DS_Store
+
+# the app signing key is committed on purpose (public repo); its password lives in GitHub Actions secrets
+!android-keystore/minbar-release.jks
