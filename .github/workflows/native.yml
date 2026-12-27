@@ -91,6 +91,78 @@ jobs:
           name: minbar-native-apk
           path: out
 
+      - name: Run app on emulator (launch test + screenshots + gfxinfo + video)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -x
+            PKG=com.a1h2m3ed.minbar.native
+            adb install -r out/minbar-native-sample-release.apk
+            adb shell settings put global window_animation_scale 1
+            adb shell settings put global transition_animation_scale 1
+            adb shell settings put global animator_duration_scale 1
+            adb logcat -c
+            adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
+            sleep 8
+            if adb shell pidof $PKG; then echo "LAUNCH_OK"; else echo "LAUNCH_FAILED"; fi
+            adb exec-out screencap -p > home.png
+            adb shell dumpsys gfxinfo $PKG reset
+            adb shell screenrecord --bit-rate 8000000 --time-limit 24 /sdcard/nav.mp4 &
+            sleep 2
+            adb shell input tap 540 1006
+            sleep 5
+            adb exec-out screencap -p > sheikh.png
+            adb shell dumpsys gfxinfo $PKG > gfxinfo-sheikh.txt
+            adb shell input keyevent KEYCODE_BACK
+            sleep 4
+            wait
+            adb pull /sdcard/nav.mp4 nav.mp4 || true
+            adb shell dumpsys gfxinfo $PKG > gfxinfo-all.txt || true
+            adb logcat -d -v brief > logcat-full.txt || true
+            grep -E "AndroidRuntime|FATAL EXCEPTION|minbar" logcat-full.txt > logcat.txt || true
+            grep -A3 "Janky frames" gfxinfo-sheikh.txt gfxinfo-all.txt || true
+            grep -c "LAUNCH_FAILED" logcat.txt >/dev/null 2>&1 || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minbar-native-apk
+          path: out/*.apk
+
+      - name: Publish to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: native-sample
+          name: منبر البيان — عيّنة نيتف (شاشتين)
+          body: |
+            عيّنة الشاشتين (الرئيسية + صفحة الشيخ) — Kotlin/Compose، مفيش WebView.
+            `-release` موقّع بنفس keystore، و`-debug` للتسجيل من الموبايل.
+          files: out/*.apk
+          fail_on_unmatched_files: true
+
+  native-frames:
+    needs: native-apk
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: minbar-native-apk
+          path: out
+
       - name: Record transitions + frame stats on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -130,6 +202,9 @@ jobs:
           path: |
             nav.mp4
             gfxinfo-*.txt
+            home.png
+            sheikh.png
+            logcat.txt
 
       - name: Publish frames to release
         if: always()
@@ -140,4 +215,7 @@ jobs:
           files: |
             nav.mp4
             gfxinfo-*.txt
+            home.png
+            sheikh.png
+            logcat.txt
           fail_on_unmatched_files: false
