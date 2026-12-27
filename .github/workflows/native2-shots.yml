@@ -21,12 +21,34 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Cache Robolectric jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ runner.os }}-v1
+      - name: Pre-fetch Robolectric android-all jar
+        run: |
+          V=14-robolectric-10818077-i6
+          D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$V"
+          mkdir -p "$D"
+          for i in 1 2 3 4 5 6; do
+            if [ -s "$D/android-all-instrumented-$V.jar" ]; then break; fi
+            echo "attempt $i"
+            curl -fsSL --retry 3 --retry-delay 5 "https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$V/android-all-instrumented-$V.jar" -o "$D/android-all-instrumented-$V.jar" || true
+            sleep 8
+          done
+          ls -l "$D" || true
       - name: Render screens
         working-directory: native2
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew --no-daemon :app:testDebugUnitTest 2>&1 | tee shots.log ||             (echo "retry after transient failure"; sleep 45; ./gradlew --no-daemon :app:testDebugUnitTest 2>&1 | tee -a shots.log)
+          for i in 1 2 3 4; do
+            ./gradlew --no-daemon :app:testDebugUnitTest 2>&1 | tee -a shots.log && break
+            echo "attempt $i failed, retrying"
+            sleep 30
+          done
+          grep -q "BUILD SUCCESSFUL" shots.log
       - name: Clear old screenshots release
         if: always()
         env:
