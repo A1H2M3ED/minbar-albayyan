@@ -172,7 +172,7 @@
             android:layout_width="match_parent"
             android:layout_height="152dp"
             android:layout_marginTop="12dp"
-            android:background="@drawable/home_row_glass"
+            android:background="@drawable/home_row_glass_b"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="18dp">
@@ -186,7 +186,7 @@
                     android:layout_width="61dp"
                     android:layout_height="61dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/icon_tile_glass">
+                    android:background="@drawable/icon_tile_glass_light">
                     <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
