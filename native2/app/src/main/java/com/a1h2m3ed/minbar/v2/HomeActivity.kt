@@ -54,7 +54,16 @@ class HomeActivity : Activity() {
         }
         val menu = findViewById<View>(R.id.home_menu)
         findViewById<View>(R.id.home_menu_btn)?.setOnClickListener {
-            menu?.visibility = if (menu?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+            val m = menu ?: return@setOnClickListener
+            if (m.visibility == View.VISIBLE) {
+                m.animate().alpha(0f).translationX(28f * resources.displayMetrics.density)
+                    .setDuration(180L).withEndAction { m.visibility = View.GONE }.start()
+            } else {
+                m.visibility = View.VISIBLE
+                m.alpha = 0f
+                m.translationX = 40f * resources.displayMetrics.density
+                m.animate().alpha(1f).translationX(0f).setDuration(250L).start()
+            }
         }
 
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {

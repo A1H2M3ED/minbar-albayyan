@@ -102,6 +102,12 @@ class SermonsActivity : Activity() {
                 )
             }
             container?.addView(row)
+            // stagger: كل صف يدخل من تحت بعد اللي قبله
+            val d = resources.displayMetrics.density
+            row.alpha = 0f
+            row.translationY = 18f * d
+            row.animate().alpha(1f).translationY(0f)
+                .setStartDelay(60L + i * 55L).setDuration(320L).start()
         }
     }
 }
