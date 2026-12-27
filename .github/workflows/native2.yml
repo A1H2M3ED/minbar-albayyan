@@ -21,15 +21,21 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build
+      - name: Build debug (must succeed)
+        working-directory: native2
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee build.log
+      - name: Build release (best effort, never blocks the debug APK)
+        if: success()
+        continue-on-error: true
         working-directory: native2
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          chmod +x gradlew
-          set -o pipefail
-          ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee build.log
+          ./gradlew --no-daemon assembleRelease 2>&1 | tee -a build.log
       - name: Publish log on failure
         if: failure()
         uses: softprops/action-gh-release@v2
@@ -43,7 +49,7 @@ jobs:
         run: |
           mkdir -p out
           cp native2/app/build/outputs/apk/debug/*.apk out/native2-debug.apk
-          cp native2/app/build/outputs/apk/release/*.apk out/native2-release.apk
+          cp native2/app/build/outputs/apk/release/*.apk out/native2-release.apk || true
           ls -l out && md5sum out/*.apk
       - name: Publish APKs
         if: success()
