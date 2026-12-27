@@ -21,12 +21,12 @@
 
         <ImageView
             android:id="@+id/list_back"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_gravity="right|center_vertical"
-            android:layout_marginRight="18dp"
+            android:layout_marginRight="20dp"
             android:background="@drawable/circle_glass"
-            android:padding="9dp"
+            android:padding="10dp"
             android:src="@drawable/ic_back"
             android:contentDescription="رجوع"  />
     </FrameLayout>
@@ -50,8 +50,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="30dp"
-            android:paddingRight="30dp"
+            android:paddingLeft="19dp"
+            android:paddingRight="19dp"
             android:paddingTop="24dp"
             android:paddingBottom="24dp" />
     </ScrollView>

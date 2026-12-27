@@ -35,11 +35,11 @@ class SheikhsActivity : Activity() {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding((14 * d).toInt(), 0, (14 * d).toInt(), 0)
-                background = resources.getDrawable(R.drawable.glass_row, theme)
+                setPadding((12 * d).toInt(), 0, (12 * d).toInt(), 0)
+                background = resources.getDrawable(R.drawable.row_glass, theme)
                 layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, (72 * d).toInt()
-                ).apply { bottomMargin = (10 * d).toInt() }
+                    ViewGroup.LayoutParams.MATCH_PARENT, (76 * d).toInt()
+                ).apply { bottomMargin = (12 * d).toInt() }
             }
 
             val avatarName = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
@@ -85,10 +85,10 @@ class SheikhsActivity : Activity() {
                 textSize = 11.5f
             })
 
-            val chevron = TextView(this).apply {
-                text = "‹"
-                setTextColor(0xFFD4A84F.toInt())
-                textSize = 20f
+            val chevron = ImageView(this).apply {
+                layoutParams = LinearLayout.LayoutParams((18 * d).toInt(), (18 * d).toInt())
+                setImageResource(R.drawable.ic_chevron_left)
+                scaleType = ImageView.ScaleType.FIT_CENTER
             }
 
             row.addView(avatar); row.addView(texts); row.addView(chevron)
