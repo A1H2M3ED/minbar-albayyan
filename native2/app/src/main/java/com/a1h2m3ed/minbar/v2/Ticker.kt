@@ -12,7 +12,7 @@ object Ticker {
     /** لما تكون true (زي وقت تصوير الشاشات) الحركة بتتخطى والقيمة النهائية بتتحط فورًا. */
     var instant = false
 
-    fun run(durationMs: Long, delayMs: Long = 0L, onUpdate: (Float) -> Unit, onEnd: (() -> Unit)? = null) {
+    fun run(durationMs: Long, delayMs: Long = 0L, onEnd: (() -> Unit)? = null, onUpdate: (Float) -> Unit) {
         if (instant) { onUpdate(1f); onEnd?.invoke(); return }
         val start = SystemClock.uptimeMillis() + delayMs
         val c = Choreographer.getInstance()
