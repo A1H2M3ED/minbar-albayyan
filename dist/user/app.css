@@ -10,7 +10,7 @@
   html,body{height:100%;width:100%}
   body{background:#08120e;color:var(--text);
     font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;overflow:hidden}
-  #stage{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#0c1e15 0%,#0e221a 10%,#091911 45%,#050e08 72%,#020603 100%)}
+  #stage{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#0d2017 0%,#0f241c 10%,#0a1b12 45%,#060f09 72%,#030805 100%)}
   #fade{position:absolute;inset:0;background:#000;z-index:20;pointer-events:none;opacity:1}
 
   /* خلفية */
@@ -283,7 +283,7 @@
   html,body{height:100%;width:100%}
   body{background:#08120e;color:var(--text);
     font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;overflow:hidden}
-  #stage{position:relative;min-height:100%;background:linear-gradient(180deg,#0c1e15 0%,#0e221a 10%,#091911 45%,#050e08 72%,#020603 100%)}
+  #stage{position:relative;min-height:100%;background:linear-gradient(180deg,#0d2017 0%,#0f241c 10%,#0a1b12 45%,#060f09 72%,#030805 100%)}
   #fade{position:absolute;inset:0;background:#000;z-index:20;pointer-events:none;opacity:1}
 
   /* خلفية */
@@ -733,7 +733,7 @@ body{background:linear-gradient(180deg,#0e2319 0%,#11281e 10%,#0a1d14 45%,#06100
 #vSplash{background:linear-gradient(180deg,
   #0c2015 0%, #0c2118 6%, #0e2418 15%, #1c2a1b 30%, #162216 45%,
   #0b180f 60%, #101a12 75%, #191e17 90%, #191c15 98%, #191c15 100%)}}
-#stage{background:linear-gradient(180deg,#0c1e15 0%,#0e221a 10%,#091911 45%,#050e08 72%,#020603 100%)}
+#stage{background:linear-gradient(180deg,#0d2017 0%,#0f241c 10%,#0a1b12 45%,#060f09 72%,#030805 100%)}
 #vHome .vhead,#vList .vhead,#vSaved .vhead,#vCredits .vhead,#vSearch .vhead,#vSermSheikhs .vhead,#vSermList .vhead,#vSermon .vhead{position:relative;z-index:5}
 #vHome .vtitle,.vtitle{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:19px;color:#f2dfae;letter-spacing:0}
 .sicon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
