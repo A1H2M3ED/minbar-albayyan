@@ -1,6 +1,7 @@
 package com.a1h2m3ed.minbar.v2
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -18,6 +19,11 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = ruqaa
         findViewById<TextView>(R.id.verse_text)?.typeface = kufi
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
+
+        findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
+            startActivity(Intent(this, SheikhActivity::class.java).putExtra("index", 0))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
 
         val ids = listOf(R.id.home_title, R.id.verse_card, R.id.row_sheikhs, R.id.row_sermons)
         val d = resources.displayMetrics.density
