@@ -53,7 +53,6 @@ class SheikhsActivity : Activity() {
                     setImageResource(avatarId)
                     clipToOutline = true
                     outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
-                    background = resources.getDrawable(R.drawable.cream_circle, theme)
                 }
             } else {
                 // مفيش صورة: أول حرف من الاسم بخط الرقعة على دايرة كريمي
