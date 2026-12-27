@@ -48,7 +48,7 @@ class SheikhsActivity : Activity() {
                 val id = resources.getIdentifier(name, "drawable", packageName)
                 if (id != 0) setImageResource(id)
                 clipToOutline = true
-                outlineProvider = ViewOutlineProvider.BACKGROUND
+                outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
                 background = resources.getDrawable(R.drawable.cream_circle, theme)
             }
 
