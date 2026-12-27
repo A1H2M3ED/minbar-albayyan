@@ -113,7 +113,7 @@ jobs:
             adb shell screenrecord --bit-rate 8000000 --time-limit 22 /sdcard/nav.mp4 &
             sleep 2
             # الرئيسية → صفحة الشيخ (كارت سيرة المشايخ)
-            adb shell input tap 540 1250
+            adb shell input tap 540 1006
             sleep 5
             adb shell dumpsys gfxinfo $PKG > gfxinfo-sheikh.txt
             adb shell input keyevent KEYCODE_BACK
@@ -130,3 +130,14 @@ jobs:
           path: |
             nav.mp4
             gfxinfo-*.txt
+
+      - name: Publish frames to release
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: native-frames
+          name: native frames (video + gfxinfo)
+          files: |
+            nav.mp4
+            gfxinfo-*.txt
+          fail_on_unmatched_files: false
