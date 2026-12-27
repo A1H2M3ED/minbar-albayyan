@@ -5,7 +5,7 @@
     android:background="@color/minbar_bg">
 
     <TextView
-        android:id="@+id/simple_title"
+        android:id="@+id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
@@ -15,7 +15,7 @@
         android:textSize="34sp" />
 
     <ImageView
-        android:id="@+id/simple_logo"
+        android:id="@+id/logo"
         android:layout_width="155dp"
         android:layout_height="155dp"
         android:layout_centerHorizontal="true"
@@ -24,7 +24,7 @@
         android:contentDescription="@string/app_name" />
 
     <TextView
-        android:id="@+id/simple_owner"
+        android:id="@+id/owner"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
@@ -34,7 +34,7 @@
         android:textSize="12sp" />
 
     <TextView
-        android:id="@+id/simple_start"
+        android:id="@+id/start"
         android:layout_width="214dp"
         android:layout_height="58dp"
         android:layout_alignParentBottom="true"
