@@ -17,9 +17,17 @@ class SplashActivity : Activity() {
         findViewById<android.widget.TextView>(R.id.splash_title)?.typeface =
             androidx.core.content.res.ResourcesCompat.getFont(this, R.font.scheherazade_regular)
 
+        // السبلاش: الخلفية بتظهر وتكبر شوية (١.٠٤ → ١)، وزرار «ابدأ» بيطلع من تحت بعدها.
         val bg = findViewById<View>(R.id.splash_bg)
         bg.alpha = 0f
-        bg.animate().alpha(1f).setDuration(500).start()
+        bg.scaleX = 1.04f
+        bg.scaleY = 1.04f
+        bg.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(700L).start()
+
+        val startBtn = findViewById<View>(R.id.start)
+        startBtn.alpha = 0f
+        startBtn.translationY = 24f * resources.displayMetrics.density
+        startBtn.animate().alpha(1f).translationY(0f).setStartDelay(620L).setDuration(420L).start()
 
         findViewById<View>(R.id.start)?.setOnClickListener { v ->
             v.animate().alpha(0.85f).scaleX(0.98f).scaleY(0.98f).setDuration(120).start()
