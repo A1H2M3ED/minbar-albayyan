@@ -106,8 +106,10 @@ class SermonsActivity : Activity() {
             val d = resources.displayMetrics.density
             row.alpha = 0f
             row.translationY = 18f * d
-            row.animate().alpha(1f).translationY(0f)
-                .setStartDelay(60L + i * 55L).setDuration(320L).start()
+            Ticker.run(340L, 60L + i * 55L) { p ->
+                row.alpha = p
+                row.translationY = (1f - p) * 18f * d
+            }
         }
     }
 }

@@ -61,8 +61,10 @@ class HomeActivity : Activity() {
             } else {
                 m.visibility = View.VISIBLE
                 m.alpha = 0f
-                m.translationX = 40f * resources.displayMetrics.density
-                m.animate().alpha(1f).translationX(0f).setDuration(250L).start()
+                Ticker.run(260L) { p ->
+                    m.alpha = p
+                    m.translationX = (1f - p) * 40f * resources.displayMetrics.density
+                }
             }
         }
 
@@ -110,27 +112,42 @@ class HomeActivity : Activity() {
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
 
-        // حركة دخول الرئيسية زي الفيديو: العنوان fade، كارت الآية يكبر ٩٥→١٠٠٪، والكارتين من تحت بالتتابع
+        // حركة دخول الرئيسية زي الفيديو (Choreographer: بتشتغل حتى لو حركات الجهاز مقفولة)
         val d = resources.displayMetrics.density
-        findViewById<View>(R.id.home_title)?.let { t ->
-            t.alpha = 0f
-            t.animate().alpha(1f).setDuration(300L).start()
+        val title = findViewById<View>(R.id.home_title)
+        val verse = findViewById<View>(R.id.verse_card)
+        val verseText = findViewById<View>(R.id.verse_text)
+        val verseRef = findViewById<View>(R.id.verse_ref)
+        val rows = listOfNotNull(findViewById<View>(R.id.row_sheikhs), findViewById<View>(R.id.row_sermons))
+
+        title?.alpha = 0f
+        verse?.alpha = 0f
+        verse?.scaleX = 0.92f
+        verse?.scaleY = 0.92f
+        verseText?.alpha = 0f
+        verseText?.translationY = 14f * d
+        verseRef?.alpha = 0f
+        rows.forEach { it.alpha = 0f; it.translationY = 34f * d }
+
+        Ticker.run(420L) { p ->
+            title?.alpha = p
+            title?.translationY = (1f - p) * -10f * d
         }
-        findViewById<View>(R.id.verse_card)?.let { c ->
-            c.alpha = 0f
-            c.scaleX = 0.95f
-            c.scaleY = 0.95f
-            c.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                .setStartDelay(120L).setDuration(420L).start()
+        Ticker.run(520L, 140L) { p ->
+            verse?.alpha = p
+            verse?.scaleX = 0.92f + 0.08f * p
+            verse?.scaleY = 0.92f + 0.08f * p
         }
-        listOf(R.id.row_sheikhs, R.id.row_sermons).forEachIndexed { i, id ->
-            val v = findViewById<View>(id) ?: return@forEachIndexed
-            v.alpha = 0f
-            v.translationY = 26f * d
-            v.animate().alpha(1f).translationY(0f)
-                .setStartDelay(420L + i * 120L)
-                .setDuration(420L)
-                .start()
+        Ticker.run(520L, 360L) { p ->
+            verseText?.alpha = p
+            verseText?.translationY = (1f - p) * 14f * d
+        }
+        Ticker.run(380L, 560L) { p -> verseRef?.alpha = p }
+        rows.forEachIndexed { i, v ->
+            Ticker.run(460L, 520L + i * 160L) { p ->
+                v.alpha = p
+                v.translationY = (1f - p) * 34f * d
+            }
         }
     }
 

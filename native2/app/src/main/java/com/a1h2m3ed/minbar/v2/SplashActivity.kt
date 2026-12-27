@@ -20,14 +20,21 @@ class SplashActivity : Activity() {
         // السبلاش: الخلفية بتظهر وتكبر شوية (١.٠٤ → ١)، وزرار «ابدأ» بيطلع من تحت بعدها.
         val bg = findViewById<View>(R.id.splash_bg)
         bg.alpha = 0f
-        bg.scaleX = 1.04f
-        bg.scaleY = 1.04f
-        bg.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(700L).start()
+        bg.scaleX = 1.06f
+        bg.scaleY = 1.06f
+        Ticker.run(760L) { p ->
+            bg.alpha = p
+            bg.scaleX = 1.06f - 0.06f * p
+            bg.scaleY = 1.06f - 0.06f * p
+        }
 
         val startBtn = findViewById<View>(R.id.start)
         startBtn.alpha = 0f
         startBtn.translationY = 24f * resources.displayMetrics.density
-        startBtn.animate().alpha(1f).translationY(0f).setStartDelay(620L).setDuration(420L).start()
+        Ticker.run(460L, 660L) { p ->
+            startBtn.alpha = p
+            startBtn.translationY = (1f - p) * 24f * resources.displayMetrics.density
+        }
 
         findViewById<View>(R.id.start)?.setOnClickListener { v ->
             v.animate().alpha(0.85f).scaleX(0.98f).scaleY(0.98f).setDuration(120).start()
