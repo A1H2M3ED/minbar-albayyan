@@ -1,0 +1,102 @@
+name: Build Android APK (debug)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Java 21 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK packages
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK=$SDK"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKM=$(command -v sdkmanager || ls "$SDK"/cmdline-tools/*/bin/sdkmanager | head -1)
+          echo "sdkmanager=$SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" | tail -3 || true
+          ls "$SDK/platforms" "$SDK/build-tools"
+
+      - name: Install dependencies
+        run: npm ci || npm i
+
+      - name: Build web bundles
+        run: node build.mjs
+
+      - name: Add / sync Capacitor Android
+        run: |
+          set -e
+          if [ ! -d android ]; then npx cap add android; fi
+          # Capacitor 6 ships Gradle 8.2.1, which cannot run on JDK 21. Bump to 8.7.
+          sed -i 's#gradle-8\.2\.1-all\.zip#gradle-8.7-bin.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          npx cap sync android
+          chmod +x android/gradlew
+          java -version
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Launcher icons
+        run: |
+          set -e
+          RES=android/app/src/main/res
+          for d in android-icons/mipmap-*; do
+            n=$(basename "$d")
+            mkdir -p "$RES/$n"
+            cp -f "$d"/*.png "$RES/$n/"
+          done
+          rm -f "$RES/drawable/ic_launcher_background.xml"
+          cp -f android-icons/adaptive/ic_launcher_background.png "$RES/drawable/ic_launcher_background.png"
+          for d in "$RES"/mipmap-mdpi "$RES"/mipmap-hdpi "$RES"/mipmap-xhdpi "$RES"/mipmap-xxhdpi "$RES"/mipmap-xxxhdpi; do
+            cp -f android-icons/adaptive/ic_launcher_foreground.png "$d/ic_launcher_foreground.png"
+          done
+          for f in "$RES"/mipmap-anydpi-v26/ic_launcher.xml "$RES"/mipmap-anydpi-v26/ic_launcher_round.xml; do
+            cat > "$f" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_background"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          XML
+          done
+
+      - name: Assemble debug APK
+        run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: minbar-albayyan-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish APK to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view apk-debug >/dev/null 2>&1 || gh release create apk-debug \
+            --title "منبر البيان — Debug APK" \
+            --notes "نسخة debug للتجربة (من غير توقيع release)." \
+            --prerelease
+          gh release upload apk-debug android/app/build/outputs/apk/debug/app-debug.apk --clobber

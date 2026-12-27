@@ -1,0 +1,312 @@
+/* منبر البيان — التطبيق الحقيقي (نسخة أولى) */
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  const LS = 'minbar.content';
+  const REMOTE = window.MINBAR_REMOTE || '';
+
+  /* ---------- البيانات + التحديث عن بُعد ---------- */
+  let C = window.BUNDLED;
+  try {
+    const s = localStorage.getItem(LS);
+    if (s) { const j = JSON.parse(s); if ((j.version || 0) > (C.version || 0)) C = j; }
+  } catch (e) {}
+  function saveC(j) { C = j; try { localStorage.setItem(LS, JSON.stringify(j)); } catch (e) {} }
+
+  async function ota(manual) {
+    if (!REMOTE) { if (manual) toast('التطبيق محدَّث'); return; }
+    try {
+      const r = await fetch(REMOTE + '?t=' + Date.now(), { cache: 'no-store' });
+      const j = await r.json();
+      if (!C || (j.version || 0) > (C.version || 0)) { saveC(j); renderAll(); toast('تم التحديث'); }
+      else if (manual) toast('التطبيق محدَّث');
+    } catch (e) { if (manual) toast('جارٍ التحديث · تحقق من الاتصال'); }
+  }
+
+  /* ---------- اللمعة ---------- */
+  window.__shine = function (t, sel) {
+    const list = document.querySelectorAll(sel);
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i];
+      const cfg = (e.dataset.shine || '115,0.30,7.4,11').split(',');
+      const ang = +cfg[0], op = +cfg[1], per = +cfg[2], wid = +cfg[3];
+      const stag = (cfg[4] !== undefined && cfg[4] !== '') ? +cfg[4] : i * 0.34;
+      if (!e.__sh) {
+        e.classList.add('shine');
+        const s2e = document.createElement('span'); s2e.className = 'csh'; e.appendChild(s2e);
+        const g = document.createElement('span'); g.className = 'edge'; e.appendChild(g);
+        s2e.style.background = 'linear-gradient(' + ang + 'deg, rgba(255,255,255,0) 0%, rgba(255,255,255,' + op +
+          ') 44%, rgba(246,220,164,' + (op * 0.75).toFixed(3) + ') 56%, rgba(255,255,255,0) 100%)';
+        s2e.style.width = wid + '%';
+        e.__sh = 1;
+      }
+      const s2 = e.querySelector('.csh'); if (!s2) continue;
+      const p = (((t / per) + stag) % 1 + 1) % 1, win = 0.50, q = Math.min(1, p / win);
+      s2.style.transform = 'translateX(' + (-120 + q * 600).toFixed(1) + '%) skewX(-18deg)';
+      s2.style.opacity = (p < win ? Math.sin(Math.PI * q) : 0).toFixed(3);
+    }
+  };
+  (function loop() { window.__shine(performance.now() / 1000, '.big, .row2, .srow, .player, .stext, .ayah, .bio'); requestAnimationFrame(loop); })();
+
+  function shn(el, ang, op, per, wid) { el.dataset.shine = [ang, op, per, wid || 11].join(','); return el; }
+
+  /* ---------- تنقّل ---------- */
+  const stack = ['vSplash'];
+  function show(id, noStack) {
+    $$('.view').forEach(v => v.classList.remove('on'));
+    const v = document.getElementById(id);
+    void v.offsetWidth; v.classList.add('on');
+    if (!noStack && stack[stack.length - 1] !== id) stack.push(id);
+    $('#menu').classList.remove('on'); $('#scrim').classList.remove('on');
+    window.scrollTo(0, 0);
+  }
+  function back() {
+    stack.pop();
+    show(stack[stack.length - 1] || 'vHome', true);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-back]'); if (b) { back(); return; }
+    const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go); return; }
+  });
+
+  /* ---------- عناصر ---------- */
+  function av(o) {
+    return o.img ? '<div class="av hasimg"><img src="' + o.img + '" alt=""></div>'
+                 : '<div class="av">' + (o.letter || '') + '</div>';
+  }
+  function row(o, sub, onclick) {
+    const d = document.createElement('div');
+    d.className = 'row2 glass';
+    d.innerHTML = av(o) + '<div class="rt"><b>' + o.n + '</b><i>' + sub + '</i></div>' +
+      '<svg class="arw2" width="8" height="14" viewBox="0 0 7 12" fill="none"><path d="M5.4 1.2L1 6l4.4 4.8" stroke="#cfe0d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    shn(d, 115, 0.30, 7.4, 11);
+    if (onclick) d.onclick = onclick;
+    return d;
+  }
+
+  /* ---------- الرسم ---------- */
+  function renderAll() {
+    /* الآية */
+    const a = (C.ayat && C.ayat[0]) || { text: '', ref: '' };
+    $('#ayahText').textContent = a.text; $('#ayahRef').textContent = a.ref;
+
+    /* الكارتين */
+    const bigs = $('#bigs'); bigs.innerHTML = '';
+    [['سيرة المشايخ', 'سير وأعلام · ٨ مشايخ', 'vList', 'user'],
+     ['الخطب', 'خطب ودروس صوتية · نص وصوت', 'vSermSheikhs', 'vol']].forEach(function (x) {
+      const d = document.createElement('div');
+      d.className = 'big glass row';
+      d.innerHTML = '<div class="ico2">' + (x[3] === 'user'
+        ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 100-8 4 4 0 000 8z" stroke="#fbe8bb" stroke-width="1.7"/><path d="M4.5 20c.6-3.6 3.8-5.6 7.5-5.6s6.9 2 7.5 5.6" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/></svg>'
+        : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 9.5h3l5-4v13l-5-4H4z" stroke="#fbe8bb" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9c1.4 1.6 1.4 4.4 0 6" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/></svg>')
+        + '</div><div class="txt"><b>' + x[0] + '</b><i>' + x[1] + '</i></div><svg class="arw" width="8" height="14" viewBox="0 0 7 12" fill="none"><path d="M5.4 1.2L1 6l4.4 4.8" stroke="#cfe0d8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      shn(d, x[2] === 'vList' ? 118 : 132, x[2] === 'vList' ? 0.26 : 0.22, x[2] === 'vList' ? 8.2 : 9.6, 12);
+      d.onclick = () => show(x[2]);
+      bigs.appendChild(d);
+    });
+
+    /* قايمة المشايخ */
+    const L = $('#rowsList'); L.innerHTML = '';
+    C.sheikhs.forEach(function (s, i) {
+      L.appendChild(row(s, s.short || s.y, () => openSheikh(i)));
+    });
+
+    /* مشايخ الخطب */
+    const SS = $('#rowsSermSheikhs'); SS.innerHTML = '';
+    C.sheikhs.forEach(function (s, i) {
+      const has = (C.sermons && C.sermons[s.n] && C.sermons[s.n].length) ? '' : ' · لا خطب بعد';
+      SS.appendChild(row(s, (s.short || '') + has, () => openSermList(s.n)));
+    });
+
+    /* المحفوظات */
+    const SV = $('#rowsSaved'); SV.innerHTML = '';
+    const saved = C.sheikhs.slice(0, 2);
+    if (!saved.length) SV.innerHTML = '<div class="row2 glass"><div class="rt"><b>لا محفوظات بعد</b><i>ابدأ بسماع خطبة</i></div></div>';
+    saved.forEach(s => SV.appendChild(row(s, 'آخر موضع: بداية السيرة', () => show('vSheikh'))));
+
+    /* المصادر */
+    const CR = $('#credRows'); CR.innerHTML = '';
+    (C.credits || []).forEach(function (o) {
+      const d = document.createElement('div'); d.className = 'row2 glass';
+      d.style.padding = '12px 14px';
+      d.innerHTML = '<div class="rt" style="text-align:right"><b style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:13px">' + o.n + '</b><i>' + o.c + '</i></div>';
+      CR.appendChild(d);
+    });
+  }
+
+  /* ---------- صفحة الشيخ ---------- */
+  let curSheikh = 0;
+  function openSheikh(i) {
+    curSheikh = i; const s = C.sheikhs[i];
+    $('#shName').textContent = s.n;
+    const b = $('#sbody');
+    b.innerHTML =
+      '<div class="hero">' + (s.img ? '<img src="' + s.img + '" alt="">' : '<div class="heroL">' + (s.letter || '') + '</div>') +
+      '<div class="heroT"><b>' + s.n + '</b><i>' + (s.short || '') + '</i></div></div>' +
+      '<div class="bio shine" data-shine="92,0.44,9.2,16,0"><h3>المولد والنشأة</h3><p>' + (s.born || '—') + '</p></div>' +
+      '<div class="bio shine" data-shine="124,0.36,9.2,16,0.06"><h3>التعليم والعمل</h3><p>' + (s.edu || '—') + '</p></div>' +
+      '<div class="bio shine" data-shine="150,0.40,9.2,16,0.12"><h3>الوفاة</h3><p>' + (s.died || '—') + '</p></div>' +
+      '<div class="bio shine" data-shine="100,0.36,10.6,15,0.3"><h3>من آثاره</h3><p>' + (s.works || '—') + '</p></div>';
+    show('vSheikh');
+  }
+
+  /* ---------- خطب الشيخ ---------- */
+  let curSermList = '';
+  function openSermList(name) {
+    curSermList = name;
+    const list = (C.sermons && C.sermons[name]) || [];
+    const box = $('#sermRows'); box.innerHTML = '';
+    const sh = C.sheikhs.find(s => s.n === name) || { n: name };
+    const head = document.createElement('div');
+    head.className = 'row2 glass'; head.style.padding = '12px 14px'; head.style.marginBottom = '10px';
+    head.innerHTML = av(sh) + '<div class="rt"><b>' + name + '</b><i>' + AR(list.length) + ' خطب</i></div>';
+    box.appendChild(head);
+    if (!list.length) {
+      const e = document.createElement('div'); e.className = 'row2 glass';
+      e.innerHTML = '<div class="rt"><b>لا خطب بعد</b><i>هنضيف خطب الشيخ قريبًا</i></div>'; box.appendChild(e);
+    }
+    list.forEach(function (o, i) {
+      const d = document.createElement('div'); d.className = 'srow glass';
+      d.innerHTML = '<div class="si"><svg width="13" height="13" viewBox="0 0 24 24" fill="#20180a"><path d="M8 5l11 7-11 7z"/></svg></div>' +
+        '<div class="st"><b>' + o.t + '</b><i>' + AR(o.d) + ' دقيقة · ' + o.size + ' ميجا</i></div>' +
+        '<div class="dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/></svg></div>';
+      shn(d, 122, 0.24, 8.4, 10);
+      d.querySelector('.si').onclick = ev => { ev.stopPropagation(); openSermon(o); };
+      d.querySelector('.st').onclick = ev => { ev.stopPropagation(); openSermon(o); };
+      d.querySelector('.dl').onclick = ev => { ev.stopPropagation(); download(o, ev.currentTarget); };
+      box.appendChild(d);
+    });
+    show('vSermList');
+  }
+
+  /* ---------- تنزيل (تجريبي) ---------- */
+  function download(o, dlEl) {
+    if (dlEl.dataset.done) { toast('متنزلة بالفعل'); return; }
+    const pct = document.createElement('div'); pct.className = 'pct'; pct.textContent = '٠٪';
+    dlEl.appendChild(pct);
+    let p = 0;
+    const t = setInterval(function () {
+      p += 12 + Math.random() * 14;
+      if (p >= 100) {
+        clearInterval(t); dlEl.classList.add('done'); pct.remove();
+        dlEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.4 4.4L19 6.6" stroke="#a9e6bd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        dlEl.dataset.done = '1'; toast('تم التنزيل · تشتغل بدون إنترنت');
+      } else pct.textContent = AR(Math.round(p)) + '٪';
+    }, 220);
+  }
+
+  /* ---------- المشغّل ---------- */
+  const au = $('#au');
+  let curSermon = null, rate = 1;
+  function fmt(s) { s = Math.max(0, s | 0); return AR(Math.floor(s / 60)) + ':' + AR(('0' + (s % 60)).slice(-2)); }
+  function openSermon(o) {
+    curSermon = o;
+    $('#sTitle').textContent = o.t;
+    $('#sSub').textContent = curSermList + ' · ' + AR(o.d) + ' دقيقة';
+    $('#offChip').textContent = 'متنزلة · ' + o.size + ' ميجا · تشتغل بدون إنترنت';
+    $('#stextIn').innerHTML = String(o.text || '').split('\n').filter(Boolean).map(p => '<p class="seg">' + p + '</p>').join('');
+    au.src = o.audio || '';
+    $('#ptot').textContent = fmt((o.d || 0) * 60);
+    paint(0, (o.d || 0) * 60);
+    show('vSermon');
+  }
+  function paint(pos, dur) {
+    const f = dur ? Math.min(1, pos / dur) : 0;
+    $('#pfill').style.width = (f * 100).toFixed(2) + '%';
+    $('#pdot').style.right = (f * 100).toFixed(2) + '%';
+    $('#pnow').textContent = fmt(pos);
+    const segs = $$('#stextIn .seg'); if (!segs.length) return;
+    const idx = Math.min(segs.length - 1, Math.floor(f * segs.length));
+    segs.forEach((s, i) => { s.className = 'seg' + (i === idx ? ' on' : i < idx ? ' done' : ''); });
+  }
+  au.addEventListener('timeupdate', () => paint(au.currentTime, au.duration || (curSermon ? curSermon.d * 60 : 0)));
+  au.addEventListener('play', () => { $('#pbPlay').textContent = '❚❚'; });
+  au.addEventListener('pause', () => { $('#pbPlay').textContent = '▶'; });
+  $('#pbPlay').onclick = function () {
+    if (au.paused) au.play().catch(() => toast('الصوت التجريبي غير متاح')); else au.pause();
+  };
+  $('#pbBack').onclick = () => { au.currentTime = Math.max(0, au.currentTime - 15); };
+  $('#pbFwd').onclick = () => { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 15); };
+  $('#spd').onclick = function () { rate = rate === 1 ? 1.25 : rate === 1.25 ? 1.5 : rate === 1.5 ? 2 : 1; au.playbackRate = rate; $('#spd').textContent = AR(rate) + '×'; };
+  $('#pbar').onclick = function (e) {
+    const r = this.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (r.right - e.clientX) / r.width));
+    if (au.duration) au.currentTime = f * au.duration;
+    else paint(f * ((curSermon ? curSermon.d : 0) * 60), (curSermon ? curSermon.d : 0) * 60);
+  };
+
+  /* ---------- القايمة ⋮ + بحث ---------- */
+  $('#dotsBtn').onclick = function () { $('#menu').classList.add('on'); $('#scrim').classList.add('on'); };
+  $('#scrim').onclick = function () { $('#menu').classList.remove('on'); this.classList.remove('on'); };
+  $('#upd').onclick = function () { ota(true); };
+  $('#startBtn').onclick = function () { stack.length = 0; show('vHome'); };
+  function renderSearch(q) {
+    const box = $('#rowsSearch'); box.innerHTML = '';
+    const list = q ? C.sheikhs.filter(x => x.n.indexOf(q) >= 0) : C.sheikhs;
+    list.forEach(function (x) { box.appendChild(row(x, x.short || '', () => openSheikh(C.sheikhs.indexOf(x)))); });
+    if (q) {
+      const hits = [];
+      Object.keys(C.sermons || {}).forEach(k => C.sermons[k].forEach(o => { if (o.t.indexOf(q) >= 0) hits.push([k, o]); }));
+      hits.forEach(function (h) {
+        box.appendChild(row({ n: h[1].t, letter: 'خ' }, h[0] + ' · ' + AR(h[1].d) + ' دقيقة', () => { openSermList(h[0]); setTimeout(() => openSermon(h[1]), 60); }));
+      });
+    }
+    if (!box.children.length) box.innerHTML = '<div class="row2 glass"><div class="rt"><b>لا نتائج</b><i>جرّب اسم شيخ أو عنوان خطبة</i></div></div>';
+  }
+  $('#searchBtn').onclick = function () { show('vSearch'); renderSearch($('#q').value.trim()); };
+  $('#q').addEventListener('input', function () { renderSearch(this.value.trim()); });
+
+  /* ---------- تشغيل ---------- */
+  renderAll();
+  ota(false);
+
+  /* ---------- تقليب الصفوف وقت السكرول (نفس مواصفات MOTION-FLIP) ---------- */
+  const K = 26, SC = 0.09, OP = 0.30, DECAY = 0.86;
+  function initFlip() {
+    const box = document.getElementById('rowsList');
+    if (!box) return;
+    let energy = 0, last = 0;
+    box.addEventListener('scroll', function () {
+      const d = Math.abs(box.scrollTop - last); last = box.scrollTop;
+      energy = Math.min(1, energy + d / 26);
+    }, { passive: true });
+    (function anim() {
+      const rows = box.children;
+      if (energy > 0.02) {
+        const br = box.getBoundingClientRect(), mid = br.top + br.height / 2, half = br.height / 2;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i], b = r.getBoundingClientRect();
+          const p = (b.top + b.height / 2 - mid) / half, ap = Math.min(1, Math.abs(p));
+          r.style.transformOrigin = '50% 50%';
+          r.style.transform = 'perspective(1000px) rotateX(' + (p * K * energy).toFixed(2) + 'deg) scale(' + (1 - ap * SC * energy).toFixed(3) + ')';
+          r.style.opacity = (1 - ap * OP * energy).toFixed(3);
+        }
+        energy *= DECAY;
+      } else if (energy !== 0) {
+        for (let i = 0; i < rows.length; i++) { rows[i].style.transform = ''; rows[i].style.opacity = '1'; }
+        energy = 0;
+      }
+      requestAnimationFrame(anim);
+    })();
+  }
+  initFlip();
+
+  /* ---------- وضع التسجيل: تنقّل تلقائي للمقارنة مع الفيديو ---------- */
+  if (new URLSearchParams(location.search).get('demo')) {
+    const steps = [[0.2,'vHome'],[1.6,'vList'],[3.4,'sheikh'],[5.2,'vSermSheikhs'],[6.4,'sermlist'],[7.6,'sermon'],[9.2,'back'],[9.9,'back'],[10.6,'back']];
+    steps.forEach(function (st) {
+      setTimeout(function () {
+        if (st[1] === 'sheikh') openSheikh(0);
+        else if (st[1] === 'sermlist') openSermList(C.sheikhs[0].n);
+        else if (st[1] === 'sermon') openSermon(C.sermons[C.sheikhs[0].n][0]);
+        else if (st[1] === 'back') back();
+        else show(st[1]);
+      }, st[0] * 1000);
+    });
+  }
+
+  if (location.hash.length > 1) { const h = location.hash.slice(1); stack.length = 0; stack.push('vHome'); if (h === 'sheikh') openSheikh(0); else if (h === 'menu') { show('vHome'); document.getElementById('menu').classList.add('on'); document.getElementById('scrim').classList.add('on'); }
+    else if (h === 'sermlist') openSermList(C.sheikhs[0].n); else if (h === 'sermon') { openSermList(C.sheikhs[0].n); openSermon(C.sermons[C.sheikhs[0].n][0]); } else if (h === 'vSearch') { show('vSearch'); renderSearch(''); } else if (document.getElementById(h)) show(h); }
+  window.MB = { show: show, back: back, C: () => C, ota: ota, saveC: saveC, render: renderAll, ADMIN: false };
+})();

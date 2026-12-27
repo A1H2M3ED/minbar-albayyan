@@ -1,0 +1,16 @@
+{
+  "name": "minbar-al-bayan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منبر البيان — تطبيق السير والخطب",
+  "scripts": {
+    "build:web": "node build.mjs",
+    "sync": "npx cap sync android",
+    "apk": "cd android && ./gradlew assembleRelease"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

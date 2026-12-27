@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>منبر البيان</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  @font-face{font-family:'Aref Ruqaa';src:url('fonts/aref-ruqaa-700.woff2') format('woff2');font-weight:700;font-display:block}
+  @font-face{font-family:'Amiri Quran';src:url('fonts/amiri-quran.woff2') format('woff2');font-display:block}
+  @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/NotoKufiArabic-Regular.ttf');font-weight:400;font-display:block}
+  @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/NotoKufiArabic-Bold.ttf');font-weight:700;font-display:block}
+  @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/NotoNaskhArabic-Regular.ttf');font-display:block}
+  html,body{height:100%;margin:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  #stage{position:fixed;inset:0;overflow:hidden}
+  .view{position:absolute;inset:0;display:none;opacity:1}
+  .view:not(.on){display:none!important}
+  .view.on{display:block;animation:vin .5s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes vin{from{opacity:0;transform:scale(1.045) translateY(10px)}to{opacity:1;transform:none}}
+  .big,.srow{opacity:1!important;transform:none!important}
+  #vList .rows{overflow-y:auto;overflow-x:hidden;perspective:1000px;-webkit-overflow-scrolling:touch}
+  .row2,.srow,.big{cursor:pointer}
+  /* السبلاش */
+  #vSplash{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px}
+  #vSplash .logo{width:168px;height:168px;border-radius:50%;margin-bottom:22px;position:relative;
+    box-shadow:0 0 0 1.5px rgba(246,220,164,.45),0 0 46px rgba(212,168,79,.35),0 20px 50px rgba(0,0,0,.5)}
+  #vSplash .logo img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+  #vSplash h1{font-family:'Aref Ruqaa',serif;font-size:40px;color:#f6dca4;margin:0 0 10px;font-weight:700}
+  #vSplash .dev{font-family:'Cairo',sans-serif;letter-spacing:2px;font-size:13px;color:#c9dbd2;margin-bottom:6px}
+  #vSplash .desc{font-size:12.5px;color:#9db4aa;line-height:1.9;margin:0 0 30px;max-width:300px}
+  #vSplash .start{display:flex;align-items:center;gap:10px;padding:14px 44px;border-radius:999px;
+    font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:16px;color:#20180a;
+    background:linear-gradient(160deg,#f6dca4,#d4a84f);
+    box-shadow:0 14px 30px rgba(212,168,79,.35),inset 0 1px 0 rgba(255,255,255,.75)}
+  #vSplash .start:active{transform:scale(.97)}
+  /* الرئيسية */
+  .ayah{position:relative;margin:14px 18px 0;padding:26px 18px;border-radius:26px;text-align:center;overflow:hidden}
+  .ayah .q{font-family:'Amiri Quran',serif;font-size:22px;line-height:1.9;color:#f6dca4;position:relative;z-index:3}
+  .ayah .rf{margin-top:12px;font-size:11px;color:#a9c0b6;position:relative;z-index:3}
+  .ayah .orn{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;z-index:3}
+  .ayah .orn i{display:block;width:34px;height:1px;background:linear-gradient(90deg,rgba(246,220,164,0),rgba(246,220,164,.55))}
+  .ayah .orn b{width:4px;height:4px;border-radius:50%;background:#f6dca4;display:block}
+  #menu{position:absolute;top:64px;left:14px;right:14px;z-index:40;display:none;padding:8px}
+
+  /* قايمة ⋮ — تخطيط خاص بالتطبيق */
+  #menu{position:absolute;top:64px;left:14px;right:14px;z-index:40;padding:10px 10px 16px;border-radius:22px;box-sizing:border-box}
+  #menu .mi{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:16px;position:relative}
+  #menu .mi .mico{width:34px;height:34px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:rgba(246,215,150,.12);border:1px solid rgba(246,215,150,.30)}
+  #menu .mi>div:last-child{flex:1;min-width:0;text-align:right}
+  #menu .mi b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:12.5px;font-weight:700;color:#f3f7f5;line-height:1.5}
+  #menu .mi i{display:block;font-style:normal;font-size:10.5px;color:#b6c9c1;margin-top:1px;line-height:1.5}
+  #menu .msep{height:1px;background:rgba(255,255,255,.13);margin:5px 8px}
+  #menu .mi .mico svg{display:block}
+  #menu.on{display:block!important;opacity:1!important;transform:none!important;visibility:visible!important;animation:vin .28s ease both}
+  #scrim{position:absolute;inset:0;background:rgba(4,12,9,.45);z-index:35;display:none}
+  #scrim.on{display:block}
+  .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:36px;z-index:90;padding:10px 18px;border-radius:999px;
+    font-size:12px;color:#f3f7f5;background:rgba(20,44,34,.95);border:1px solid rgba(246,220,164,.3);display:none}
+  .toast.on{display:block}
+  .rows{padding:0 14px 24px}
+  .vhead{position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px;z-index:5}
+  .vback{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28)}
+  .vtitle{font-family:'Aref Ruqaa',serif;font-size:22px;color:#f6dca4}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="view on" id="vSplash">
+    <div class="logo"><img src="img/logo.png" alt=""></div>
+    <h1>منبر البيان</h1>
+    <div class="dev">A1H2M3ED</div>
+    <p class="desc">سير المشايخ وأعلامهم، وخطبهم ودروسهم صوتًا ونصًّا، تعمل بدون إنترنت.</p>
+    <div class="start" id="startBtn">ابدأ</div>
+  </div>
+
+  <div class="view" id="vHome">
+    <div class="vhead">
+      <div class="hright"><div class="dots" id="dotsBtn"><span></span><span></span><span></span></div></div>
+      <div class="vtitle">منبر البيان</div>
+      <div class="hleft"><div class="srch" id="searchBtn">بحث</div></div>
+    </div>
+    <div class="ayah glass shine" data-shine="100,0.28,9.0,13"><div class="orn"><i></i><b></b><i></i></div>
+      <div class="q" id="ayahText"></div><div class="rf" id="ayahRef"></div></div>
+    <div class="bigs" id="bigs"></div>
+  </div>
+
+  <div class="view" id="vList">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">سيرة المشايخ</div><div style="width:36px"></div></div>
+    <div class="rows" id="rowsList"></div>
+  </div>
+
+  <div class="view" id="vSheikh">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle" id="shName"></div><div style="width:36px"></div></div>
+    <div class="sbody" id="sbody"></div>
+  </div>
+
+  <div class="view" id="vSermSheikhs">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">الخطب</div><div style="width:36px"></div></div>
+    <div class="rows" id="rowsSermSheikhs"></div>
+  </div>
+
+  <div class="view" id="vSermList">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">خطب الشيخ</div><div style="width:36px"></div></div>
+    <div class="rows" id="sermRows"></div>
+  </div>
+
+  <div class="view" id="vSermon">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">الخطبة</div><div style="width:36px"></div></div>
+    <div class="shead"><div class="stitle" id="sTitle"></div><div class="ssub" id="sSub"></div>
+      <div class="schip" id="offChip">متنزلة · تشتغل بدون إنترنت</div></div>
+    <div class="glass player shine" data-shine="95,0.20,9.2,14">
+      <div class="pbar" id="pbar"><div class="pfill" id="pfill"></div><div class="pdot" id="pdot"></div></div>
+      <div class="ptimes"><span id="pnow">٠:٠٠</span><span id="ptot">٠:٠٠</span></div>
+      <div class="pbtns">
+        <div class="pb" id="pbBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 6L5 12l6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 6l-6 6 6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="pb play" id="pbPlay"><svg width="18" height="18" viewBox="0 0 24 24" fill="#20180a"><path d="M8 5l11 7-11 7z"/></svg></div>
+        <div class="pb" id="pbFwd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="spd" id="spd">١×</div>
+      </div>
+    </div>
+    <div class="stext shine" id="stext" data-shine="105,0.15,12,13"><div id="stextIn"></div></div>
+  </div>
+
+  <div class="view" id="vSaved">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">المحفوظات</div><div style="width:36px"></div></div>
+    <div class="rows" id="rowsSaved"></div>
+  </div>
+
+  <div class="view" id="vSearch">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">بحث</div><div style="width:36px"></div></div>
+    <div class="rows"><input id="q" placeholder="ابحث عن شيخ أو خطبة" style="width:100%;box-sizing:border-box;margin:6px 0 8px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#eaf3ee;font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;line-height:1.6;outline:none"><div class="shint">اكتب حرفين على الأقل — البحث بيشمل أسماء المشايخ وعناوين الخطب</div></div>
+    <div class="rows" id="rowsSearch"></div>
+  </div>
+
+  <div class="view" id="vCredits">
+    <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">عن التطبيق</div><div style="width:36px"></div></div>
+    <div class="rows" id="credRows"></div>
+  </div>
+
+  <div id="scrim"></div>
+  <div id="menu" class="glass">
+    <div class="mi" data-go="vSaved"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-4-5 4V4z" stroke="#fbe8bb" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><b>المحفوظات</b><i>متابعة من حيث توقفت</i></div></div>
+    <div class="mi" data-go="vCredits"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#fbe8bb" stroke-width="1.7"/><path d="M12 11v5" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="#fbe8bb"/></svg></div><div><b>عن التطبيق</b><i>مصادر الصور ورخصها</i></div></div>
+    <div class="mi" id="upd"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 11-2.4-5.7" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/><path d="M20 4v4h-4" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>تحديث يدوي</b><i>جلب أحدث السير والخطب</i></div></div>
+    <div class="mi"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="#fbe8bb" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>للتواصل</b><i>ahsal126g@gmail.com</i></div></div>
+    <a class="mi" href="https://wa.me/201553250490" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16v10H9l-5 4v-14z" stroke="#fbe8bb" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div><b>مراسلة عبر واتساب</b><i>للاقتراحات والملاحظات</i></div></a>
+    <div class="mi"><div class="mico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 12a3.6 3.6 0 100-7.2 3.6 3.6 0 000 7.2z" stroke="#fbe8bb" stroke-width="1.7"/><path d="M5 20c.6-3.3 3.5-5 7-5s6.4 1.7 7 5" stroke="#fbe8bb" stroke-width="1.7" stroke-linecap="round"/></svg></div><div><b>صاحب التطبيق</b><i>A1H2M3ED</i></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<audio id="au" preload="metadata"></audio>
+<script>
+  /* لينك المحتوى الخارجي — يتغيّر هنا فقط بعد ما نرفع content.json */
+  window.MINBAR_REMOTE = window.MINBAR_REMOTE || '';
+</script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
