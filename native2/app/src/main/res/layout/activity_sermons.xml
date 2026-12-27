@@ -19,18 +19,16 @@
             android:textColor="@color/gold"
             android:textSize="26sp" />
 
-        <TextView
+        <ImageView
             android:id="@+id/sermons_back"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:layout_gravity="right|center_vertical"
             android:layout_marginRight="18dp"
             android:background="@drawable/circle_glass"
-            android:gravity="center"
-            android:text=">"
-            android:textColor="@color/gold_light"
-            android:textDirection="ltr"
-            android:textSize="20sp" />
+            android:padding="9dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="رجوع" />
     </FrameLayout>
 
     <TextView
