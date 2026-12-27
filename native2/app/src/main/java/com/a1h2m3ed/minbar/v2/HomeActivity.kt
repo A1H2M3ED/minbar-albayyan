@@ -2,6 +2,9 @@ package com.a1h2m3ed.minbar.v2
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -35,7 +38,19 @@ class HomeActivity : Activity() {
             }
         }
 
-        findViewById<TextView>(R.id.home_menu_owner)?.typeface = ruqaa
+        findViewById<TextView>(R.id.home_menu_owner)?.let { owner ->
+            owner.typeface = ruqaa
+            // تدرج الاسم الذهبي زي الفيديو: فاتح فوق (242,229,186) → غامق تحت (191,152,73)
+            owner.post {
+                val fm = owner.paint.fontMetrics
+                owner.paint.shader = LinearGradient(
+                    0f, fm.ascent, 0f, fm.descent,
+                    Color.rgb(242, 229, 186), Color.rgb(191, 152, 73),
+                    Shader.TileMode.CLAMP
+                )
+                owner.invalidate()
+            }
+        }
         val menu = findViewById<View>(R.id.home_menu)
         findViewById<View>(R.id.home_menu_btn)?.setOnClickListener {
             menu?.visibility = if (menu?.visibility == View.VISIBLE) View.GONE else View.VISIBLE

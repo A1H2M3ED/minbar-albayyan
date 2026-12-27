@@ -290,7 +290,7 @@
         <LinearLayout style="@style/MenuRow">
             <ImageView style="@style/MenuIcon" android:src="@drawable/sq_person" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
-                <com.a1h2m3ed.minbar.v2.GradientTextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="26sp" android:text="أحمد محمد سلام" />
+                <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="26sp" android:text="أحمد محمد سلام" />
                 <TextView style="@style/MenuSub" android:textColor="#ADC6BC" android:text="صاحب التطبيق" />
             </LinearLayout>
         </LinearLayout>
