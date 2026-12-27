@@ -90,10 +90,11 @@
                 android:gravity="center"
                 android:maxLines="2"
                 android:ellipsize="end"
-                android:lineSpacingMultiplier="1.6"
+                android:includeFontPadding="false"
+                android:lineSpacingMultiplier="1.45"
                 android:text="إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ أَجْرًۭا كَبِيرًۭا"
                 android:textColor="@color/gold_light"
-                android:textSize="17sp" />
+                android:textSize="16sp" />
 
             <TextView
                 android:id="@+id/verse_ref"
@@ -156,7 +157,7 @@
                 android:layout_height="wrap_content"
                 android:text="‹"
                 android:textColor="@color/gold"
-                android:textSize="17sp" />
+                android:textSize="16sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -204,7 +205,7 @@
                 android:layout_height="wrap_content"
                 android:text="‹"
                 android:textColor="@color/gold"
-                android:textSize="17sp" />
+                android:textSize="16sp" />
         </LinearLayout>
 
         <Space
