@@ -71,7 +71,7 @@
   #menu a.mi b{color:#f3f7f5}
   #menu a.mi i{color:#b6c9c1}
   #menu .mi .mico svg{display:block}
-  #menu.on{display:block!important;opacity:1!important;transform:none!important;visibility:visible!important;animation:menuIn .30s cubic-bezier(.22,.61,.36,1) both}
+  #menu.on{display:block!important;visibility:visible!important;animation:menuIn .30s cubic-bezier(.22,.61,.36,1) both}
   #menu.on .mi{animation:miIn .34s cubic-bezier(.22,.61,.36,1) both}
   #menu.on .mi:nth-child(1){animation-delay:.03s}#menu.on .mi:nth-child(2){animation-delay:.06s}#menu.on .mi:nth-child(3){animation-delay:.09s}#menu.on .mi:nth-child(4){animation-delay:.12s}#menu.on .mi:nth-child(5){animation-delay:.15s}#menu.on .mi:nth-child(6){animation-delay:.18s}#menu.on .mi:nth-child(7){animation-delay:.21s}#menu.on .mi:nth-child(8){animation-delay:.24s}
   @keyframes miIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -262,4 +262,15 @@
   #vSheikh .vhead{padding:8px 18px 0}
   #vSheikh .sbody{padding-top:0;margin-top:-52px}
   #vSheikh .hero{margin:0 0 16px!important}
+</style>
+<style>
+  /* زرار التلات نقط ⋮ — زي الفيديو بالحرف: fade فقط ٠.٤٠ث، بدون تكبير ولا تأخير */
+  @keyframes dotsFade{from{opacity:0}to{opacity:1}}
+  #vHome.on .dots{animation:dotsFade .40s cubic-bezier(.25,.6,.35,1) 0s both}
+  #vHome.on .dots span{animation:none}
+</style>
+<style>
+  /* صفوف القايمة وأيقوناتها — زي الفيديو بالحرف: fade فقط ٠.٢٨ث، بدون تكبير ولا إزاحة */
+  @keyframes miFade{from{opacity:0}to{opacity:1}}
+  #menu.on .mi{animation:miFade .28s cubic-bezier(.22,.61,.36,1) both}
 </style>

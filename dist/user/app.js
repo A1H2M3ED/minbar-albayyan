@@ -554,6 +554,8 @@
   $('#q').addEventListener('input', function () { renderSearch(this.value.trim()); });
 
   /* ---------- تشغيل ---------- */
+  /* تتابع صفوف القايمة بترتيبها المرئي — ٠.١٠ث للصف الأول و٠.٠٤ث بين كل صف وصف (مقيس من الفيديو) */
+  (function(){ document.querySelectorAll('#menu .mi').forEach(function(m, i){ m.style.animationDelay = (0.10 + i * 0.04).toFixed(2) + 's'; }); })();
   renderAll();
   ota(false);
 
