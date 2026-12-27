@@ -121,12 +121,12 @@
             android:padding="18dp">
 
             <ImageView
-                android:layout_width="61dp"
-                android:layout_height="61dp"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
                 android:background="@drawable/icon_squircle"
-                android:padding="17dp"
+                android:padding="15dp"
                 android:src="@drawable/ic_person"
-                android:tint="#EFDFB6"
+                android:tint="#EFE4C0"
                 android:contentDescription="سيرة المشايخ" />
 
             <LinearLayout
@@ -170,12 +170,12 @@
             android:padding="18dp">
 
             <ImageView
-                android:layout_width="61dp"
-                android:layout_height="61dp"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
                 android:background="@drawable/icon_squircle"
-                android:padding="17dp"
+                android:padding="15dp"
                 android:src="@drawable/ic_speaker"
-                android:tint="#EFDFB6"
+                android:tint="#EFE4C0"
                 android:contentDescription="الخطب" />
 
             <LinearLayout
