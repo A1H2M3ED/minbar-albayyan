@@ -6,21 +6,10 @@ import android.os.Process
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.a1h2m3ed.minbar.app.ui.MinbarApp
 import com.a1h2m3ed.minbar.app.ui.MinbarTheme
 import java.io.File
@@ -29,61 +18,67 @@ import kotlin.system.exitProcess
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // ١) علامة إن الـonCreate اتنفذ فعلاً
-        runCatching { File(filesDir, "boot.txt").writeText("STARTED ${System.currentTimeMillis()}\n") }
+        logStep("STEP0_enter")
+        installCrashHandler()
 
-        // ٢) أي استثناء غير ملتقط → يتكتب في ملف، والتطبيق يفتح شاشة تعرضه
-        Thread.setDefaultUncaughtExceptionHandler { _, e ->
-            val trace = e.stackTraceToString()
-            runCatching { File(filesDir, "crash.txt").writeText(trace) }
-            runCatching {
-                startActivity(
-                    Intent(this, MainActivity::class.java)
-                        .putExtra(EXTRA_CRASH, trace)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                )
-            }
-            Process.killProcess(Process.myPid())
-            exitProcess(10)
+        try {
+            enableEdgeToEdge()
+            logStep("STEP1_edgeToEdge")
+        } catch (t: Throwable) {
+            crashNow(t)
         }
 
-        val previousCrash = intent?.getStringExtra(EXTRA_CRASH)
-
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        logStep("STEP2_super")
 
-        setContent {
-            MinbarTheme {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    if (previousCrash != null) {
-                        CrashScreen("استثناء سابق (uncaught):\n\n$previousCrash")
-                    } else {
+        try {
+            setContent {
+                MinbarTheme {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                        SideEffect { logStep("STEP4_composed") }
                         MinbarApp()
                     }
                 }
             }
+            logStep("STEP3_setContent")
+        } catch (t: Throwable) {
+            crashNow(t)
         }
     }
 
-    companion object {
-        const val EXTRA_CRASH = "diag_crash"
+    private fun installCrashHandler() {
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            val trace = "thread=${thread.name}\n" + error.stackTraceToString()
+            runCatching { File(filesDir, "crash.txt").writeText(trace) }
+            runCatching {
+                startActivity(
+                    Intent(this, CrashActivity::class.java)
+                        .putExtra(CrashActivity.EXTRA_TRACE, trace)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                )
+            }
+            // CrashActivity في عملية :crash منفصلة، فقتل العملية دي مبيأثرهاش
+            Thread.sleep(500)
+            Process.killProcess(Process.myPid())
+            exitProcess(10)
+        }
     }
-}
 
-@Composable
-private fun CrashScreen(text: String) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(Color.Black)
-            .verticalScroll(rememberScrollState())
-            .padding(12.dp)
-    ) {
-        Text(
-            text = text,
-            color = Color.Red,
-            fontSize = 10.sp,
-            modifier = Modifier.padding(bottom = 24.dp)
-        )
+    private fun crashNow(t: Throwable) {
+        logStep("STEP_ERR " + t.javaClass.simpleName + ": " + (t.message ?: ""))
+        runCatching { File(filesDir, "crash.txt").writeText(t.stackTraceToString()) }
+        runCatching {
+            startActivity(
+                Intent(this, CrashActivity::class.java)
+                    .putExtra(CrashActivity.EXTRA_TRACE, t.stackTraceToString())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
+        }
+    }
+
+    private fun logStep(step: String) {
+        runCatching {
+            File(filesDir, "steps.txt").appendText(step + " @" + System.currentTimeMillis() + "\n")
+        }
     }
 }
