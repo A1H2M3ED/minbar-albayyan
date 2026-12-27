@@ -8,13 +8,14 @@
 <meta name="msapplication-navbutton-color" content="#0d2017">
 <style>html,body{background:#0d2017;margin:0;min-height:100%}#stage{background:#0d2017}</style>
 <title>منبر البيان</title>
+<link rel="preload" href="fonts/NotoKufiArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <style>
-  @font-face{font-family:'Aref Ruqaa';src:url('fonts/aref-ruqaa-700.woff2') format('woff2');font-weight:700;font-display:block}
-  @font-face{font-family:'Amiri Quran';src:url('fonts/amiri-quran.woff2') format('woff2');font-display:block}
-  @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/NotoKufiArabic-Regular.ttf');font-weight:400;font-display:block}
-  @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/NotoKufiArabic-Bold.ttf');font-weight:700;font-display:block}
-  @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/NotoNaskhArabic-Regular.ttf');font-display:block}
+  @font-face{font-family:'Aref Ruqaa';src:url('fonts/aref-ruqaa-700.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Amiri Quran';src:url('fonts/amiri-quran.woff2') format('woff2');font-display:swap}
+  @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/NotoKufiArabic-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Noto Kufi Arabic';src:url('fonts/NotoKufiArabic-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:'Noto Naskh Arabic';src:url('fonts/NotoNaskhArabic-Regular.woff2') format('woff2');font-display:swap}
   html,body{height:100%;margin:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
   #stage{position:fixed;inset:0;overflow:hidden}
   .view{position:absolute;inset:0;display:none;opacity:1;will-change:opacity,transform}
@@ -96,7 +97,7 @@
   <div class="view on" id="vSplash">
     <div class="topline"><span id="sAyah"></span><i id="sRef"></i></div>
     <h1>منبر البيان</h1>
-    <div class="logo"><img src="img/logo.png" alt=""></div>
+    <div class="logo"><img src="img/logo.webp" alt="" width="155" height="155" decoding="async"></div>
     <div class="dev">A1H2M3ED</div>
     <p class="desc">تطبيق عربي لعرض سيرة المشايخ وخطبهم<br>ودروسهم صوتًا وكتابةً مع دعم التحديث عبر الإنترنت<br>وحفظ البيانات محليًا.</p>
     <div class="start" id="startBtn">ابدأ</div>
@@ -301,12 +302,20 @@
   .view{will-change:auto;contain:paint}
   .view.on,.view.out{will-change:opacity,transform}
   #menu{contain:paint}
+  /* ===== أداء ===== */
+  .glass{box-shadow:0 8px 20px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.32)}
+  .blob,.sweep,.ayah .w,.row2,.srow,.big,.av,.csh,.hero img{will-change:auto}
+  /* صفوف القوايم بس هي اللي بتفضل مرقّاة (أكتر شاشة بتتفتح) — الباقي وقت الحركة بس */
+  #vList .row2,#vSermSheikhs .row2{will-change:transform,opacity}
+  .view.on .srow,.view.on .big{will-change:transform,opacity}
+  .pbar i{width:100%;transform:scaleX(0);transform-origin:100% 50%;transition:transform .12s linear}
+  .bio{content-visibility:auto;contain-intrinsic-size:auto 220px}
   .view.on.bin{animation:vin .38s linear both}
   .view.out.back{animation:voutB .30s linear both}
   #menu{transition:opacity .22s ease,transform .22s cubic-bezier(.22,.61,.36,1)}
 </style>
 <style>
-  /* ===== مصادر السير ===== */
+  /* ===== مصادر السير: ترقيم + ترتيب + مسافة واضحة ===== */
   .srcbox{margin:16px 0 6px;border-radius:18px;padding:0 14px;background:rgba(255,255,255,.045);
     border:1px solid rgba(238,246,236,.18)}
   .srcbox>summary{list-style:none;cursor:pointer;padding:12px 0;font-family:'Noto Kufi Arabic',sans-serif;
@@ -314,7 +323,20 @@
   .srcbox>summary::-webkit-details-marker{display:none}
   .srcbox>summary::after{content:'›';margin-right:auto;font-size:15px;color:#9fb6ad}
   .srcbox[open]>summary::after{transform:rotate(90deg)}
-  .srcbox a{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;line-height:1.8;
-    color:#b9c9c0;text-decoration:none;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
-  #vSources .src-name{padding:14px 4px 6px;font-family:'Aref Ruqaa',serif;font-size:17px;color:#f6dca4;text-align:right}
+  .srcbox a{display:flex;align-items:flex-start;gap:9px;font-family:'Noto Kufi Arabic',sans-serif;font-size:10.5px;line-height:1.7;
+    color:#b9c9c0;text-decoration:none;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .srcbox a b{display:block;color:#dbe9e2;font-size:10.5px;font-weight:400;white-space:normal}
+  .srcbox a .u{display:block;color:#8fa89b;font-size:9.5px;margin-top:3px}
+  .srcbox a .sn,.src-n{flex:0 0 auto;min-width:18px;height:18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:9.5px;color:#f6dca4;
+    border:1px solid rgba(212,168,79,.45);font-family:'Noto Kufi Arabic',sans-serif}
+  #vSources .rows{display:block;overflow-y:auto;padding-bottom:26px}
+  #vSources .rows .row2{margin-bottom:10px;flex:0 0 auto}
+  #vSources .src-row{padding:10px 12px!important}
+  #vSources .src-link{display:flex;align-items:flex-start;gap:9px;width:100%;text-decoration:none;color:inherit;direction:rtl}
+  #vSources .src-link .rt{flex:1 1 auto;min-width:0;text-align:right}
+  #vSources .row2 .rt b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block;
+    font-family:'Noto Kufi Arabic',sans-serif;font-size:11.5px;line-height:1.65;color:#eef6ec}
+  #vSources .row2 .rt i{white-space:normal;overflow:visible;text-overflow:clip;display:block;font-size:10px;color:#8fa89b;margin-top:3px}
+  #vSources .src-name{padding:18px 4px 8px;font-family:'Aref Ruqaa',serif;font-size:16px;color:#f6dca4;text-align:right}
 </style>

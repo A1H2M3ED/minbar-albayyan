@@ -150,15 +150,23 @@
       }
       const s2 = e.querySelector('.csh'); if (!s2) continue;
       const p = (((t / per) + stag) % 1 + 1) % 1, win = 0.50, q = Math.min(1, p / win);
+      const opv = (p < win ? Math.sin(Math.PI * q) : 0).toFixed(3);
+      if (opv === '0.000' && s2.__lastOp === '0.000') continue;   // لمعة مش باينة: مفيش كتابة ولا رسم
+      if (opv === s2.__lastOp) continue;
+      s2.__lastOp = opv;
       s2.style.transform = 'translateX(' + (-120 + q * 600).toFixed(1) + '%) skewX(-18deg)';
-      s2.style.opacity = (p < win ? Math.sin(Math.PI * q) : 0).toFixed(3);
+      s2.style.opacity = opv;
     }
   };
   const SH_SEL = '.big, .row2, .srow, .player, .stext, .ayah, .bio';
   let __shList = [], __shLast = 0;
   window.__shRefresh = function () {
+    /* الشاشة الظاهرة بس — من غير قراءة layout (offsetParent كان بيجبر reflow وسط الأنميشن) */
     const all = document.querySelectorAll(SH_SEL), out = [];
-    for (let i = 0; i < all.length; i++) if (all[i].offsetParent !== null) out.push(all[i]);
+    for (let i = 0; i < all.length; i++) {
+      const v = all[i].closest('.view');
+      if (!v || v.classList.contains('on')) out.push(all[i]);
+    }
     __shList = out;
   };
   (function loop() {
@@ -185,6 +193,7 @@
       setTimeout(function () { c.classList.remove('out', 'back'); }, 440);
     }
     const v = document.getElementById(id);
+    if (LAZY[id] && !LAZY[id].built) { LAZY[id](); LAZY[id].built = 1; }   // الشاشة تتبني مرة واحدة بس
     void v.offsetWidth;
     if (dir === 'back') v.classList.add('bin'); else v.classList.remove('bin');
     v.classList.add('on');
@@ -193,8 +202,10 @@
     if (id === 'vSources') renderSources();
     window.scrollTo(0, 0);
     const vh = v.querySelector('.vhead'); if (vh) vh.classList.remove('hid');
-    if (window.__shRefresh) setTimeout(window.__shRefresh, 320);
+    if (window.__shRefresh) setTimeout(window.__shRefresh, 420);
   }
+  /* بناء الشاشات الثقيلة عند أول فتح (أو في وقت الخمول) — مش قبل أول رسم */
+  const LAZY = {};
   function back() {
     stack.pop();
     show(stack[stack.length - 1] || 'vHome', true, 'back');
@@ -224,7 +235,7 @@
 
   /* ---------- عناصر ---------- */
   function av(o) {
-    return o.img ? '<div class="av hasimg"><img src="' + o.img + '" alt=""></div>'
+    return o.img ? '<div class="av hasimg"><img src="' + o.img + '" alt="" width="46" height="46" decoding="async"></div>'
                  : '<div class="av">' + (o.letter || '') + '</div>';
   }
   function row(o, sub, onclick) {
@@ -238,7 +249,7 @@
   }
 
   /* ---------- الرسم ---------- */
-  function renderAll() {
+  function renderHome() {
     /* الآية */
     const a = (C.ayat && C.ayat[0]) || { text: '', ref: '' };
     $('#ayahText').textContent = a.text; $('#ayahRef').textContent = a.ref;
@@ -258,24 +269,32 @@
       bigs.appendChild(d);
     });
 
-    /* قايمة المشايخ */
-    const L = $('#rowsList'); L.innerHTML = '';
+    /* المحفوظات */
+    renderSaved();
+  }
+  /* الشاشات التانية: تتبني مرة واحدة، عند أول فتح أو في وقت الخمول — مش قبل أول رسم */
+  function buildRest() {
+    [renderList, renderSermSheikhs, renderCredits].forEach(function (f) { if (!f.built) { f(); f.built = 1; } });
+  }
+  function renderAll() { renderHome(); buildRest(); }
+
+  function renderList() {
+    const L = $('#rowsList'); if (!L) return; L.innerHTML = '';
     C.sheikhs.forEach(function (s, i) {
       L.appendChild(row(s, s.short || s.y, () => openSheikh(i)));
     });
+  }
 
-    /* مشايخ الخطب */
-    const SS = $('#rowsSermSheikhs'); SS.innerHTML = '';
+  function renderSermSheikhs() {
+    const SS = $('#rowsSermSheikhs'); if (!SS) return; SS.innerHTML = '';
     C.sheikhs.forEach(function (s, i) {
       const has = (C.sermons && C.sermons[s.n] && C.sermons[s.n].length) ? '' : ' · لا خطب بعد';
       SS.appendChild(row(s, (s.short || '') + has, () => openSermList(s.n)));
     });
+  }
 
-    /* المحفوظات */
-    renderSaved();
-
-    /* المصادر */
-    const CR = $('#credRows'); CR.innerHTML = '';
+  function renderCredits() {
+    const CR = $('#credRows'); if (!CR) return; CR.innerHTML = '';
     const info = document.createElement('div');
     info.className = 'row2 glass'; info.style.padding = '16px 16px 14px'; info.style.display = 'block';
     info.style.direction = 'rtl'; info.style.textAlign = 'right';
@@ -306,23 +325,39 @@
   }
 
   /* ---------- مصادر السير ---------- */
+  function hostOf(u) { try { return new URL(u, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+  function srcLabel(x) { const h = hostOf(x.u); return x.p ? (x.p + ' · ' + h) : h; }
   function srcAll() { const a = (C && Array.isArray(C.sources)) ? C.sources : []; return a.filter(function (x) { return x && x.u; }); }
-  function srcFor(name) { return srcAll().filter(function (x) { return !x.n || x.n === name || x.n === '*'; }); }
-  function renderSources() {
-    const box = $('#srcRows'); if (!box) return; box.innerHTML = '';
-    const all = srcAll(); if (!all.length) return;
-    let last = null;
+  function byRank(a, b) { return (a.r || 99) - (b.r || 99); }
+  function srcFor(name) { return srcAll().filter(function (x) { return !x.n || x.n === name || x.n === '*'; }).sort(byRank); }
+  /* مجموعات مرتّبة: الرسمي/الأساسي الأول وبعده الأخبار والمراجع — ومرقّمة ١،٢،٣ */
+  function srcGroups() {
+    const all = srcAll(), order = [], map = {};
     all.forEach(function (x) {
-      if (x.n && x.n !== last && x.n !== '*') {
-        last = x.n;
-        const h = document.createElement('div'); h.className = 'src-name'; h.textContent = x.n; box.appendChild(h);
-      }
-      const d = document.createElement('div'); d.className = 'row2 glass'; d.style.padding = '11px 14px';
-      const lnk = document.createElement('a'); lnk.href = x.u; lnk.target = '_blank'; lnk.rel = 'noopener';
-      lnk.style.cssText = 'display:block;width:100%;text-align:right;text-decoration:none;color:inherit';
-      lnk.innerHTML = '<div class="rt" style="text-align:right"><b style="font-family:\'Noto Kufi Arabic\',sans-serif;font-size:12.5px;line-height:1.6">' + (x.t || x.u) + '</b><i>' + x.u + '</i></div>';
-      d.appendChild(lnk); box.appendChild(d);
+      const k = (x.n && x.n !== '*') ? x.n : '*';
+      if (!map[k]) { map[k] = { n: k, list: [] }; order.push(k); }
+      map[k].list.push(x);
     });
+    order.forEach(function (k) { map[k].list.sort(byRank); });
+    return order.map(function (k) { return map[k]; });
+  }
+  function renderSources() {
+    const box = $('#srcRows'); if (!box) return;
+    const key = String(C.version || 0) + '/' + srcAll().length;
+    if (box.dataset.built === key) return;      // تتبني مرة واحدة — مفيش إعادة رسم عند كل فتح
+    box.innerHTML = '';
+    srcGroups().forEach(function (g) {
+      if (g.n !== '*') { const h = document.createElement('div'); h.className = 'src-name'; h.textContent = g.n; box.appendChild(h); }
+      g.list.forEach(function (x, i) {
+        const d = document.createElement('div'); d.className = 'row2 glass src-row';
+        const lnk = document.createElement('a'); lnk.className = 'src-link';
+        lnk.href = x.u; lnk.target = '_blank'; lnk.rel = 'noopener';
+        lnk.innerHTML = '<span class="src-n">' + AR(i + 1) + '</span>'
+          + '<div class="rt"><b>' + (x.t || hostOf(x.u)) + '</b><i>' + srcLabel(x) + '</i></div>';
+        d.appendChild(lnk); box.appendChild(d);
+      });
+    });
+    box.dataset.built = key;
   }
 
   /* ---------- صفحة الشيخ ---------- */
@@ -332,7 +367,7 @@
     $('#shName').textContent = s.n;
     const b = $('#sbody');
     b.innerHTML =
-      '<div class="hero">' + (s.img ? '<img src="' + s.img + '" alt="" decoding="async">' : '<div class="heroL">' + (s.letter || '') + '</div>') +
+      '<div class="hero">' + (s.img ? '<img src="' + s.img + '" alt="" width="186" height="186" loading="lazy" decoding="async">' : '<div class="heroL">' + (s.letter || '') + '</div>') +
       '<div class="heroT"><b>' + s.n + '</b><i>' + (s.short || '') + '</i></div></div>' +
       '<div class="bio shine" data-shine="92,0.44,9.2,16,0"><h3>المولد والنشأة</h3><p>' + (s.born || '—') + '</p></div>' +
       '<div class="bio shine" data-shine="124,0.36,9.2,16,0.06"><h3>التعليم والعمل</h3><p>' + (s.edu || '—') + '</p></div>' +
@@ -341,7 +376,10 @@
     const ssrc = srcFor(s.n);
     if (ssrc.length) {
       b.innerHTML += '<details class="srcbox"><summary>المصادر</summary>'
-        + ssrc.map(function (x) { return '<a href="' + x.u + '" target="_blank" rel="noopener">' + (x.t || x.u) + '</a>'; }).join('')
+        + ssrc.map(function (x, i) {
+          return '<a href="' + x.u + '" target="_blank" rel="noopener"><span class="sn">' + AR(i + 1) + '</span>'
+            + '<span style="flex:1 1 auto;min-width:0"><b>' + (x.t || srcLabel(x)) + '</b><span class="u">' + srcLabel(x) + '</span></span></a>';
+        }).join('')
         + '</details>';
     }
     show('vSheikh');
@@ -617,7 +655,7 @@
   /* ---------- تشغيل ---------- */
   /* تتابع صفوف القايمة بترتيبها المرئي — ٠.١٠ث للصف الأول و٠.٠٤ث بين كل صف وصف (مقيس من الفيديو) */
   (function(){ document.querySelectorAll('#menu .mi').forEach(function(m, i){ m.style.animationDelay = (0.10 + i * 0.04).toFixed(2) + 's'; }); })();
-  renderAll();
+  renderHome();
   if (window.__shRefresh) window.__shRefresh();
   ota(false);
 
@@ -631,24 +669,28 @@
       const d = Math.abs(box.scrollTop - last); last = box.scrollTop;
       energy = Math.min(1, energy + d / 26);
     }, { passive: true });
-    (function anim() {
+    let running = false;
+    function anim() {
       const rows = box.children;
       if (energy > 0.02) {
+        /* قراءة كل المقاسات مرة واحدة، وبعدها كل الكتابات — مفيش reflow لكل صف */
         const br = box.getBoundingClientRect(), mid = br.top + br.height / 2, half = br.height / 2;
-        for (let i = 0; i < rows.length; i++) {
-          const r = rows[i], b = r.getBoundingClientRect();
-          const p = (b.top + b.height / 2 - mid) / half, ap = Math.min(1, Math.abs(p));
+        const n = rows.length, vals = new Array(n);
+        for (let i = 0; i < n; i++) { const b = rows[i].getBoundingClientRect(); vals[i] = (b.top + b.height / 2 - mid) / half; }
+        for (let i = 0; i < n; i++) {
+          const r = rows[i], p = vals[i], ap = Math.min(1, Math.abs(p));
           r.style.transformOrigin = '50% 50%';
           r.style.transform = 'perspective(1000px) rotateX(' + (p * K * energy).toFixed(2) + 'deg) scale(' + (1 - ap * SC * energy).toFixed(3) + ')';
           r.style.opacity = (1 - ap * OP * energy).toFixed(3);
         }
         energy *= DECAY;
-      } else if (energy !== 0) {
+        requestAnimationFrame(anim);
+      } else {
         for (let i = 0; i < rows.length; i++) { rows[i].style.transform = ''; rows[i].style.opacity = '1'; }
-        energy = 0;
+        energy = 0; running = false;      // الحلقة بتقف لما مفيش حركة
       }
-      requestAnimationFrame(anim);
-    })();
+    }
+    box.addEventListener('scroll', function () { if (!running) { running = true; requestAnimationFrame(anim); } }, { passive: true });
   }
   initFlip();
 
@@ -661,7 +703,7 @@
       const inner = document.createElement('i'); bar.appendChild(inner); view.appendChild(bar);
       const upd = function () {
         const max = box.scrollHeight - box.clientHeight;
-        inner.style.width = (max > 4 ? Math.min(100, box.scrollTop / max * 100) : 0).toFixed(1) + '%';
+        inner.style.transform = 'scaleX(' + (max > 4 ? Math.min(1, box.scrollTop / max) : 0).toFixed(3) + ')';
       };
       box.addEventListener('scroll', upd, { passive: true }); upd();
     });
@@ -721,6 +763,14 @@
 
   if (location.hash.length > 1) { const h = location.hash.slice(1); stack.length = 0; stack.push('vHome'); if (h === 'sheikh') openSheikh(0); else if (h === 'menu') { show('vHome'); document.getElementById('menu').classList.add('on'); document.getElementById('scrim').classList.add('on'); }
     else if (h === 'sermlist') openSermList(C.sheikhs[0].n); else if (h === 'sermon') { openSermList(C.sheikhs[0].n); openSermon(C.sermons[C.sheikhs[0].n][0]); } else if (h === 'vSearch') { show('vSearch'); renderSearch(''); } else if (document.getElementById(h)) show(h); }
+  LAZY.vList = renderList; LAZY.vSermSheikhs = renderSermSheikhs; LAZY.vCredits = renderCredits;
+  /* بناء الشاشات التانية في وقت الخمول (بعد أول رسم، ولو مفيش انتقال شغّال) */
+  /* البناء بعد أول رسم على طول (قبل ما السبلاش يبدأ حركته) — مفيش بناء وسط أي انتقال */
+  window.addEventListener('load', function () {
+    requestAnimationFrame(function () {
+      setTimeout(function () { buildRest(); if (window.__shRefresh) window.__shRefresh(); }, 120);
+    });
+  });
   window.MB = { show: show, back: back, C: () => C, ota: ota, saveC: saveC, render: renderAll, ADMIN: false };
 })();
 
@@ -740,8 +790,14 @@
 /* بارالاكس صفحة الشيخ: الصورة تتحرك 0.5× سرعة السكرول والهيدر ثابت */
 (function(){
   var v=document.getElementById('vSheikh'); if(!v) return;
+  var img=v.querySelector('.heroAv.xl img')||v.querySelector('.hero img');
+  if(!img) return;
+  var q=false;
   v.addEventListener('scroll',function(){
-    var y=v.scrollTop||0;
-    v.style.setProperty('--sy',(y*0.5).toFixed(1)+'px');
+    if(q) return; q=true;
+    requestAnimationFrame(function(){
+      q=false;
+      img.style.setProperty('--sy',((v.scrollTop||0)*0.5).toFixed(1)+'px');
+    });
   },{passive:true});
 })();
