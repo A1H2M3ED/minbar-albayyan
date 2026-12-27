@@ -36,4 +36,6 @@ jobs:
           files: |
             native/app/src/test/snapshots/images/*.png
             native/paparazzi.log
+            native/app/build/test-results/testDebugUnitTest/*.xml
+            native/app/build/reports/tests/testDebugUnitTest/**/*.html
           fail_on_unmatched_files: false
