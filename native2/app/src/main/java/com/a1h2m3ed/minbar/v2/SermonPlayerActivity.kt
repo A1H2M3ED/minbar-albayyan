@@ -12,6 +12,15 @@ class SermonPlayerActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sermon_player)
 
+        // حركة ١١: كارت المشغّل يدخل من تحت ويكبر شوية
+        val card = findViewById<android.view.View>(R.id.player_card)
+        card?.alpha = 0f
+        card?.translationY = 28f * resources.displayMetrics.density
+        card?.scaleX = 0.97f
+        card?.scaleY = 0.97f
+        card?.animate()?.alpha(1f)?.translationY(0f)?.scaleX(1f)?.scaleY(1f)
+            ?.setDuration(420L)?.setStartDelay(80L)?.start()
+
         // شريط التقدّم: التعبئة الذهبية بتكبر من صفر لنسبتها زي الفيديو
         findViewById<TrackView>(R.id.player_track)?.post {
             findViewById<TrackView>(R.id.player_track)?.growTo(0.32f, 700L)
