@@ -36,13 +36,17 @@ jobs:
           set -o pipefail
           ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee gradle.log
 
+      - name: Name build log per run
+        if: failure()
+        run: cp native/gradle.log native/gradle-${{ github.run_id }}.log
+
       - name: Publish build log on failure
         if: failure()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: native-ci-log
           name: native ci log
-          files: native/gradle.log
+          files: native/gradle-${{ github.run_id }}.log
           fail_on_unmatched_files: false
 
       - name: Collect outputs
