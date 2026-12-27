@@ -76,6 +76,47 @@
     } catch (e) { if (manual) toast('جارٍ التحديث · تحقق من الاتصال'); }
   }
 
+  /* ---------- الآيات بتتغير كل ٧ ثواني ---------- */
+  let ayI = 0;
+  function rotAyat() {
+    const list = (C.ayat || []); if (list.length < 2) return;
+    const t = $('#ayahText'), r = $('#ayahRef'); if (!t || !r) return;
+    ayI = (ayI + 1) % list.length;
+    [t, r].forEach(function (e) { e.style.transition = 'opacity .2s ease, transform .2s ease'; e.style.opacity = '0'; e.style.transform = 'translateY(-6px)'; });
+    setTimeout(function () {
+      t.textContent = list[ayI].text; r.textContent = list[ayI].ref;
+      t.style.transition = 'none'; r.style.transition = 'none';
+      t.style.transform = 'translateY(6px)';
+      requestAnimationFrame(function () {
+        t.style.transition = 'opacity .6s ease, transform .6s ease'; r.style.transition = 'opacity .6s ease';
+        t.style.opacity = '1'; r.style.opacity = '1'; t.style.transform = 'none';
+      });
+    }, 200);
+  }
+  setInterval(rotAyat, 7000);
+
+  /* سطر آية السبلاش — نفس توقيت الرئيسية وإيزينجها */
+  (function () {
+    const t = $('#sAyah'), r = $('#sRef'); if (!t || !r) return;
+    const B = window.BUNDLED || {};
+    const list = (B.splashAyat && B.splashAyat.length) ? B.splashAyat : (B.ayat || []);
+    if (!list.length) return;
+    let i = 0;
+    function put(j) { t.textContent = '﴿ ' + list[j].text + ' ﴾'; r.textContent = list[j].ref; }
+    put(0);
+    setInterval(function () {
+      i = (i + 1) % list.length;
+      [t, r].forEach(function (e) { e.style.transition = 'opacity .2s ease, transform .2s ease'; e.style.opacity = '0'; e.style.transform = 'translateY(-6px)'; });
+      setTimeout(function () {
+        put(i);
+        [t, r].forEach(function (e) { e.style.transition = 'none'; e.style.transform = 'translateY(6px)'; });
+        requestAnimationFrame(function () {
+          [t, r].forEach(function (e) { e.style.transition = 'opacity .6s ease, transform .6s ease'; e.style.opacity = '1'; e.style.transform = 'none'; });
+        });
+      }, 200);
+    }, 7000);
+  })();
+
   /* ---------- اللمعة ---------- */
   window.__shine = function (t, sel) {
     const list = document.querySelectorAll(sel);
@@ -106,6 +147,7 @@
   /* ---------- تنقّل ---------- */
   const stack = ['vSplash'];
   function show(id, noStack) {
+    if (!noStack) { try { history.pushState({ v: id }, ''); } catch (e) {} }
     $$('.view').forEach(v => v.classList.remove('on'));
     const v = document.getElementById(id);
     void v.offsetWidth; v.classList.add('on');
@@ -117,6 +159,23 @@
     stack.pop();
     show(stack[stack.length - 1] || 'vHome', true);
   }
+
+  /* زرار الرجوع في الأندرويد + زرار المتصفح */
+  function stepBack() {
+    if ($('#menu').classList.contains('on')) { $('#menu').classList.remove('on'); $('#scrim').classList.remove('on'); return true; }
+    if (stack.length > 1) { back(); return true; }
+    return false;
+  }
+  window.addEventListener('popstate', function () { stepBack(); });
+  (function wireBack() {
+    const Cap = window.Capacitor;
+    const App = Cap && Cap.Plugins && Cap.Plugins.App;
+    if (App && App.addListener) {
+      App.addListener('backButton', function () {
+        if (!stepBack() && App.exitApp) App.exitApp();
+      });
+    }
+  })();
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-back]'); if (b) { back(); return; }
     const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go); return; }
@@ -298,10 +357,30 @@
   };
 
   /* ---------- القايمة ⋮ + بحث ---------- */
-  $('#dotsBtn').onclick = function () { $('#menu').classList.add('on'); $('#scrim').classList.add('on'); };
-  $('#scrim').onclick = function () { $('#menu').classList.remove('on'); this.classList.remove('on'); };
-  $('#upd').onclick = function () { ota(true); };
-  $('#startBtn').onclick = function () { stack.length = 0; show('vHome'); };
+  function openMenu() { $('#menu').classList.add('on'); $('#scrim').classList.add('on'); }
+  function closeMenu() { $('#menu').classList.remove('on'); $('#scrim').classList.remove('on'); }
+  $('#dotsBtn').onclick = function (e) { e.stopPropagation(); if ($('#menu').classList.contains('on')) closeMenu(); else openMenu(); };
+  window.MBmenu = { open: openMenu, close: closeMenu };
+  $('#scrim').onclick = function () { closeMenu(); };
+  $('#upd').onclick = function () { closeMenu(); ota(true); };
+  document.querySelectorAll('#menu .mi').forEach(function (mi) {
+    mi.addEventListener('click', function () {
+      const go = mi.dataset.go;
+      if (go) { closeMenu(); show(go); return; }
+      if (mi.id === 'upd') return;
+      if (mi.tagName === 'A') { closeMenu(); return; }
+      const t = (mi.textContent || '');
+      if (t.indexOf('للتواصل') >= 0) { closeMenu(); window.location.href = 'mailto:ahsal126g@gmail.com'; return; }
+      closeMenu();
+    });
+  });
+  $('#startBtn').onclick = function () {
+    const s = $('#vSplash'); if (s.__leaving) return; s.__leaving = 1;
+    stack.length = 0;
+    s.classList.add('leave');                    // السبلاش يخرج بتلاشي وانسحاب خفيف
+    setTimeout(function () { show('vHome'); }, 100);   // والرئيسية تدخل بانتقال vin المعتمد
+    setTimeout(function () { s.classList.remove('leave', 'on'); }, 540);
+  };
   function renderSearch(q) {
     const box = $('#rowsSearch'); box.innerHTML = '';
     const list = q ? C.sheikhs.filter(x => x.n.indexOf(q) >= 0) : C.sheikhs;
@@ -354,14 +433,22 @@
   initFlip();
 
   /* ---------- وضع التسجيل: تنقّل تلقائي للمقارنة مع الفيديو ---------- */
+  const STARTAT = new URLSearchParams(location.search).get('start');
   if (new URLSearchParams(location.search).get('demo')) {
-    const steps = [[0.2,'vHome'],[1.6,'vList'],[3.4,'sheikh'],[5.2,'vSermSheikhs'],[6.4,'sermlist'],[7.6,'sermon'],[9.2,'back'],[9.9,'back'],[10.6,'back']];
+    let steps = [[0.2,'vHome'],[7.6,'vList'],[9.6,'sheikh'],[11.4,'hwback'],[12.2,'hwback'],[13.0,'menu'],[14.2,'vSaved'],[15.6,'vHome']];
+    if (STARTAT) {                     // تسجيل: نبدأ من السبلاش ونضغط «ابدأ» بنفسنا
+      const s0 = parseFloat(STARTAT) || 5;
+      steps = [[s0,'start'],[s0+7.6,'vList'],[s0+9.6,'sheikh'],[s0+11.4,'hwback'],[s0+12.2,'hwback'],[s0+13.0,'menu'],[s0+14.2,'vSaved'],[s0+15.6,'vHome']];
+    }
     steps.forEach(function (st) {
       setTimeout(function () {
-        if (st[1] === 'sheikh') openSheikh(0);
+        if (st[1] === 'start') $('#startBtn').click();
+        else if (st[1] === 'sheikh') openSheikh(0);
         else if (st[1] === 'sermlist') openSermList(C.sheikhs[0].n);
         else if (st[1] === 'sermon') openSermon(C.sermons[C.sheikhs[0].n][0]);
         else if (st[1] === 'back') back();
+        else if (st[1] === 'hwback') stepBack();
+        else if (st[1] === 'menu') { show('vHome'); $('#menu').classList.add('on'); $('#scrim').classList.add('on'); }
         else show(st[1]);
       }, st[0] * 1000);
     });

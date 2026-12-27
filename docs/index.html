@@ -20,19 +20,6 @@
   .big,.srow{opacity:1!important;transform:none!important}
   #vList .rows{overflow-y:auto;overflow-x:hidden;perspective:1000px;-webkit-overflow-scrolling:touch}
   .row2,.srow,.big{cursor:pointer}
-  /* السبلاش */
-  #vSplash{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px}
-  #vSplash .logo{width:168px;height:168px;border-radius:50%;margin-bottom:22px;position:relative;
-    box-shadow:0 0 0 1.5px rgba(246,220,164,.45),0 0 46px rgba(212,168,79,.35),0 20px 50px rgba(0,0,0,.5)}
-  #vSplash .logo img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
-  #vSplash h1{font-family:'Aref Ruqaa',serif;font-size:40px;color:#f6dca4;margin:0 0 10px;font-weight:700}
-  #vSplash .dev{font-family:'Cairo',sans-serif;letter-spacing:2px;font-size:13px;color:#c9dbd2;margin-bottom:6px}
-  #vSplash .desc{font-size:12.5px;color:#9db4aa;line-height:1.9;margin:0 0 30px;max-width:300px}
-  #vSplash .start{display:flex;align-items:center;gap:10px;padding:14px 44px;border-radius:999px;
-    font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:16px;color:#20180a;
-    background:linear-gradient(160deg,#f6dca4,#d4a84f);
-    box-shadow:0 14px 30px rgba(212,168,79,.35),inset 0 1px 0 rgba(255,255,255,.75)}
-  #vSplash .start:active{transform:scale(.97)}
   /* الرئيسية */
   .ayah{position:relative;margin:14px 18px 0;padding:26px 18px;border-radius:26px;text-align:center;overflow:hidden}
   .ayah .q{font-family:'Amiri Quran',serif;font-size:22px;line-height:1.9;color:#f6dca4;position:relative;z-index:3}
@@ -68,10 +55,11 @@
 <body>
 <div id="stage">
   <div class="view on" id="vSplash">
-    <div class="logo"><img src="img/logo.png" alt=""></div>
+    <div class="topline"><span id="sAyah"></span><i id="sRef"></i></div>
     <h1>منبر البيان</h1>
+    <div class="logo"><img src="img/logo.png" alt=""></div>
     <div class="dev">A1H2M3ED</div>
-    <p class="desc">سير المشايخ وأعلامهم، وخطبهم ودروسهم صوتًا ونصًّا، تعمل بدون إنترنت.</p>
+    <p class="desc">تطبيق عربي لعرض سيرة المشايخ وخطبهم<br>ودروسهم صوتًا وكتابةً مع دعم التحديث عبر الإنترنت<br>وحفظ البيانات محليًا.</p>
     <div class="start" id="startBtn">ابدأ</div>
   </div>
 
@@ -79,7 +67,7 @@
     <div class="vhead">
       <div class="hright"><div class="dots" id="dotsBtn"><span></span><span></span><span></span></div></div>
       <div class="vtitle">منبر البيان</div>
-      <div class="hleft"><div class="srch" id="searchBtn">بحث</div></div>
+      <div class="hleft"><div class="sicon" id="searchBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.4" stroke="#f0dcb4" stroke-width="1.8"/><path d="M16 16l4 4" stroke="#f0dcb4" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
     </div>
     <div class="ayah glass shine" data-shine="100,0.28,9.0,13"><div class="orn"><i></i><b></b><i></i></div>
       <div class="q" id="ayahText"></div><div class="rf" id="ayahRef"></div></div>

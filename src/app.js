@@ -95,6 +95,28 @@
   }
   setInterval(rotAyat, 7000);
 
+  /* سطر آية السبلاش — نفس توقيت الرئيسية وإيزينجها */
+  (function () {
+    const t = $('#sAyah'), r = $('#sRef'); if (!t || !r) return;
+    const B = window.BUNDLED || {};
+    const list = (B.splashAyat && B.splashAyat.length) ? B.splashAyat : (B.ayat || []);
+    if (!list.length) return;
+    let i = 0;
+    function put(j) { t.textContent = '﴿ ' + list[j].text + ' ﴾'; r.textContent = list[j].ref; }
+    put(0);
+    setInterval(function () {
+      i = (i + 1) % list.length;
+      [t, r].forEach(function (e) { e.style.transition = 'opacity .2s ease, transform .2s ease'; e.style.opacity = '0'; e.style.transform = 'translateY(-6px)'; });
+      setTimeout(function () {
+        put(i);
+        [t, r].forEach(function (e) { e.style.transition = 'none'; e.style.transform = 'translateY(6px)'; });
+        requestAnimationFrame(function () {
+          [t, r].forEach(function (e) { e.style.transition = 'opacity .6s ease, transform .6s ease'; e.style.opacity = '1'; e.style.transform = 'none'; });
+        });
+      }, 200);
+    }, 7000);
+  })();
+
   /* ---------- اللمعة ---------- */
   window.__shine = function (t, sel) {
     const list = document.querySelectorAll(sel);
@@ -352,7 +374,13 @@
       closeMenu();
     });
   });
-  $('#startBtn').onclick = function () { stack.length = 0; show('vHome'); };
+  $('#startBtn').onclick = function () {
+    const s = $('#vSplash'); if (s.__leaving) return; s.__leaving = 1;
+    stack.length = 0;
+    s.classList.add('leave');                    // السبلاش يخرج بتلاشي وانسحاب خفيف
+    setTimeout(function () { show('vHome'); }, 100);   // والرئيسية تدخل بانتقال vin المعتمد
+    setTimeout(function () { s.classList.remove('leave', 'on'); }, 540);
+  };
   function renderSearch(q) {
     const box = $('#rowsSearch'); box.innerHTML = '';
     const list = q ? C.sheikhs.filter(x => x.n.indexOf(q) >= 0) : C.sheikhs;
@@ -405,11 +433,17 @@
   initFlip();
 
   /* ---------- وضع التسجيل: تنقّل تلقائي للمقارنة مع الفيديو ---------- */
+  const STARTAT = new URLSearchParams(location.search).get('start');
   if (new URLSearchParams(location.search).get('demo')) {
-    const steps = [[0.2,'vHome'],[7.6,'vList'],[9.6,'sheikh'],[11.4,'hwback'],[12.2,'hwback'],[13.0,'menu'],[14.2,'vSaved'],[15.6,'vHome']];
+    let steps = [[0.2,'vHome'],[7.6,'vList'],[9.6,'sheikh'],[11.4,'hwback'],[12.2,'hwback'],[13.0,'menu'],[14.2,'vSaved'],[15.6,'vHome']];
+    if (STARTAT) {                     // تسجيل: نبدأ من السبلاش ونضغط «ابدأ» بنفسنا
+      const s0 = parseFloat(STARTAT) || 5;
+      steps = [[s0,'start'],[s0+7.6,'vList'],[s0+9.6,'sheikh'],[s0+11.4,'hwback'],[s0+12.2,'hwback'],[s0+13.0,'menu'],[s0+14.2,'vSaved'],[s0+15.6,'vHome']];
+    }
     steps.forEach(function (st) {
       setTimeout(function () {
-        if (st[1] === 'sheikh') openSheikh(0);
+        if (st[1] === 'start') $('#startBtn').click();
+        else if (st[1] === 'sheikh') openSheikh(0);
         else if (st[1] === 'sermlist') openSermList(C.sheikhs[0].n);
         else if (st[1] === 'sermon') openSermon(C.sermons[C.sheikhs[0].n][0]);
         else if (st[1] === 'back') back();
