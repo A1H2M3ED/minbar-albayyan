@@ -1,0 +1,1 @@
+-keep class com.a1h2m3ed.minbar.native.** { *; }
