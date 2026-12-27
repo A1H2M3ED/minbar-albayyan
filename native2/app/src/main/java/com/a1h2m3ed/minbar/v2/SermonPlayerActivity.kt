@@ -38,6 +38,36 @@ class SermonPlayerActivity : Activity() {
         val raw = s.optString("text")
         body?.text = raw
         body?.let { startKaraoke(it, raw, s.optInt("d", 42)) }
+
+        // الصوت من داخل الـAPK (assets/audio/pN.mp3) — بيشتغل بدون إنترنت
+        val asset = "audio/p$index.mp3"
+        val hasAudio = try { assets.open(asset).close(); true } catch (e: Exception) { false }
+        val play = findViewById<TextView>(R.id.player_play)
+        if (hasAudio) {
+            try {
+                val mp = android.media.MediaPlayer()
+                assets.openFd(asset).use { fd ->
+                    mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                }
+                mp.prepare()
+                player = mp
+                play?.setOnClickListener {
+                    val m = player ?: return@setOnClickListener
+                    if (m.isPlaying) { m.pause(); play.text = "▶" }
+                    else { m.start(); play.text = "❚❚" }
+                }
+            } catch (e: Exception) {
+                player = null
+            }
+        }
+    }
+
+    private var player: android.media.MediaPlayer? = null
+
+    override fun onDestroy() {
+        try { player?.release() } catch (e: Exception) { }
+        player = null
+        super.onDestroy()
     }
 
     /** تتبّع الكلمة اللي بتتنطق — التوقيت تقديري (مفيش word timings ولا صوت مرفق). */
@@ -61,6 +91,6 @@ class SermonPlayerActivity : Activity() {
                 handler.postDelayed(this, delay)
             }
         }
-        handler.postDelayed(step, 500)
+        handler.post(step)
     }
 }

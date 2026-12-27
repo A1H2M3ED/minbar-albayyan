@@ -80,7 +80,7 @@
 
                 <View
                     android:layout_width="match_parent"
-                    android:layout_height="3dp"
+                    android:layout_height="12dp"
                     android:background="@drawable/progress_track" />
 
                 <FrameLayout
@@ -111,6 +111,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
+                    android:layoutDirection="ltr"
                     android:orientation="horizontal">
 
                     <TextView
@@ -131,6 +132,7 @@
                         android:textColor="#F3F7F5"
                         android:textSize="18sp" />
                     <TextView
+                        android:id="@+id/player_play"
                         android:layout_width="54dp"
                         android:layout_height="54dp"
                         android:layout_marginStart="18dp"
