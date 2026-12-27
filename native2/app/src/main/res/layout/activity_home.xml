@@ -10,12 +10,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp">
+        android:paddingLeft="19dp"
+        android:paddingRight="19dp">
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="84dp">
+            android:layout_height="72dp">
 
             <TextView
                 android:id="@+id/home_title"
@@ -51,9 +51,9 @@
             android:id="@+id/verse_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="226dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/glass_card"
+            android:minHeight="195dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/home_verse_card"
             android:gravity="center"
             android:orientation="vertical"
             android:padding="16dp">
@@ -86,21 +86,20 @@
                 android:id="@+id/verse_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:maxLines="2"
-                android:ellipsize="end"
+                android:maxLines="1"
                 android:includeFontPadding="false"
-                android:lineSpacingMultiplier="1.45"
+                android:lineSpacingMultiplier="1.0"
                 android:text="إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ أَجْرًۭا كَبِيرًۭا"
                 android:textColor="@color/gold_light"
-                android:textSize="16sp" />
+                android:textSize="21sp" />
 
             <TextView
                 android:id="@+id/verse_ref"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/pill_gold"
                 android:paddingLeft="14dp"
                 android:paddingRight="14dp"
@@ -114,19 +113,20 @@
         <LinearLayout
             android:id="@+id/row_sheikhs"
             android:layout_width="match_parent"
-            android:layout_height="132dp"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/glass_row"
+            android:layout_height="148dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/home_row_glass"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="18dp">
 
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:background="@drawable/cream_circle"
-                android:padding="13dp"
+                android:layout_width="61dp"
+                android:layout_height="61dp"
+                android:background="@drawable/icon_squircle"
+                android:padding="17dp"
                 android:src="@drawable/ic_person"
+                android:tint="#EFDFB6"
                 android:contentDescription="سيرة المشايخ" />
 
             <LinearLayout
@@ -141,8 +141,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="سيرة المشايخ"
-                    android:textColor="@color/gold_light"
-                    android:textSize="19sp" />
+                    android:textColor="#F6F1E2"
+                    android:textSize="21sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -162,19 +162,20 @@
         <LinearLayout
             android:id="@+id/row_sermons"
             android:layout_width="match_parent"
-            android:layout_height="132dp"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/glass_row"
+            android:layout_height="148dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/home_row_glass"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:padding="18dp">
 
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:background="@drawable/cream_circle"
-                android:padding="13dp"
+                android:layout_width="61dp"
+                android:layout_height="61dp"
+                android:background="@drawable/icon_squircle"
+                android:padding="17dp"
                 android:src="@drawable/ic_speaker"
+                android:tint="#EFDFB6"
                 android:contentDescription="الخطب" />
 
             <LinearLayout
@@ -185,11 +186,12 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/row_sermons_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="الخطب"
-                    android:textColor="@color/gold_light"
-                    android:textSize="19sp" />
+                    android:textColor="#F6F1E2"
+                    android:textSize="21sp" />
 
                 <TextView
                     android:layout_width="wrap_content"

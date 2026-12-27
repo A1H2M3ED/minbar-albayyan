@@ -17,10 +17,23 @@ class HomeActivity : Activity() {
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
         findViewById<TextView>(R.id.home_title)?.typeface =
             ResourcesCompat.getFont(this, R.font.scheherazade_regular)
-        findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = ruqaa
+        val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
+        findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = naskh
+        findViewById<TextView>(R.id.row_sermons_title)?.typeface = naskh
         findViewById<TextView>(R.id.verse_text)?.typeface =
             ResourcesCompat.getFont(this, R.font.amiri_quran)
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
+
+        // الآية زي الفيديو: سطر واحد قصير (الذاريات ٥٥)
+        runCatching {
+            val root = org.json.JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })
+            val ayat = root.optJSONArray("ayat")
+            if (ayat != null && ayat.length() > 0) {
+                val v = ayat.optJSONObject(ayat.length() - 1) ?: return@runCatching
+                findViewById<TextView>(R.id.verse_text)?.text = v.optString("text")
+                findViewById<TextView>(R.id.verse_ref)?.text = v.optString("ref")
+            }
+        }
 
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
             startActivity(Intent(this, SheikhsActivity::class.java))
