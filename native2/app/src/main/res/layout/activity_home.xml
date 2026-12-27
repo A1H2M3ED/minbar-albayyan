@@ -125,8 +125,8 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/cream_circle"
-                android:padding="15dp"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:padding="13dp"
+                android:src="@drawable/ic_person"
                 android:contentDescription="سيرة المشايخ" />
 
             <LinearLayout
@@ -174,8 +174,8 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/cream_circle"
-                android:padding="15dp"
-                android:src="@android:drawable/ic_media_play"
+                android:padding="13dp"
+                android:src="@drawable/ic_speaker"
                 android:contentDescription="الخطب" />
 
             <LinearLayout
