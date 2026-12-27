@@ -14,15 +14,7 @@ import org.junit.Test
 class ScreenshotTest {
     @get:Rule
     val paparazzi = Paparazzi(
-        deviceConfig = DeviceConfig(
-            screenHeight = 915,
-            screenWidth = 412,
-            xdpi = 420,
-            ydpi = 420,
-            density = 480,
-            softButtons = false,
-            fontScale = 1.0f
-        ),
+        deviceConfig = DeviceConfig.NEXUS_5,
         theme = "android:Theme.Material.NoActionBar"
     )
 
