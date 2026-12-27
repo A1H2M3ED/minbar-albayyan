@@ -1,0 +1,104 @@
+package com.a1h2m3ed.minbar.v2
+
+import android.app.Activity
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+import org.json.JSONObject
+
+/** صفحة الشيخ — Views، مقاساتها من SPEC.md (صورة ١٨٦dp عند ٣٦dp، كروت 20dp) */
+class SheikhActivity : Activity() {
+
+    private val sectionTitles = listOf(
+        "born" to "المولد والنشأة",
+        "edu" to "التعليم والعمل",
+        "died" to "الوفاة",
+        "works" to "الأعمال"
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_sheikh)
+
+        val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
+        val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
+        val d = resources.displayMetrics.density
+
+        val index = intent?.getIntExtra("index", 0) ?: 0
+        val root = JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })
+        val arr = root.optJSONArray("sheikhs") ?: return
+        val s = arr.getJSONObject(index.coerceIn(0, arr.length() - 1))
+
+        findViewById<TextView>(R.id.sheikh_name)?.apply {
+            text = s.optString("n")
+            typeface = ruqaa
+        }
+        findViewById<TextView>(R.id.sheikh_years)?.apply {
+            text = s.optString("short").ifBlank { s.optString("y") }
+            typeface = kufi
+        }
+
+        val photo = findViewById<ImageView>(R.id.sheikh_photo)
+        val resName = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
+        val resId = resources.getIdentifier(resName, "drawable", packageName)
+        if (resId != 0) {
+            photo?.setImageResource(resId)
+            val ring = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setStroke((1.5f * d).toInt(), Color.parseColor("#d4a84f"))
+            }
+            photo?.background = ring
+            photo?.clipToOutline = true
+            photo?.outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
+        } else {
+            photo?.visibility = View.GONE
+        }
+
+        val container = findViewById<LinearLayout>(R.id.sheikh_sections)
+        sectionTitles.forEach { (key, title) ->
+            val body = s.optString(key, "")
+            if (body.isBlank()) return@forEach
+            container?.addView(card(title, body, d))
+        }
+
+        findViewById<View>(R.id.sheikh_back)?.setOnClickListener { finish() }
+    }
+
+    private fun card(title: String, body: String, d: Float): View {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding((16 * d).toInt(), (16 * d).toInt(), (16 * d).toInt(), (16 * d).toInt())
+            background = resources.getDrawable(R.drawable.glass_row, theme)
+        }
+        val lp = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = (12 * d).toInt() }
+        card.layoutParams = lp
+
+        val heading = TextView(this).apply {
+            text = title
+            typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_kufi_regular)
+            setTextColor(Color.parseColor("#e3cc8c"))
+            textSize = 15f
+            gravity = Gravity.RIGHT
+        }
+        val content = TextView(this).apply {
+            text = body
+            typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_kufi_regular)
+            setTextColor(Color.parseColor("#f3f7f5"))
+            textSize = 13.5f
+            setLineSpacing(0f, 1.6f)
+            setPadding(0, (8 * d).toInt(), 0, 0)
+        }
+        card.addView(heading)
+        card.addView(content)
+        return card
+    }
+}
