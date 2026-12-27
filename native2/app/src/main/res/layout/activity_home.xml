@@ -104,7 +104,7 @@
                 android:paddingRight="14dp"
                 android:paddingTop="6dp"
                 android:paddingBottom="6dp"
-                android:text="سورة الإسراء ٩"
+                android:text="الذاريات ٠٠"
                 android:textColor="@color/gold_light"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -154,7 +154,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ثمانية من علماء الأمة"
+                    android:text="سير وأعلام · ٨ مشايخ"
                     android:textColor="#C8D6CE"
                     android:textSize="12.5sp" />
             </LinearLayout>
@@ -211,7 +211,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="خواطر ودروس مسموعة"
+                    android:text="خطب ودروس صوتية · نص وصوت"
                     android:textColor="#C8D6CE"
                     android:textSize="12.5sp" />
             </LinearLayout>
