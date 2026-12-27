@@ -78,10 +78,10 @@
                 android:paddingTop="18dp"
                 android:paddingBottom="14dp">
 
-                <View
+                <com.a1h2m3ed.minbar.v2.TrackView
+                    android:id="@+id/player_track"
                     android:layout_width="match_parent"
-                    android:layout_height="12dp"
-                    android:background="@drawable/progress_track" />
+                    android:layout_height="12dp" />
 
                 <FrameLayout
                     android:layout_width="match_parent"

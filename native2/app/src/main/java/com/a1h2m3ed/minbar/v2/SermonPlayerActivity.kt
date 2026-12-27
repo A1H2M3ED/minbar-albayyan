@@ -12,6 +12,11 @@ class SermonPlayerActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sermon_player)
 
+        // شريط التقدّم: التعبئة الذهبية بتكبر من صفر لنسبتها زي الفيديو
+        findViewById<TrackView>(R.id.player_track)?.post {
+            findViewById<TrackView>(R.id.player_track)?.growTo(0.32f, 700L)
+        }
+
         val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
         val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
