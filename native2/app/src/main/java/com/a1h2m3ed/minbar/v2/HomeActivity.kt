@@ -67,14 +67,25 @@ class HomeActivity : Activity() {
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
 
-        val ids = listOf(R.id.home_title, R.id.verse_card, R.id.row_sheikhs, R.id.row_sermons)
+        // حركة دخول الرئيسية زي الفيديو: العنوان fade، كارت الآية يكبر ٩٥→١٠٠٪، والكارتين من تحت بالتتابع
         val d = resources.displayMetrics.density
-        ids.forEachIndexed { i, id ->
+        findViewById<View>(R.id.home_title)?.let { t ->
+            t.alpha = 0f
+            t.animate().alpha(1f).setDuration(300L).start()
+        }
+        findViewById<View>(R.id.verse_card)?.let { c ->
+            c.alpha = 0f
+            c.scaleX = 0.95f
+            c.scaleY = 0.95f
+            c.animate().alpha(1f).scaleX(1f).scaleY(1f)
+                .setStartDelay(120L).setDuration(420L).start()
+        }
+        listOf(R.id.row_sheikhs, R.id.row_sermons).forEachIndexed { i, id ->
             val v = findViewById<View>(id) ?: return@forEachIndexed
             v.alpha = 0f
-            v.translationY = 18f * d
+            v.translationY = 26f * d
             v.animate().alpha(1f).translationY(0f)
-                .setStartDelay(60L + i * 80L)
+                .setStartDelay(420L + i * 120L)
                 .setDuration(420L)
                 .start()
         }
