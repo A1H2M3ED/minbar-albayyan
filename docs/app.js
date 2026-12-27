@@ -102,7 +102,15 @@
     const list = (B.splashAyat && B.splashAyat.length) ? B.splashAyat : (B.ayat || []);
     if (!list.length) return;
     let i = 0;
-    function put(j) { t.textContent = '﴿ ' + list[j].text + ' ﴾'; r.textContent = list[j].ref; }
+    function fit() {
+      const wrap = t.parentNode; if (!wrap) return;
+      let s = 13; t.style.fontSize = s + 'px'; r.style.fontSize = '11.5px';
+      let guard = 0;
+      while (s > 8.5 && (wrap.scrollWidth > wrap.clientWidth + 1) && guard++ < 30) {
+        s -= 0.5; t.style.fontSize = s + 'px'; r.style.fontSize = Math.max(8, s - 1.5) + 'px';
+      }
+    }
+    function put(j) { t.textContent = '﴿ ' + list[j].text + ' ﴾'; r.textContent = list[j].ref; fit(); }
     put(0);
     setInterval(function () {
       i = (i + 1) % list.length;
@@ -122,7 +130,7 @@
     const list = document.querySelectorAll(sel);
     for (let i = 0; i < list.length; i++) {
       const e = list[i];
-      const cfg = (e.dataset.shine || '115,0.30,7.4,11').split(',');
+      const cfg = (e.dataset.shine || '115,0.06,7.4,18').split(',');
       const ang = +cfg[0], op = +cfg[1], per = +cfg[2], wid = +cfg[3];
       const stag = (cfg[4] !== undefined && cfg[4] !== '') ? +cfg[4] : i * 0.34;
       if (!e.__sh) {
@@ -507,4 +515,17 @@
   if (location.hash.length > 1) { const h = location.hash.slice(1); stack.length = 0; stack.push('vHome'); if (h === 'sheikh') openSheikh(0); else if (h === 'menu') { show('vHome'); document.getElementById('menu').classList.add('on'); document.getElementById('scrim').classList.add('on'); }
     else if (h === 'sermlist') openSermList(C.sheikhs[0].n); else if (h === 'sermon') { openSermList(C.sheikhs[0].n); openSermon(C.sermons[C.sheikhs[0].n][0]); } else if (h === 'vSearch') { show('vSearch'); renderSearch(''); } else if (document.getElementById(h)) show(h); }
   window.MB = { show: show, back: back, C: () => C, ota: ota, saveC: saveC, render: renderAll, ADMIN: false };
+})();
+
+/* ملاءمة الآية جوه كارت ثابت ١٦٥px: صغّر الخط لحد ما تدخل */
+(function fitAyah(){
+  const box=document.querySelector('#vHome .ayahBox'); if(!box) return;
+  function apply(){
+    const q=box.querySelector('.q'); if(!q) return;
+    let s=21; q.style.fontSize=s+'px';
+    let guard=0;
+    while(s>13 && box.scrollHeight>box.clientHeight+1 && guard++<30){ s-=1; q.style.fontSize=s+'px'; }
+  }
+  new MutationObserver(apply).observe(box,{childList:true,subtree:true,characterData:true});
+  setTimeout(apply,60); setTimeout(apply,400);
 })();

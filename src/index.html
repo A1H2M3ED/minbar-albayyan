@@ -15,12 +15,31 @@
   #stage{position:fixed;inset:0;overflow:hidden}
   .view{position:absolute;inset:0;display:none;opacity:1;will-change:opacity,transform}
   .view:not(.on):not(.out){display:none!important}
-  .view.on{display:block;z-index:7;animation:vin .4s cubic-bezier(.22,.61,.36,1) both}
-  .view.out{display:block!important;z-index:6;pointer-events:none;animation:voutF .4s cubic-bezier(.22,.61,.36,1) both}
-  .view.out.back{animation:voutB .4s cubic-bezier(.22,.61,.36,1) both}
-  @keyframes vin{from{opacity:0;transform:scale(1.045) translateY(10px)}to{opacity:1;transform:none}}
-  @keyframes voutF{from{opacity:1;transform:none}to{opacity:0;transform:scale(.965) translateY(-10px)}}
-  @keyframes voutB{from{opacity:1;transform:none}to{opacity:0;transform:scale(.965) translateY(10px)}}
+  /* انتقالات مقيسة فريم بفريم من الفيديو المعتمد: ٠.٦٨ ثانية (١٧ فريم) */
+  .view.on{display:block;z-index:7;animation:vin .68s linear both}
+  .view.out{display:block!important;z-index:6;pointer-events:none;animation:voutF .68s linear both}
+  .view.out.back{animation:voutB .68s linear both}
+  @keyframes vin{
+    0%{opacity:0;transform:scale(1.045) translateY(10px)}
+    5.9%{opacity:.118}11.8%{opacity:.293}17.6%{opacity:.384}23.5%{opacity:.434}
+    29.4%{opacity:.463}35.3%{opacity:.487}41.2%{opacity:.506}47%{opacity:.530}
+    52.9%{opacity:.555}58.8%{opacity:.610}64.7%{opacity:.663}70.6%{opacity:.744}
+    76.5%{opacity:.815}82.4%{opacity:.878}88.2%{opacity:.926}94.1%{opacity:.970}
+    100%{opacity:1;transform:none}}
+  @keyframes voutF{
+    0%{opacity:1;transform:none}
+    5.9%{opacity:.779}11.8%{opacity:.480}17.6%{opacity:.314}23.5%{opacity:.223}
+    29.4%{opacity:.175}35.3%{opacity:.160}41.2%{opacity:.153}47%{opacity:.146}
+    52.9%{opacity:.137}58.8%{opacity:.123}64.7%{opacity:.116}70.6%{opacity:.092}
+    76.5%{opacity:.070}82.4%{opacity:.047}88.2%{opacity:.030}94.1%{opacity:.009}
+    100%{opacity:0;transform:scale(.965) translateY(-10px)}}
+  @keyframes voutB{
+    0%{opacity:1;transform:none}
+    5.9%{opacity:.779}11.8%{opacity:.480}17.6%{opacity:.314}23.5%{opacity:.223}
+    29.4%{opacity:.175}35.3%{opacity:.160}41.2%{opacity:.153}47%{opacity:.146}
+    52.9%{opacity:.137}58.8%{opacity:.123}64.7%{opacity:.116}70.6%{opacity:.092}
+    76.5%{opacity:.070}82.4%{opacity:.047}88.2%{opacity:.030}94.1%{opacity:.009}
+    100%{opacity:0;transform:scale(.965) translateY(10px)}}
   .big,.srow{opacity:1!important;transform:none!important}
   #vList .rows{overflow-y:auto;overflow-x:hidden;perspective:1000px;-webkit-overflow-scrolling:touch}
   .row2,.srow,.big{cursor:pointer}

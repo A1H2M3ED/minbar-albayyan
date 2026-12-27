@@ -63,7 +63,7 @@
   .rule i{display:block;height:1px;width:52px;background:linear-gradient(90deg,rgba(246,215,150,0),rgba(246,215,150,.7),rgba(246,215,150,0))}
   .rule b{display:block;width:5px;height:5px;border-radius:50%;background:rgba(246,215,150,.85);
     box-shadow:0 0 10px rgba(246,220,164,.7)}
-  .ayahBox{position:relative;height:122px;margin-top:4px;overflow:hidden}
+  .ayahBox{position:relative;height:84px;margin-top:2px;overflow:hidden}
   .glow{position:absolute;left:50%;top:50%;width:260px;height:150px;transform:translate(-50%,-50%);
     background:radial-gradient(50% 50% at 50% 50%, rgba(246,220,164,.16), rgba(246,220,164,0) 70%);
     pointer-events:none}
@@ -242,8 +242,8 @@
   #vList .row2 .edge{position:absolute;left:14px;right:14px;top:0;height:1px;pointer-events:none;z-index:3;
     background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(246,220,164,.4), rgba(255,255,255,0))}
   #vList .row2 .csh{position:absolute;top:-20%;bottom:-20%;left:0;width:11%;pointer-events:none;z-index:2;
-    background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.30) 44%, rgba(246,220,164,.22) 56%, rgba(255,255,255,0) 100%);
-    filter:blur(2px);will-change:transform,opacity;opacity:0}
+    background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.13) 42%, rgba(246,220,164,.09) 58%, rgba(255,255,255,0) 100%);
+    filter:blur(11px);will-change:transform,opacity;opacity:0}
   #vList .av{box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 0 1.5px rgba(246,220,164,.55),0 0 16px rgba(212,168,79,.38),inset 0 1px 0 rgba(255,255,255,.6)}
   #vList .av.hasimg{box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 0 1.5px rgba(246,220,164,.62),0 0 18px rgba(212,168,79,.44)}
   #vList .av.hasimg::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
@@ -257,8 +257,8 @@
   .shine>.edge{position:absolute;left:14px;right:14px;top:0;height:1px;pointer-events:none;z-index:3;
     background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(246,220,164,.4), rgba(255,255,255,0))}
   .shine>.csh{position:absolute;top:-20%;bottom:-20%;left:0;width:11%;pointer-events:none;z-index:2;
-    background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.30) 44%, rgba(246,220,164,.22) 56%, rgba(255,255,255,0) 100%);
-    filter:blur(2px);will-change:transform,opacity;opacity:0}
+    background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.13) 42%, rgba(246,220,164,.09) 58%, rgba(255,255,255,0) 100%);
+    filter:blur(11px);will-change:transform,opacity;opacity:0}
 
   /* ===== لمعة كروت الرئيسية: «سيرة المشايخ» و«الخطب» ===== */
   .big{border:1px solid rgba(255,255,255,.32);
@@ -336,7 +336,7 @@
   .rule i{display:block;height:1px;width:52px;background:linear-gradient(90deg,rgba(246,215,150,0),rgba(246,215,150,.7),rgba(246,215,150,0))}
   .rule b{display:block;width:5px;height:5px;border-radius:50%;background:rgba(246,215,150,.85);
     box-shadow:0 0 10px rgba(246,220,164,.7)}
-  .ayahBox{position:relative;height:122px;margin-top:4px;overflow:hidden}
+  .ayahBox{position:relative;height:84px;margin-top:2px;overflow:hidden}
   .glow{position:absolute;left:50%;top:50%;width:260px;height:150px;transform:translate(-50%,-50%);
     background:radial-gradient(50% 50% at 50% 50%, rgba(246,220,164,.16), rgba(246,220,164,0) 70%);
     pointer-events:none}
@@ -712,11 +712,12 @@
 
 /* لمعة بتلف حوالين الدواير والشعار */
 @keyframes mbspin{to{transform:rotate(360deg)}}
-#vSplash .logo::after{content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;z-index:4;
-  background:conic-gradient(from 0deg, rgba(255,252,240,0) 0deg, rgba(255,252,240,0) 28deg, rgba(255,252,240,.55) 62deg, rgba(255,255,255,1) 84deg, rgba(255,246,216,.55) 104deg, rgba(255,246,216,0) 138deg, rgba(255,246,216,0) 360deg);
-  -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  animation:mbspin 6.4s linear infinite}
+#vSplash .logo::after{content:'';position:absolute;inset:-9px;border-radius:50%;pointer-events:none;z-index:4;
+  background:conic-gradient(from 0deg, rgba(255,252,240,0) 0deg, rgba(255,252,240,0) 18deg, rgba(255,246,216,.45) 46deg, rgba(255,255,255,1) 74deg, rgba(255,246,216,.85) 96deg, rgba(255,246,216,.25) 124deg, rgba(255,246,216,0) 156deg, rgba(255,246,216,0) 360deg);
+  filter:blur(.4px) drop-shadow(0 0 6px rgba(255,246,216,.75));
+  -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px), #000 calc(100% - 1px), transparent 100%);
+  mask:radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px), #000 calc(100% - 1px), transparent 100%);
+  animation:mbspin 6s linear infinite}
 .row2 .av,.hero .heroL{position:relative}
 .row2 .av::after,.hero .heroL::after{content:'';position:absolute;inset:-3px;border-radius:50%;pointer-events:none;z-index:0;
   background:conic-gradient(from 0deg, rgba(246,220,164,0) 0deg, rgba(246,220,164,.75) 50deg, rgba(246,220,164,0) 105deg, rgba(246,220,164,0) 360deg);
@@ -728,7 +729,10 @@
 #vHome .ayah{min-height:198px;display:flex;flex-direction:column;justify-content:center}
 
 /* ====== مطابقة الواجهة المعتمدة ====== */
-body{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a1c14 100%)}
+body{background:radial-gradient(120% 90% at 50% 0%, #163a2c 0%, #0a1a13 42%, #030704 100%)
+#vSplash{background:linear-gradient(180deg,
+  #0c2015 0%, #0c2118 6%, #0e2418 15%, #1c2a1b 30%, #162216 45%,
+  #0b180f 60%, #101a12 75%, #191e17 90%, #191c15 98%, #191c15 100%)}}
 #stage{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a1c14 100%)}
 #vHome .vhead,#vList .vhead,#vSaved .vhead,#vCredits .vhead,#vSearch .vhead,#vSermSheikhs .vhead,#vSermList .vhead,#vSermon .vhead{position:relative;z-index:5}
 #vHome .vtitle,.vtitle{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:19px;color:#f2dfae;letter-spacing:0}
@@ -737,19 +741,19 @@ body{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a
 #vHome .dots{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.05);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 #vHome .dots span{width:4px;height:4px;border-radius:50%;background:#f0dcb4}
-#vHome .ayah{margin:14px 14px 0;border-radius:30px;padding:26px 20px 18px;min-height:210px;
-  background:radial-gradient(115% 130% at 28% 12%, #63977e 0%, #457a5f 34%, #2c5842 66%, #21422f 100%);
+#vHome .ayah{margin:12px 14px 0;border-radius:30px;padding:14px 18px 12px;height:165px;min-height:0;box-sizing:border-box;overflow:hidden;
+  background:radial-gradient(115% 130% at 28% 12%, #2f6450 0%, #245040 34%, #1a3c2d 66%, #132e21 100%);
   border:1px solid rgba(226,197,120,.42);
   box-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -22px 40px rgba(0,0,0,.18);
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #vHome .ayah .orn{margin-bottom:14px;opacity:.85}
-#vHome .ayah .q{font-family:'Amiri Quran',serif;font-size:24px;line-height:2.05;color:#f4e6bd;
+#vHome .ayah .q{font-family:'Amiri Quran',serif;font-size:21px;line-height:1.75;color:#f4e6bd;
   text-shadow:0 1px 10px rgba(0,0,0,.35)}
-#vHome .ayah .rf{margin-top:16px;display:inline-block;padding:7px 20px;border-radius:999px;font-size:11.5px;
+#vHome .ayah .rf{margin-top:10px;display:inline-block;padding:7px 20px;border-radius:999px;font-size:11.5px;
   color:#e9d6a4;background:rgba(10,30,22,.30);border:1px solid rgba(226,197,120,.55)}
 #vHome .bigs{padding:12px 14px 0}
-#vHome .big,.big{border-radius:26px;padding:16px 16px;
-  background:linear-gradient(100deg,#3f7053 0%,#2a5138 46%,#1f3f2d 100%);
+#vHome .big,.big{border-radius:26px;padding:14px 16px;
+  background:linear-gradient(100deg,#2b5a44 0%,#1d4534 46%,#153226 100%);
   border:1px solid rgba(226,197,120,.34);
   box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28)}
 #vHome .big .ico,.big .ico{width:58px;height:58px;border-radius:20px;background:rgba(255,255,255,.07);
@@ -815,21 +819,22 @@ body{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a
 
 /* نعومة اللمعة: مفيش حواف حادة */
 .bio>.csh{filter:blur(9px);box-shadow:none}
-.row2>.csh,.srow>.csh,.big>.csh{filter:blur(6px)}
+.row2>.csh,.srow>.csh,.big>.csh{filter:blur(18px)}
 
 /* ===== السبلاش: مطابقة الصورة المعتمدة بالبكسل ===== */
 #vSplash{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;padding:78px 24px 34px;overflow:hidden;
-  background:radial-gradient(120% 62% at 50% 30%,#1d4b35 0%,#153c2b 30%,#0d2719 58%,#081a12 100%)}
-#vSplash:before{content:'';position:absolute;left:50%;top:300px;width:560px;height:560px;transform:translate(-50%,-50%);
-  background:radial-gradient(closest-side,rgba(126,196,158,.22),rgba(126,196,158,0));pointer-events:none}
+  background:linear-gradient(180deg,
+    #0c2015 0%, #0c2118 6%, #0e2418 15%, #1c2a1b 30%, #162216 45%,
+    #0b180f 60%, #101a12 75%, #191e17 90%, #191c15 98%, #191c15 100%)}
+#vSplash:before{display:none}
 #vSplash>*{position:relative;z-index:2}
-#vSplash .topline{display:flex;align-items:center;justify-content:center;gap:5px;height:16px;margin:0 0 30px;max-width:100%;
-  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:'Amiri Quran',serif;font-size:9.5px;line-height:16px;color:rgba(233,240,228,.33)}
-#vSplash .topline i{font-family:'Noto Kufi Arabic',sans-serif;font-style:normal;font-size:9.5px;letter-spacing:.2px;color:rgba(214,170,86,.60)}
+#vSplash .topline{display:flex;align-items:center;justify-content:center;gap:7px;height:26px;margin:0 0 26px;max-width:100%;
+  overflow:hidden;white-space:nowrap;font-family:'Amiri Quran',serif;font-size:13px;line-height:26px;color:rgba(233,240,228,.46)}
+#vSplash .topline i{font-family:'Noto Kufi Arabic',sans-serif;font-style:normal;font-size:11.5px;letter-spacing:.2px;color:rgba(214,170,86,.78)}
 #vSplash h1{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:42px;line-height:1.16;margin:0;letter-spacing:-2px;transform:scaleX(.77);transform-origin:50% 50%;
   background:linear-gradient(180deg,#fff6d8 0%,#f6dca4 44%,#d9ac58 100%);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 3px 14px rgba(212,168,79,.28))}
-#vSplash .logo{width:155px;height:155px;border-radius:50%;overflow:hidden;margin:142px 0 42px;
+#vSplash .logo{width:155px;height:155px;border-radius:50%;overflow:visible;margin:142px 0 42px;
   background:radial-gradient(circle at 50% 42%,#1d4c36 0%,#123526 55%,#0a2418 100%);
   box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 0 5px rgba(255,255,255,.05),
     0 0 0 6px rgba(246,220,164,.14),0 0 74px rgba(126,196,158,.18),0 24px 60px rgba(0,0,0,.55)}
@@ -862,16 +867,45 @@ body{background:radial-gradient(120% 90% at 50% 0%, #1b4636 0%, #123024 42%, #0a
 /* دخول عناصر السبلاش بالتدريج زي مقدمة الفيديو */
 @keyframes sIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 #vSplash .topline{animation:sIn .55s cubic-bezier(.22,.61,.36,1) .05s both}
-#vSplash h1{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .16s both}
-#vSplash .logo{animation:sIn .7s cubic-bezier(.22,.61,.36,1) .30s both}
+#vSplash h1{animation:sIn .7s cubic-bezier(.22,.61,.36,1) .14s both}
+#vSplash .logo{animation:sInLogo .85s cubic-bezier(.22,.61,.36,1) .30s both}
+@keyframes sInLogo{from{opacity:0;transform:scale(.86) translateY(10px)}60%{opacity:1}to{opacity:1;transform:none}}
 #vSplash .dev{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .52s both}
 #vSplash .desc{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .62s both}
 #vSplash .start{animation:sIn .6s cubic-bezier(.22,.61,.36,1) .74s both}
 #vSplash h1{animation-name:sInX}
-@keyframes sInX{from{opacity:0;transform:translateY(14px) scaleX(.77) scaleY(.985)}to{opacity:1;transform:scaleX(.77)}}
+@keyframes sInX{from{opacity:0;transform:translateY(16px) scaleX(.70) scaleY(.96)}to{opacity:1;transform:scaleX(.77)}}
 
 /* صفوف القوايم أطول شوية زي الفيديو، فالقايمة بتسكرول وشريط التقدّم بيبان */
-#vList .row2,#vSermSheikhs .row2,#vSermList .row2{min-height:100px}
-#vList .row2 .av,#vSermSheikhs .row2 .av{width:58px;height:58px}
+#vList .row2,#vSermSheikhs .row2,#vSermList .row2{min-height:72px;padding:4px 13px}
+#vList .row2 .av,#vSermSheikhs .row2 .av{width:46px;height:46px}
+#vList .rows,#vSermSheikhs .rows{gap:10px}
 
 #vList .lsub{position:absolute;top:100px;left:0;right:0;text-align:center;font-size:12px;color:#9db4aa;z-index:5;letter-spacing:.2px}
+
+/* ===== دخول العناصر بتتابع بعد الانتقال — مقيس من الفيديو ===== */
+@keyframes elIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#vHome.on .ayah{animation:elIn .42s cubic-bezier(.22,.61,.36,1) .12s both}
+#vHome.on .bigs .big:nth-child(1){animation:elIn .42s cubic-bezier(.22,.61,.36,1) .20s both}
+#vHome.on .bigs .big:nth-child(2){animation:elIn .42s cubic-bezier(.22,.61,.36,1) .28s both}
+#vHome.on .vhead{animation:elIn .38s cubic-bezier(.22,.61,.36,1) .06s both}
+#vList.on .rows .row2{animation:elIn .40s cubic-bezier(.22,.61,.36,1) both}
+#vList.on .rows .row2:nth-child(1){animation-delay:.06s}
+#vList.on .rows .row2:nth-child(2){animation-delay:.10s}
+#vList.on .rows .row2:nth-child(3){animation-delay:.14s}
+#vList.on .rows .row2:nth-child(4){animation-delay:.18s}
+#vList.on .rows .row2:nth-child(5){animation-delay:.22s}
+#vList.on .rows .row2:nth-child(6){animation-delay:.26s}
+#vList.on .rows .row2:nth-child(7){animation-delay:.30s}
+#vList.on .rows .row2:nth-child(8){animation-delay:.34s}
+#vList.on .lsub{animation:elIn .4s cubic-bezier(.22,.61,.36,1) .04s both}
+#vSermSheikhs.on .rows .row2,#vSermList.on .rows .row2{animation:elIn .40s cubic-bezier(.22,.61,.36,1) both}
+#vSermSheikhs.on .rows .row2:nth-child(1),#vSermList.on .rows .row2:nth-child(1){animation-delay:0.06s}
+#vSermSheikhs.on .rows .row2:nth-child(2),#vSermList.on .rows .row2:nth-child(2){animation-delay:0.10s}
+#vSermSheikhs.on .rows .row2:nth-child(3),#vSermList.on .rows .row2:nth-child(3){animation-delay:0.14s}
+#vSermSheikhs.on .rows .row2:nth-child(4),#vSermList.on .rows .row2:nth-child(4){animation-delay:0.18s}
+#vSermSheikhs.on .rows .row2:nth-child(5),#vSermList.on .rows .row2:nth-child(5){animation-delay:0.22s}
+#vSermSheikhs.on .rows .row2:nth-child(6),#vSermList.on .rows .row2:nth-child(6){animation-delay:0.26s}
+#vSermSheikhs.on .rows .row2:nth-child(7),#vSermList.on .rows .row2:nth-child(7){animation-delay:0.30s}
+#vSermSheikhs.on .rows .row2:nth-child(8),#vSermList.on .rows .row2:nth-child(8){animation-delay:0.34s}
+#vSermSheikhs.on .rows .row2:nth-child(9),#vSermList.on .rows .row2:nth-child(9){animation-delay:0.38s}
