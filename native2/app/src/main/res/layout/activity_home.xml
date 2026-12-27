@@ -35,14 +35,15 @@
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:layout_gravity="right|center_vertical"
-                android:src="@drawable/hdr_dots"
+                android:src="@drawable/ic_hdr_dots"
                 android:contentDescription="القائمة" />
 
             <ImageView
+                android:id="@+id/home_search_btn"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:layout_gravity="left|center_vertical"
-                android:src="@drawable/hdr_search"
+                android:src="@drawable/ic_hdr_search"
                 android:contentDescription="بحث" />
         </FrameLayout>
 
@@ -232,10 +233,10 @@
     <!-- قائمة ⋮ زي الفيديو (47.2ث) -->
     <LinearLayout
         android:id="@+id/home_menu"
-        android:layout_width="316dp"
+        android:layout_width="292dp"
         android:layout_height="wrap_content"
         android:layout_gravity="top|right"
-        android:layout_marginTop="68dp"
+        android:layout_marginTop="64dp"
         android:layout_marginRight="15dp"
         android:background="@drawable/menu_panel"
         android:orientation="vertical"
@@ -245,7 +246,7 @@
         android:paddingBottom="16dp"
         android:visibility="gone">
 
-        <LinearLayout style="@style/MenuRow">
+        <LinearLayout android:id="@+id/menu_favorites" style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_bookmark" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="المحفوظات" />
@@ -253,7 +254,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout style="@style/MenuRow">
+        <LinearLayout android:id="@+id/menu_about" style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_info" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="عن التطبيق" />
@@ -261,7 +262,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout style="@style/MenuRow">
+        <LinearLayout android:id="@+id/menu_refresh" style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_refresh" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="تحديث يدوي" />
@@ -271,7 +272,7 @@
 
         <View style="@style/MenuDivider" />
 
-        <LinearLayout style="@style/MenuRow">
+        <LinearLayout android:id="@+id/menu_contact" style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_mail" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="للتواصل" />
@@ -279,7 +280,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout style="@style/MenuRow">
+        <LinearLayout android:id="@+id/menu_whatsapp" style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_chat" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="مراسلة منشئ تطبيقات عبر واتساب" />
@@ -289,7 +290,7 @@
 
         <View style="@style/MenuDivider" />
 
-        <LinearLayout style="@style/MenuRow">
+        <LinearLayout android:id="@+id/menu_owner" style="@style/MenuRow">
             <FrameLayout style="@style/MenuIcon" android:background="@drawable/menu_tile_glass"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/gl_person" /></FrameLayout>
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="25sp" android:text="أحمد محمد سلام" />

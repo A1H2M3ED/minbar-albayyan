@@ -66,6 +66,40 @@ class HomeActivity : Activity() {
             }
         }
 
+        // البحث
+        findViewById<View>(R.id.home_search_btn)?.setOnClickListener {
+            startActivity(Intent(this, SearchActivity::class.java))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
+
+        // صفوف القائمة
+        findViewById<View>(R.id.menu_about)?.setOnClickListener {
+            startActivity(Intent(this, AboutActivity::class.java))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
+        findViewById<View>(R.id.menu_contact)?.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:ahsal126g@gmail.com")).apply {
+                    putExtra(Intent.EXTRA_SUBJECT, "منبر البيان")
+                })
+            } catch (e: Exception) {
+                android.widget.Toast.makeText(this, "مفيش تطبيق بريد على الجهاز", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+        findViewById<View>(R.id.menu_whatsapp)?.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/201553250490")))
+            } catch (e: Exception) {
+                android.widget.Toast.makeText(this, "مفيش واتساب على الجهاز", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+        findViewById<View>(R.id.menu_refresh)?.setOnClickListener {
+            android.widget.Toast.makeText(this, "المحتوى محدَّث — الخطب الموجودة أوفلاين", android.widget.Toast.LENGTH_SHORT).show()
+        }
+        findViewById<View>(R.id.menu_favorites)?.setOnClickListener {
+            android.widget.Toast.makeText(this, "المحفوظات جاية في التحديث الجاي", android.widget.Toast.LENGTH_SHORT).show()
+        }
+
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
             startActivity(Intent(this, SheikhsActivity::class.java))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
