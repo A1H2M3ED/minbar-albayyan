@@ -15,10 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -62,18 +58,7 @@ class MainActivity : ComponentActivity() {
                     if (previousCrash != null) {
                         CrashScreen("استثناء سابق (uncaught):\n\n$previousCrash")
                     } else {
-                        var error by remember { mutableStateOf<Throwable?>(null) }
-                        val current = error
-                        if (current != null) {
-                            CrashScreen("استثناء في الـCompose:\n\n" + current.stackTraceToString())
-                        } else {
-                            try {
-                                MinbarApp()
-                            } catch (t: Throwable) {
-                                runCatching { File(filesDir, "compose.txt").writeText(t.stackTraceToString()) }
-                                error = t
-                            }
-                        }
+                        MinbarApp()
                     }
                 }
             }
