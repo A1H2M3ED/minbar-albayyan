@@ -26,7 +26,7 @@ class SermonsSheikhsActivity : Activity() {
             text = "الخطب"
         }
         findViewById<TextView>(R.id.list_sub)?.text = "ثمانية من أهل العلم · خطب ودروس صوتية"
-        findViewById<android.view.View>(R.id.list_back)?.setOnClickListener { finish() }
+        findViewById<android.view.View>(R.id.list_back)?.setOnClickListener { exitWithStagger() }
 
         val root = org.json.JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })
         val arr: JSONArray = root.optJSONArray("sheikhs") ?: return
@@ -107,5 +107,23 @@ class SermonsSheikhsActivity : Activity() {
             row.animate().alpha(1f).translationY(0f)
                 .setStartDelay(60L + i * 55L).setDuration(320L).start()
         }
+    }
+
+    private var leaving = false
+
+    /** حركة ١٣: الرجوع بتتابع معاكس — آخر صف يخرج الأول. */
+    private fun exitWithStagger() {
+        if (leaving) return
+        leaving = true
+        val container = findViewById<android.view.ViewGroup>(R.id.list_rows)
+        val rows = container?.childCount ?: 0
+        if (rows == 0) { finish(); return }
+        val d = resources.displayMetrics.density
+        for (i in 0 until rows) {
+            val row = container?.getChildAt(i) ?: continue
+            row.animate().alpha(0f).translationY(-14f * d)
+                .setStartDelay((rows - 1 - i) * 28L).setDuration(180L).start()
+        }
+        container?.postDelayed({ finish() }, (rows - 1) * 28L + 190L)
     }
 }
