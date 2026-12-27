@@ -28,10 +28,21 @@
             android:background="@drawable/circle_glass"
             android:padding="9dp"
             android:text="›"
+            android:textDirection="ltr"
             android:textColor="@color/gold_light"
             android:textSize="20sp"
             android:gravity="center" />
     </FrameLayout>
+
+    <TextView
+        android:id="@+id/list_sub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:text="ثمانية من أهل العلم — سير ومواقف"
+        android:textColor="@color/text_muted"
+        android:textSize="12sp" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -44,7 +55,7 @@
             android:orientation="vertical"
             android:paddingLeft="30dp"
             android:paddingRight="30dp"
-            android:paddingTop="68dp"
+            android:paddingTop="24dp"
             android:paddingBottom="24dp" />
     </ScrollView>
 </LinearLayout>

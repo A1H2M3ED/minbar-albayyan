@@ -24,7 +24,7 @@
                 android:layout_gravity="center"
                 android:text="منبر البيان"
                 android:textColor="@color/gold"
-                android:textSize="30sp" />
+                android:textSize="34sp" />
 
             <ImageView
                 android:layout_width="36dp"
@@ -56,12 +56,29 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="◆"
-                android:textColor="@color/gold"
-                android:textSize="10sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="70dp"
+                    android:layout_height="1dp"
+                    android:background="@color/gold" />
+
+                <View
+                    android:layout_width="5dp"
+                    android:layout_height="5dp"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginRight="8dp"
+                    android:background="@drawable/cream_circle" />
+
+                <View
+                    android:layout_width="70dp"
+                    android:layout_height="1dp"
+                    android:background="@color/gold" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/verse_text"
