@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="rtl"
-    android:background="@drawable/bg_stage"
+    android:background="@drawable/bg_stage">
+
+<ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:fillViewport="true">
 
     <LinearLayout
@@ -27,8 +31,9 @@
                 android:textSize="38sp" />
 
             <TextView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:id="@+id/home_menu_btn"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:layout_gravity="right|center_vertical"
                 android:background="@drawable/circle_glass"
                 android:gravity="center"
@@ -257,3 +262,73 @@
             android:layout_height="28dp" />
     </LinearLayout>
 </ScrollView>
+
+    <!-- قائمة ⋮ زي الفيديو (47.2ث) -->
+    <LinearLayout
+        android:id="@+id/home_menu"
+        android:layout_width="316dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|right"
+        android:layout_marginTop="74dp"
+        android:layout_marginRight="15dp"
+        android:background="@drawable/menu_panel"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingRight="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <LinearLayout style="@style/MenuRow">
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="#EFE4C0" />
+            <LinearLayout style="@style/MenuTexts">
+                <TextView style="@style/MenuTitle" android:text="المحفوظات" />
+                <TextView style="@style/MenuSub" android:text="متابعة من حيث توقفت" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/MenuRow">
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="#EFE4C0" />
+            <LinearLayout style="@style/MenuTexts">
+                <TextView style="@style/MenuTitle" android:text="عن التطبيق" />
+                <TextView style="@style/MenuSub" android:text="مصادر الصور ورخصها" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/MenuRow">
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_speaker" android:tint="#EFE4C0" />
+            <LinearLayout style="@style/MenuTexts">
+                <TextView style="@style/MenuTitle" android:text="تحديث يدوي" />
+                <TextView style="@style/MenuSub" android:text="جلب أحدث السير والخطب" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View style="@style/MenuDivider" />
+
+        <LinearLayout style="@style/MenuRow">
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_speaker" android:tint="#EFE4C0" />
+            <LinearLayout style="@style/MenuTexts">
+                <TextView style="@style/MenuTitle" android:text="للتواصل" />
+                <TextView style="@style/MenuSub" android:text="ahsal126g@gmail.com" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/MenuRow">
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_speaker" android:tint="#EFE4C0" />
+            <LinearLayout style="@style/MenuTexts">
+                <TextView style="@style/MenuTitle" android:text="مراسلة منشئ تطبيقات عبر واتساب" />
+                <TextView style="@style/MenuSub" android:text="201553250490" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View style="@style/MenuDivider" />
+
+        <LinearLayout style="@style/MenuRow">
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="#EFE4C0" />
+            <LinearLayout style="@style/MenuTexts">
+                <TextView style="@style/MenuTitle" android:textColor="#E8CF8A" android:text="أحمد محمد سلام" />
+                <TextView style="@style/MenuSub" android:text="صاحب التطبيق" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

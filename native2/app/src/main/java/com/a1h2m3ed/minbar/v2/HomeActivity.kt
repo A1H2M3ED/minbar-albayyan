@@ -35,6 +35,11 @@ class HomeActivity : Activity() {
             }
         }
 
+        val menu = findViewById<View>(R.id.home_menu)
+        findViewById<View>(R.id.home_menu_btn)?.setOnClickListener {
+            menu?.visibility = if (menu?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
             startActivity(Intent(this, SheikhsActivity::class.java))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
