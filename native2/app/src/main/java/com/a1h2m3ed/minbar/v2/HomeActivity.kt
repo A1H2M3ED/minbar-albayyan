@@ -25,6 +25,11 @@ class HomeActivity : Activity() {
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
 
+        findViewById<View>(R.id.row_sermons)?.setOnClickListener {
+            startActivity(Intent(this, SermonsActivity::class.java))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
+
         val ids = listOf(R.id.home_title, R.id.verse_card, R.id.row_sheikhs, R.id.row_sermons)
         val d = resources.displayMetrics.density
         ids.forEachIndexed { i, id ->

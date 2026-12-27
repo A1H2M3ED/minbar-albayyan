@@ -36,4 +36,6 @@ class ScreenshotTest {
     @Test fun home() = capture("02-home", HomeActivity::class.java)
     @Test fun sheikhs() = capture("04-sheikhs-list", SheikhsActivity::class.java)
     @Test fun sheikh() = capture("05-sheikh-sharaawi", SheikhActivity::class.java)
+    @Test fun sermons() = capture("09-sermons-sheikhs", SermonsActivity::class.java)
+    @Test fun about() = capture("12-about", AboutActivity::class.java)
 }

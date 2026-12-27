@@ -31,5 +31,15 @@
             android:name=".SheikhActivity"
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />
+        <activity
+            android:name=".SermonsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Minbar2" />
+
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Minbar2" />
+
     </application>
 </manifest>
