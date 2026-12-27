@@ -5,9 +5,24 @@
     android:layoutDirection="rtl"
     android:background="@drawable/bg_stage">
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="84dp">
+
+        <TextView
+            android:id="@+id/sheikh_page_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="سيرة الشيخ"
+            android:textColor="@color/gold"
+            android:textSize="26sp" />
+    </FrameLayout>
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginTop="84dp"
         android:fillViewport="true">
 
         <LinearLayout
@@ -22,7 +37,7 @@
                 android:layout_width="186dp"
                 android:layout_height="186dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="36dp">
+                android:layout_marginTop="8dp">
 
                 <ImageView
                     android:id="@+id/sheikh_photo"

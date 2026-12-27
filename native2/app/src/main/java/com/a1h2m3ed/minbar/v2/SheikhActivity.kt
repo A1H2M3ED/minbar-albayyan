@@ -36,6 +36,7 @@ class SheikhActivity : Activity() {
         val arr = root.optJSONArray("sheikhs") ?: return
         val s = arr.getJSONObject(index.coerceIn(0, arr.length() - 1))
 
+        findViewById<TextView>(R.id.sheikh_page_title)?.typeface = ruqaa
         findViewById<TextView>(R.id.sheikh_name)?.apply {
             text = s.optString("n")
             typeface = ruqaa
