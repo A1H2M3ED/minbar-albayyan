@@ -47,7 +47,8 @@
         <LinearLayout
             android:id="@+id/verse_card"
             android:layout_width="match_parent"
-            android:layout_height="226dp"
+            android:layout_height="wrap_content"
+            android:minHeight="226dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/glass_card"
             android:gravity="center"
@@ -70,7 +71,7 @@
                 android:lineSpacingMultiplier="1.9"
                 android:text="إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ أَجْرًۭا كَبِيرًۭا"
                 android:textColor="@color/gold_light"
-                android:textSize="22sp" />
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/verse_ref"
@@ -133,7 +134,7 @@
                 android:layout_height="wrap_content"
                 android:text="‹"
                 android:textColor="@color/gold"
-                android:textSize="22sp" />
+                android:textSize="20sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -181,7 +182,7 @@
                 android:layout_height="wrap_content"
                 android:text="‹"
                 android:textColor="@color/gold"
-                android:textSize="22sp" />
+                android:textSize="20sp" />
         </LinearLayout>
 
         <Space
