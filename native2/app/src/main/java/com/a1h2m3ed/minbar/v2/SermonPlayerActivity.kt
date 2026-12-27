@@ -56,7 +56,7 @@ class SermonPlayerActivity : Activity() {
                 val w = ranges[idx]
                 sp.setSpan(WordHighlight(), w[0], w[1], android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 tv.text = sp
-                val delay = (totalMs * weights[idx] / totalW).coerceAtLeast(120L)
+                val delay = (totalMs * weights[idx] / totalW).toLong().coerceAtLeast(120L)
                 idx = (idx + 1) % ranges.size
                 handler.postDelayed(this, delay)
             }
