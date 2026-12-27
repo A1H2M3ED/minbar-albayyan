@@ -29,6 +29,7 @@ class SheikhActivity : Activity() {
 
         val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
+        val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
         val d = resources.displayMetrics.density
 
         val index = intent?.getIntExtra("index", 0) ?: 0
@@ -36,7 +37,7 @@ class SheikhActivity : Activity() {
         val arr = root.optJSONArray("sheikhs") ?: return
         val s = arr.getJSONObject(index.coerceIn(0, arr.length() - 1))
 
-        findViewById<TextView>(R.id.sheikh_page_title)?.typeface = ruqaa
+        findViewById<TextView>(R.id.sheikh_page_title)?.typeface = naskh
         findViewById<TextView>(R.id.sheikh_name)?.apply {
             text = s.optString("n")
             typeface = ruqaa
@@ -80,14 +81,14 @@ class SheikhActivity : Activity() {
 
         val heading = TextView(this).apply {
             text = title
-            typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_kufi_regular)
+            typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_naskh_regular)
             setTextColor(Color.parseColor("#e3cc8c"))
             textSize = 15f
             gravity = Gravity.RIGHT
         }
         val content = TextView(this).apply {
             text = body
-            typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_kufi_regular)
+            typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_naskh_regular)
             setTextColor(Color.parseColor("#f3f7f5"))
             textSize = 13.5f
             setLineSpacing(0f, 1.6f)

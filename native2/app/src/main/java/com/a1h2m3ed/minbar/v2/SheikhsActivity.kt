@@ -20,9 +20,10 @@ class SheikhsActivity : Activity() {
 
         val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
         val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
+        val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
         val d = resources.displayMetrics.density
 
-        findViewById<TextView>(R.id.list_title)?.typeface = ruqaa
+        findViewById<TextView>(R.id.list_title)?.typeface = naskh
         findViewById<View>(R.id.list_back)?.setOnClickListener { finish() }
 
         val root = org.json.JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })
@@ -73,7 +74,7 @@ class SheikhsActivity : Activity() {
             texts.addView(TextView(this).apply {
                 text = s.optString("n")
                 typeface = ruqaa
-                setTextColor(0xFFF6DCA4.toInt())
+                setTextColor(0xFFF3F7F5.toInt())
                 textSize = 19f
             })
             texts.addView(TextView(this).apply {

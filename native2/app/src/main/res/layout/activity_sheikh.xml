@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="rtl"
@@ -39,13 +40,20 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="8dp">
 
-                <ImageView
-                    android:id="@+id/sheikh_photo"
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/cream_circle"
-                    android:scaleType="centerCrop"
-                    android:contentDescription="صورة الشيخ" />
+                    app:cardCornerRadius="93dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#00000000">
+
+                    <ImageView
+                        android:id="@+id/sheikh_photo"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="صورة الشيخ" />
+                </androidx.cardview.widget.CardView>
 
                 <View
                     android:layout_width="match_parent"

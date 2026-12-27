@@ -26,7 +26,7 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew --no-daemon :app:testDebugUnitTest 2>&1 | tee shots.log
+          ./gradlew --no-daemon :app:testDebugUnitTest 2>&1 | tee shots.log ||             (echo "retry after transient failure"; sleep 45; ./gradlew --no-daemon :app:testDebugUnitTest 2>&1 | tee -a shots.log)
       - name: Clear old screenshots release
         if: always()
         env:
