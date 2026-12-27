@@ -37,6 +37,7 @@ android {
         release {
             isMinifyEnabled = false
             isShrinkResources = false
+            isDebuggable = true // مؤقت: نسخة تشخيصية
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
