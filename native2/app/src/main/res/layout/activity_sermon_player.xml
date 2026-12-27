@@ -83,32 +83,29 @@
                     android:layout_height="3dp"
                     android:background="@drawable/progress_track" />
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="6dp">
 
                     <TextView
                         android:id="@+id/player_elapsed"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="left"
+                        android:layout_gravity="left"
                         android:text="٠٧:٣٠"
                         android:textColor="#B6C9C1"
                         android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/player_total"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="right"
+                        android:layout_gravity="right"
                         android:text="٤٣:٠٠"
                         android:textColor="#B6C9C1"
                         android:textSize="12sp" />
-                </LinearLayout>
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -121,7 +118,16 @@
                         android:layout_height="33dp"
                         android:background="@drawable/ctrl_small"
                         android:gravity="center"
-                        android:text="«"
+                        android:text="١×"
+                        android:textColor="#F6DCA4"
+                        android:textSize="18sp" />
+                    <TextView
+                        android:layout_width="33dp"
+                        android:layout_height="33dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/ctrl_small"
+                        android:gravity="center"
+                        android:text="»"
                         android:textColor="#F3F7F5"
                         android:textSize="18sp" />
                     <TextView
@@ -137,20 +143,11 @@
                     <TextView
                         android:layout_width="33dp"
                         android:layout_height="33dp"
-                        android:layout_marginEnd="20dp"
                         android:background="@drawable/ctrl_small"
                         android:gravity="center"
-                        android:text="»"
+                        android:text="«"
                         android:textColor="#F3F7F5"
                         android:textSize="18sp" />
-                    <TextView
-                        android:layout_width="33dp"
-                        android:layout_height="33dp"
-                        android:background="@drawable/ctrl_small"
-                        android:gravity="center"
-                        android:text="١×"
-                        android:textColor="#F6DCA4"
-                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
