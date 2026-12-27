@@ -93,8 +93,8 @@
 
     <ImageView
         android:id="@+id/sheikh_back"
-        android:layout_width="37dp"
-        android:layout_height="37dp"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
         android:layout_gravity="right|top"
         android:layout_marginTop="46dp"
         android:layout_marginRight="19dp"

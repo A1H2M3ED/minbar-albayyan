@@ -84,7 +84,7 @@ class SheikhActivity : Activity() {
         val heading = TextView(this).apply {
             text = title
             typeface = ResourcesCompat.getFont(this@SheikhActivity, R.font.noto_naskh_regular)
-            setTextColor(Color.parseColor("#E3CC8C"))
+            setTextColor(Color.parseColor("#EBDCB4"))
             textSize = 15f
             gravity = Gravity.RIGHT
         }
