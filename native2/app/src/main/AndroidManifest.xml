@@ -6,6 +6,7 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.Minbar2">
+
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -18,6 +19,11 @@
 
         <activity
             android:name=".HomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Minbar2" />
+
+        <activity
+            android:name=".SheikhActivity"
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />
     </application>
