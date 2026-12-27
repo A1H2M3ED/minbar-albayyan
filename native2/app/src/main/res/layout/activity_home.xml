@@ -50,8 +50,8 @@
             android:id="@+id/verse_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="200dp"
-            android:layout_marginTop="4dp"
+            android:minHeight="209dp"
+            android:layout_marginTop="17dp"
             android:background="@drawable/home_verse_card"
             android:gravity="center"
             android:orientation="vertical"
@@ -98,15 +98,15 @@
                 android:id="@+id/verse_ref"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="20dp"
                 android:background="@drawable/pill_gold"
                 android:paddingLeft="14dp"
                 android:paddingRight="14dp"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
                 android:text="الذاريات ٠٠"
                 android:textColor="@color/gold_light"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
