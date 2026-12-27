@@ -1,4 +1,4 @@
-package com.a1h2m3ed.minbar.native.ui
+package com.a1h2m3ed.minbar.app.ui
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn

@@ -1,4 +1,4 @@
-package com.a1h2m3ed.minbar.native.ui
+package com.a1h2m3ed.minbar.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,7 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.a1h2m3ed.minbar.native.data.Content
+import com.a1h2m3ed.minbar.app.data.Content
 
 @Composable
 fun HomeScreen(onOpenSheikhs: () -> Unit, onOpenSermons: () -> Unit) {

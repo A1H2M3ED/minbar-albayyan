@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.a1h2m3ed.minbar.native"
+    namespace = "com.a1h2m3ed.minbar.app"
     compileSdk = 34
 
     defaultConfig {

@@ -1,4 +1,4 @@
-package com.a1h2m3ed.minbar.native.ui
+package com.a1h2m3ed.minbar.app.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -34,8 +34,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.a1h2m3ed.minbar.native.R
-import com.a1h2m3ed.minbar.native.data.Content
+import com.a1h2m3ed.minbar.app.R
+import com.a1h2m3ed.minbar.app.data.Content
 
 fun sheikhDrawable(img: String): Int = when {
     img.contains("sharaawi") -> R.drawable.sharaawi

@@ -1,4 +1,4 @@
-package com.a1h2m3ed.minbar.native.data
+package com.a1h2m3ed.minbar.app.data
 
 import android.content.Context
 import org.json.JSONObject

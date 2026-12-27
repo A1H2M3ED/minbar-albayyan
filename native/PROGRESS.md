@@ -5,7 +5,7 @@
 
 ## القرارات
 - المشروع في `native/` جوه نفس الريبو (مش branch) — أسهل للمراجعة والـCI.
-- الحزمة `com.a1h2m3ed.minbar.native` (تشتغل جنب نسخة الويب، ومش بتلمسها).
+- الحزمة `com.a1h2m3ed.minbar.native` (تشتغل جنب نسخة الويب، ومش بتلمسها). **ملاحظة**: `native` كلمة محجوزة في Java فمينفعش تبقى `namespace`؛ الـnamespace بقى `com.a1h2m3ed.minbar.app` والـapplicationId فضل `com.a1h2m3ed.minbar.native` زي ما اتطلب.
 - Compose + `navigation-compose`، مفيش WebView خالص.
 - نفس الـkeystore (`native/keystore/minbar-release.jks` = نسخة من `android-keystore/minbar-release.jks`).
 - الخطوط: Amiri Quran موجود في الحزمة كـ`woff2` بس؛ أندرويد محتاج `ttf/otf`، فالعيّنة بتستخدم Noto Naskh للآيات لحد ما البيلدر يبعت `amiri-quran.ttf`.
