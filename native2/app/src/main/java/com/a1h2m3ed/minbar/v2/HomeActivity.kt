@@ -41,7 +41,7 @@ class HomeActivity : Activity() {
         }
 
         findViewById<View>(R.id.row_sermons)?.setOnClickListener {
-            startActivity(Intent(this, SermonsActivity::class.java))
+            startActivity(Intent(this, SermonsSheikhsActivity::class.java))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
 
