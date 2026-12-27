@@ -112,7 +112,7 @@
         <LinearLayout
             android:id="@+id/row_sheikhs"
             android:layout_width="match_parent"
-            android:layout_height="142dp"
+            android:layout_height="152dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/home_row_glass"
             android:gravity="center_vertical"
@@ -169,7 +169,7 @@
         <LinearLayout
             android:id="@+id/row_sermons"
             android:layout_width="match_parent"
-            android:layout_height="142dp"
+            android:layout_height="152dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/home_row_glass"
             android:gravity="center_vertical"
