@@ -23,6 +23,11 @@
             android:theme="@style/Theme.Minbar2" />
 
         <activity
+            android:name=".SheikhsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Minbar2" />
+
+        <activity
             android:name=".SheikhActivity"
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />

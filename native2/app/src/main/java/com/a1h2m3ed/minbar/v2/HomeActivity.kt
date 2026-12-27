@@ -21,7 +21,7 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
 
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
-            startActivity(Intent(this, SheikhActivity::class.java).putExtra("index", 0))
+            startActivity(Intent(this, SheikhsActivity::class.java))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
 

@@ -1,0 +1,87 @@
+package com.a1h2m3ed.minbar.v2
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+import org.json.JSONArray
+
+/** قائمة المشايخ — صفوف ٣٥٢×٧٢dp، صورة دايرية ٤٦dp، مسافة ١٠dp بين صف وصف */
+class SheikhsActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_sheikhs)
+
+        val ruqaa = ResourcesCompat.getFont(this, R.font.aref_ruqaa_700)
+        val kufi = ResourcesCompat.getFont(this, R.font.noto_kufi_regular)
+        val d = resources.displayMetrics.density
+
+        findViewById<TextView>(R.id.list_title)?.typeface = ruqaa
+        findViewById<View>(R.id.list_back)?.setOnClickListener { finish() }
+
+        val root = org.json.JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })
+        val arr: JSONArray = root.optJSONArray("sheikhs") ?: return
+        val container = findViewById<LinearLayout>(R.id.list_rows)
+
+        for (i in 0 until arr.length()) {
+            val s = arr.getJSONObject(i)
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding((14 * d).toInt(), 0, (14 * d).toInt(), 0)
+                background = resources.getDrawable(R.drawable.glass_row, theme)
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, (72 * d).toInt()
+                ).apply { bottomMargin = (10 * d).toInt() }
+            }
+
+            val avatar = ImageView(this).apply {
+                layoutParams = LinearLayout.LayoutParams((46 * d).toInt(), (46 * d).toInt())
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                val name = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
+                val id = resources.getIdentifier(name, "drawable", packageName)
+                if (id != 0) setImageResource(id)
+                clipToOutline = true
+                outlineProvider = ViewOutlineProvider.BACKGROUND
+                background = resources.getDrawable(R.drawable.cream_circle, theme)
+            }
+
+            val texts = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    .apply { marginStart = (12 * d).toInt() }
+            }
+            texts.addView(TextView(this).apply {
+                text = s.optString("n")
+                typeface = ruqaa
+                setTextColor(0xFFF6DCA4.toInt())
+                textSize = 19f
+            })
+            texts.addView(TextView(this).apply {
+                text = s.optString("short")
+                typeface = kufi
+                setTextColor(0xFFB6C9C1.toInt())
+                textSize = 11.5f
+            })
+
+            val chevron = TextView(this).apply {
+                text = "‹"
+                setTextColor(0xFFD4A84F.toInt())
+                textSize = 20f
+            }
+
+            row.addView(avatar); row.addView(texts); row.addView(chevron)
+            row.setOnClickListener {
+                startActivity(Intent(this, SheikhActivity::class.java).putExtra("index", i))
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+            }
+            container?.addView(row)
+        }
+    }
+}
