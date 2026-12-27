@@ -36,7 +36,7 @@ class SheikhsActivity : Activity() {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding((12 * d).toInt(), 0, (12 * d).toInt(), 0)
+                setPaddingRelative((16 * d).toInt(), 0, (12 * d).toInt(), 0)
                 background = resources.getDrawable(R.drawable.row_glass, theme)
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, (76 * d).toInt()
