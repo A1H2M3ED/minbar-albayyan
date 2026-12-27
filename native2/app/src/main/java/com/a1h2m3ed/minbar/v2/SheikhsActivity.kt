@@ -43,7 +43,8 @@ class SheikhsActivity : Activity() {
             }
 
             val avatarName = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
-            val avatarId = resources.getIdentifier(avatarName, "drawable", packageName)
+            val circleId = resources.getIdentifier("circle_$avatarName", "drawable", packageName)
+            val avatarId = if (circleId != 0) circleId else resources.getIdentifier(avatarName, "drawable", packageName)
             val avatar: View = if (avatarId != 0) {
                 ImageView(this).apply {
                     layoutParams = LinearLayout.LayoutParams((46 * d).toInt(), (46 * d).toInt())

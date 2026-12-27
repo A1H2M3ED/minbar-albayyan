@@ -49,7 +49,8 @@ class SheikhActivity : Activity() {
 
         val photo = findViewById<ImageView>(R.id.sheikh_photo)
         val resName = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
-        val resId = resources.getIdentifier(resName, "drawable", packageName)
+        val circleId = resources.getIdentifier("circle_$resName", "drawable", packageName)
+        val resId = if (circleId != 0) circleId else resources.getIdentifier(resName, "drawable", packageName)
         photo?.clipToOutline = true
         photo?.outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
         if (resId != 0) {

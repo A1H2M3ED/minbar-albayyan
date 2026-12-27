@@ -27,7 +27,7 @@
             android:layout_marginRight="18dp"
             android:background="@drawable/circle_glass"
             android:gravity="center"
-            android:text="›"
+            android:text=">"
             android:textColor="@color/gold_light"
             android:textDirection="ltr"
             android:textSize="20sp" />

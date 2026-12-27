@@ -97,7 +97,7 @@
         android:layout_marginRight="18dp"
         android:background="@drawable/circle_glass"
         android:padding="9dp"
-        android:text="›"
+        android:text=">"
             android:textDirection="ltr"
         android:textColor="@color/gold_light"
         android:textSize="20sp"
