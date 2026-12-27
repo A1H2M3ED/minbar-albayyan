@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+if (project.hasProperty("shots")) {
+    apply(plugin = "app.cash.paparazzi")
+}
+
 android {
     namespace = "com.a1h2m3ed.minbar.app"
     compileSdk = 34
@@ -59,4 +63,5 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.animation:animation")
     implementation("androidx.navigation:navigation-compose:2.8.0")
+    testImplementation("junit:junit:4.13.2")
 }
