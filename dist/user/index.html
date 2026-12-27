@@ -133,7 +133,7 @@
   <div class="view" id="vSermon">
     <div class="vhead"><div class="vback" data-back="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 6l6 6-6 6" stroke="#f3f7f5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vtitle">الخطبة</div><div style="width:36px"></div></div>
     <div class="shead"><div class="stitle" id="sTitle"></div><div class="ssub" id="sSub"></div>
-      <div class="schip" id="offChip">متنزلة · تشتغل بدون إنترنت</div></div>
+      <div class="schip" id="offChip">✓ متاحة أونلاين</div></div>
     <div class="glass player shine" data-shine="95,0.20,9.2,14">
       <div class="pbar" id="pbar"><div class="pfill" id="pfill"></div><div class="pdot" id="pdot"></div></div>
       <div class="ptimes"><span id="pnow">٠:٠٠</span><span id="ptot">٠:٠٠</span></div>
@@ -191,4 +191,26 @@
   .vtitle{background:linear-gradient(180deg,#f9e9b3 0%,#eed69a 42%,#c9a95f 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
     text-shadow:0 0 12px rgba(246,220,164,.30)}
+</style>
+
+<style>
+  /* شاشة الخطبة — مطابقة لفريم الفيديو */
+  #vSermon .shead{padding:6px 20px 0}
+  #vSermon .stitle{font-size:19px;line-height:1.55;font-weight:700;color:#f3f7f5}
+  #vSermon .ssub{font-size:11.5px;color:#a9bdb3;margin-top:4px}
+  #vSermon .schip{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 14px;border-radius:999px;
+    background:rgba(246,220,164,.10);border:1px solid rgba(246,220,164,.34);color:#e6dcc0;font-size:11.5px;line-height:1.5}
+  #vSermon .player{position:absolute;top:234px;left:28px;right:28px;height:124px;padding:0;border-radius:24px;box-sizing:border-box;display:block}
+  #vSermon .player>.pbar{position:absolute;left:20px;right:20px;top:16px;margin:0;height:2px;border-radius:99px;background:rgba(255,255,255,.20);direction:ltr}
+  #vSermon .pfill{position:absolute;top:0;left:0;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#f3e2b8,rgba(243,226,184,.55))}
+  #vSermon .pdot{position:absolute;top:50%;left:0;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;
+    background:#fbe8bb;box-shadow:0 0 10px rgba(251,232,187,.55);transform:translateY(-50%)}
+  #vSermon .player>.ptimes{position:absolute;left:20px;right:20px;top:26px;margin:0;font-size:10.5px;color:#cfdcd4;direction:ltr}
+  #vSermon .player>.pbtns{position:absolute;left:20px;right:20px;bottom:8px;margin:0;display:flex;align-items:center;justify-content:center;gap:14px}
+  #vSermon .pb{width:40px;height:40px;border-radius:50%}
+  #vSermon .pb.play{width:52px;height:52px}
+  #vSermon .spd{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+  #vSermon .stext{margin:300px 16px 18px;padding:20px 18px 22px;border-radius:22px;font-size:15px;line-height:1.95;color:#dfe9e3}
+  #vSermon .stext .seg{margin:0 0 14px}
 </style>

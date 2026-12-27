@@ -462,10 +462,11 @@
   /* الشريحة «متنزلة» تظهر فقط لو الخطبة متنزلة فعلاً */
   function syncOffChip() {
     const chip = $('#offChip'); if (!chip) return;
-    if (!curSermon || !curSermon.audio) { chip.style.display = 'none'; return; }
+    chip.style.display = '';
+    if (!curSermon || !curSermon.audio) { chip.textContent = '✓ متاحة أونلاين'; return; }
     cachedGet(curSermon.audio).then(function (r) {
-      if (r) { chip.style.display = ''; chip.textContent = 'متنزلة · ' + MB(curSermon.d) + ' ميجا · تشتغل بدون إنترنت'; }
-      else chip.style.display = 'none';
+      if (r) chip.textContent = '✓ متنزلة · ' + MB(curSermon.d) + ' ميجا · تشتغل بدون إنترنت';
+      else chip.textContent = '✓ متاحة أونلاين';
     });
   }
 
@@ -492,7 +493,7 @@
   function paint(pos, dur) {
     const f = dur ? Math.min(1, pos / dur) : 0;
     $('#pfill').style.width = (f * 100).toFixed(2) + '%';
-    $('#pdot').style.right = (f * 100).toFixed(2) + '%';
+    $('#pdot').style.left = (f * 100).toFixed(2) + '%';
     $('#pnow').textContent = fmt(pos);
     const segs = $$('#stextIn .seg'); if (!segs.length) return;
     const idx = Math.min(segs.length - 1, Math.floor(f * segs.length));
