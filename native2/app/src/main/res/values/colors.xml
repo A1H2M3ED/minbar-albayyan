@@ -6,4 +6,5 @@
     <color name="text_muted">#b6c9c1</color>
     <color name="cream">#FBF8F0</color>
     <color name="on_cream">#14261F</color>
+    <color name="text_primary">#f3f7f5</color>
 </resources>
