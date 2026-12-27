@@ -26,14 +26,14 @@ val ElinEase = CubicBezierEasing(0.22f, 0.61f, 0.36f, 1f)
 
 /** ضغط = scale ٠٫٩٨ + شفافية ٠٫٨٥ لمدة ٠٫١٢ث (من المواصفات) */
 @Composable
-fun pressedTransform(src: MutableInteractionSource): Modifier {
+fun Modifier.pressedTransform(src: MutableInteractionSource): Modifier {
     val pressed by src.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.98f else 1f, tween(120), label = "pressScale")
     val alpha by animateFloatAsState(if (pressed) 0.85f else 1f, tween(120), label = "pressAlpha")
-    return Modifier.graphicsLayer {
+    return this.graphicsLayer {
         scaleX = scale
         scaleY = scale
-        this.alpha = alpha
+        alpha = alpha
     }
 }
 

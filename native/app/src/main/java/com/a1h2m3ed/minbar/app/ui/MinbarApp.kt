@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -15,6 +16,7 @@ import androidx.navigation.navArgument
 @Composable
 fun MinbarApp() {
     val nav = rememberNavController()
+    val density = LocalDensity.current
     NavHost(
         navController = nav,
         startDestination = "home",
@@ -24,7 +26,7 @@ fun MinbarApp() {
         popExitTransition = {
             fadeOut(tween(400)) + slideOutVertically(
                 animationSpec = tween(400),
-                targetOffsetY = { 12.dp.roundToPx() }
+                targetOffsetY = { with(density) { 12.dp.roundToPx() } }
             )
         }
     ) {
