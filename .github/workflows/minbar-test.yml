@@ -1,0 +1,55 @@
+name: Minbar test build (Kotlin)
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'minbar-test/**'
+      - '.github/workflows/minbar-test.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        working-directory: minbar-test
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee build.log
+      - name: Publish log on failure
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: minbar-test
+          name: minbar-test (Ahmed's Kotlin experiment)
+          files: minbar-test/build.log
+          fail_on_unmatched_files: false
+      - name: Collect
+        if: success()
+        run: |
+          mkdir -p out
+          cp minbar-test/app/build/outputs/apk/debug/*.apk out/minbar-test-debug.apk
+          cp minbar-test/app/build/outputs/apk/release/*.apk out/minbar-test-release.apk
+          ls -l out && md5sum out/*.apk
+      - name: Publish APKs
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: minbar-test
+          name: minbar-test (Ahmed's Kotlin experiment)
+          files: out/*.apk
+          fail_on_unmatched_files: true
