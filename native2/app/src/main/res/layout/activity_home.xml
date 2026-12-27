@@ -27,7 +27,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="منبر البيان"
-                android:textColor="@color/gold"
+                android:textColor="@color/title_gold"
                 android:textSize="38sp" />
 
             <TextView
@@ -131,18 +131,10 @@
                 android:elevation="2dp">
 
                 <ImageView
-                    android:layout_width="62dp"
-                    android:layout_height="62dp"
-                    android:layout_gravity="top|start"
-                    android:layout_marginTop="1.5dp"
-                    android:background="@drawable/icon_squircle" />
-
-                <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="61dp"
+                    android:layout_height="61dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_person"
-                    android:tint="@color/icon_row"
+                    android:src="@drawable/sq_person_home"
                     android:contentDescription="سيرة المشايخ" />
             </FrameLayout>
 
@@ -192,18 +184,10 @@
                 android:elevation="2dp">
 
                 <ImageView
-                    android:layout_width="62dp"
-                    android:layout_height="62dp"
-                    android:layout_gravity="top|start"
-                    android:layout_marginTop="1.5dp"
-                    android:background="@drawable/icon_squircle" />
-
-                <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="61dp"
+                    android:layout_height="61dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_speaker"
-                    android:tint="@color/icon_row"
+                    android:src="@drawable/sq_speaker_home"
                     android:contentDescription="الخطب" />
             </FrameLayout>
 
@@ -260,7 +244,7 @@
         android:visibility="gone">
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_bookmark" android:tint="@color/icon_panel" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/sq_bookmark" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="المحفوظات" />
                 <TextView style="@style/MenuSub" android:text="متابعة من حيث توقفت" />
@@ -268,7 +252,7 @@
         </LinearLayout>
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_info" android:tint="@color/icon_panel" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/sq_info" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="عن التطبيق" />
                 <TextView style="@style/MenuSub" android:text="مصادر الصور ورخصها" />
@@ -276,7 +260,7 @@
         </LinearLayout>
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_refresh" android:tint="@color/icon_panel" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/sq_refresh" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="تحديث يدوي" />
                 <TextView style="@style/MenuSub" android:text="جلب أحدث السير والخطب" />
@@ -286,7 +270,7 @@
         <View style="@style/MenuDivider" />
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_mail" android:tint="@color/icon_panel" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/sq_mail" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="للتواصل" />
                 <TextView style="@style/MenuSub" android:text="ahsal126g@gmail.com" />
@@ -294,7 +278,7 @@
         </LinearLayout>
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_chat" android:tint="@color/icon_panel" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/sq_chat" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="مراسلة منشئ تطبيقات عبر واتساب" />
                 <TextView style="@style/MenuSub" android:text="201553250490" />
@@ -304,10 +288,10 @@
         <View style="@style/MenuDivider" />
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="@color/icon_panel" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/sq_person" android:padding="0dp" />
             <LinearLayout style="@style/MenuTexts">
-                <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="26sp" android:text="أحمد محمد سلام" />
-                <TextView style="@style/MenuSub" android:text="صاحب التطبيق" />
+                <com.a1h2m3ed.minbar.v2.GradientTextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="26sp" android:text="أحمد محمد سلام" />
+                <TextView style="@style/MenuSub" android:textColor="#ADC6BC" android:text="صاحب التطبيق" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

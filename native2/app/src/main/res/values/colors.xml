@@ -8,6 +8,9 @@
     <color name="on_cream">#14261F</color>
     <color name="text_primary">#f3f7f5</color>
     <color name="gold_icon">#D4CBA8</color>
+    <color name="title_gold">#EBD69D</color>
+    <color name="owner_gold_top">#F2E5BA</color>
+    <color name="owner_gold_bottom">#BF9849</color>
     <color name="icon_panel">#F7E8C6</color>
     <color name="icon_row">#EFE4C0</color>
     <color name="icon_back">#D9E6E1</color>
