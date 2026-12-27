@@ -49,7 +49,7 @@
     const map = savedAll(), names = Object.keys(map);
     if (!names.length) {
       const e = document.createElement('div'); e.className = 'empty glass';
-      e.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-4-5 4V4z" stroke="#f6dca4" stroke-width="1.5" stroke-linejoin="round" opacity=".8"/></svg>'
+      e.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-4-5 4V4z" stroke="#eef6ec" stroke-width="1.5" stroke-linejoin="round" opacity=".8"/></svg>'
         + '<b>لسه مفيش محفوظات</b><i>لما تبدأ تسمع سيرة أو خطبة هتلاقيها هنا</i>';
       SV.appendChild(e); return;
     }
@@ -312,7 +312,7 @@
       const d = document.createElement('div'); d.className = 'srow glass';
       d.innerHTML = '<div class="si"><svg width="13" height="13" viewBox="0 0 24 24" fill="#20180a"><path d="M8 5l11 7-11 7z"/></svg></div>' +
         '<div class="st"><b>' + o.t + '</b><i>' + AR(o.d) + ' دقيقة · ' + MB(o.d) + ' ميجا</i></div>' +
-        '<div class="dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/></svg></div>';
+        '<div class="dl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#eef6ec" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#eef6ec" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#eef6ec" stroke-width="1.9" stroke-linecap="round"/></svg></div>';
       shn(d, 122, 0.24, 8.4, 10);
       d.querySelector('.si').onclick = ev => { ev.stopPropagation(); openSermon(o); };
       d.querySelector('.st').onclick = ev => { ev.stopPropagation(); openSermon(o); };
@@ -327,8 +327,8 @@
 
   /* ---------- التنزيل (بإرادة المستخدم فقط) ---------- */
   const ACACHE = 'minbar-audio-v1';
-  const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#f6dca4" stroke-width="1.9" stroke-linecap="round"/></svg>';
-  const OK_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.4 4.4L19 6.6" stroke="#a9e6bd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v10" stroke="#eef6ec" stroke-width="1.9" stroke-linecap="round"/><path d="M8 10.5L12 14.5l4-4" stroke="#eef6ec" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#eef6ec" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  const OK_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.4 4.4L19 6.6" stroke="#eef6ec" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const DEL_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9 7V5h6v2M8 7l1 12h6l1-12" stroke="#f0b9b9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* تخزين دائم جوّه التطبيق (IndexedDB) — مش كاش النظام، بيفضل بعد إغلاق التطبيق */
