@@ -21,8 +21,8 @@ class HomeActivity : Activity() {
         findViewById<TextView>(R.id.home_title)?.typeface =
             ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
-        findViewById<TextView>(R.id.row_sheikhs_title)?.typeface = kufi
-        findViewById<TextView>(R.id.row_sermons_title)?.typeface = kufi
+        findViewById<TextView>(R.id.row_sheikhs_title)?.apply { typeface = kufi; textScaleX = 1.06f }
+        findViewById<TextView>(R.id.row_sermons_title)?.apply { typeface = kufi; textScaleX = 1.06f }
         findViewById<TextView>(R.id.verse_text)?.typeface =
             ResourcesCompat.getFont(this, R.font.amiri_quran)
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
