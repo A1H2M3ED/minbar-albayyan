@@ -41,15 +41,28 @@ class SheikhsActivity : Activity() {
                 ).apply { bottomMargin = (10 * d).toInt() }
             }
 
-            val avatar = ImageView(this).apply {
-                layoutParams = LinearLayout.LayoutParams((46 * d).toInt(), (46 * d).toInt())
-                scaleType = ImageView.ScaleType.CENTER_CROP
-                val name = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
-                val id = resources.getIdentifier(name, "drawable", packageName)
-                if (id != 0) setImageResource(id)
-                clipToOutline = true
-                outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
-                background = resources.getDrawable(R.drawable.cream_circle, theme)
+            val avatarName = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
+            val avatarId = resources.getIdentifier(avatarName, "drawable", packageName)
+            val avatar: View = if (avatarId != 0) {
+                ImageView(this).apply {
+                    layoutParams = LinearLayout.LayoutParams((46 * d).toInt(), (46 * d).toInt())
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    setImageResource(avatarId)
+                    clipToOutline = true
+                    outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
+                    background = resources.getDrawable(R.drawable.cream_circle, theme)
+                }
+            } else {
+                // مفيش صورة: أول حرف من الاسم بخط الرقعة على دايرة كريمي
+                TextView(this).apply {
+                    layoutParams = LinearLayout.LayoutParams((46 * d).toInt(), (46 * d).toInt())
+                    background = resources.getDrawable(R.drawable.cream_circle, theme)
+                    gravity = Gravity.CENTER
+                    typeface = ruqaa
+                    setTextColor(0xFF14261F.toInt())
+                    textSize = 20f
+                    text = s.optString("n").trim().take(1)
+                }
             }
 
             val texts = LinearLayout(this).apply {

@@ -18,7 +18,7 @@
             android:textColor="@color/gold"
             android:textSize="26sp" />
 
-        <ImageView
+        <TextView
             android:id="@+id/list_back"
             android:layout_width="36dp"
             android:layout_height="36dp"
@@ -26,8 +26,10 @@
             android:layout_marginRight="18dp"
             android:background="@drawable/circle_glass"
             android:padding="9dp"
-            android:src="@android:drawable/ic_media_previous"
-            android:contentDescription="رجوع" />
+            android:text="›"
+            android:textColor="@color/gold_light"
+            android:textSize="20sp"
+            android:gravity="center" />
     </FrameLayout>
 
     <ScrollView

@@ -48,17 +48,12 @@ class SheikhActivity : Activity() {
         val photo = findViewById<ImageView>(R.id.sheikh_photo)
         val resName = s.optString("img").substringAfterLast('/').substringBeforeLast('.')
         val resId = resources.getIdentifier(resName, "drawable", packageName)
+        photo?.clipToOutline = true
+        photo?.outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
         if (resId != 0) {
             photo?.setImageResource(resId)
-            val ring = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setStroke((1.5f * d).toInt(), Color.parseColor("#d4a84f"))
-            }
-            photo?.background = ring
-            photo?.clipToOutline = true
-            photo?.outlineProvider = android.view.ViewOutlineProvider.BACKGROUND
         } else {
-            photo?.visibility = View.GONE
+            photo?.visibility = View.INVISIBLE
         }
 
         val container = findViewById<LinearLayout>(R.id.sheikh_sections)

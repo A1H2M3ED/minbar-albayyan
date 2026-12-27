@@ -17,14 +17,25 @@
             android:paddingRight="18dp"
             android:paddingBottom="24dp">
 
-            <ImageView
-                android:id="@+id/sheikh_photo"
+            <FrameLayout
                 android:layout_width="186dp"
                 android:layout_height="186dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="36dp"
-                android:scaleType="centerCrop"
-                android:contentDescription="صورة الشيخ" />
+                android:layout_marginTop="36dp">
+
+                <ImageView
+                    android:id="@+id/sheikh_photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/cream_circle"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="صورة الشيخ" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/ring_gold" />
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/sheikh_name"
@@ -62,6 +73,8 @@
         android:layout_marginRight="18dp"
         android:background="@drawable/circle_glass"
         android:padding="9dp"
-        android:src="@android:drawable/ic_media_previous"
-        android:contentDescription="رجوع" />
+        android:text="›"
+        android:textColor="@color/gold_light"
+        android:textSize="20sp"
+        android:gravity="center" />
 </FrameLayout>
