@@ -120,14 +120,36 @@
             android:orientation="horizontal"
             android:padding="18dp">
 
-            <ImageView
+            <FrameLayout
                 android:layout_width="62dp"
                 android:layout_height="62dp"
-                android:background="@drawable/icon_squircle"
-                android:padding="15dp"
-                android:src="@drawable/ic_person"
-                android:tint="#EFE4C0"
-                android:contentDescription="سيرة المشايخ" />
+                android:elevation="2dp">
+
+                <ImageView
+                    android:layout_width="62dp"
+                    android:layout_height="62dp"
+                    android:layout_gravity="top|start"
+                    android:layout_marginTop="1.5dp"
+                    android:background="@drawable/icon_squircle" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/ic_person"
+                    android:tint="#33000000"
+                    android:contentDescription="سيرة المشايخ" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_person"
+                    android:tint="#EFE4C0"
+                    android:contentDescription="سيرة المشايخ" />
+            </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -169,14 +191,36 @@
             android:orientation="horizontal"
             android:padding="18dp">
 
-            <ImageView
+            <FrameLayout
                 android:layout_width="62dp"
                 android:layout_height="62dp"
-                android:background="@drawable/icon_squircle"
-                android:padding="15dp"
-                android:src="@drawable/ic_speaker"
-                android:tint="#EFE4C0"
-                android:contentDescription="الخطب" />
+                android:elevation="2dp">
+
+                <ImageView
+                    android:layout_width="62dp"
+                    android:layout_height="62dp"
+                    android:layout_gravity="top|start"
+                    android:layout_marginTop="1.5dp"
+                    android:background="@drawable/icon_squircle" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/ic_speaker"
+                    android:tint="#33000000"
+                    android:contentDescription="الخطب" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_speaker"
+                    android:tint="#EFE4C0"
+                    android:contentDescription="الخطب" />
+            </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
