@@ -142,7 +142,7 @@
                     android:layout_height="32dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_person"
-                    android:tint="#EFE4C0"
+                    android:tint="@color/icon_row"
                     android:contentDescription="سيرة المشايخ" />
             </FrameLayout>
 
@@ -203,7 +203,7 @@
                     android:layout_height="32dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_speaker"
-                    android:tint="#EFE4C0"
+                    android:tint="@color/icon_row"
                     android:contentDescription="الخطب" />
             </FrameLayout>
 
@@ -260,7 +260,7 @@
         android:visibility="gone">
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_bookmark" android:tint="#EFE4C0" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_bookmark" android:tint="@color/icon_panel" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="المحفوظات" />
                 <TextView style="@style/MenuSub" android:text="متابعة من حيث توقفت" />
@@ -268,7 +268,7 @@
         </LinearLayout>
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_info" android:tint="#EFE4C0" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_info" android:tint="@color/icon_panel" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="عن التطبيق" />
                 <TextView style="@style/MenuSub" android:text="مصادر الصور ورخصها" />
@@ -276,7 +276,7 @@
         </LinearLayout>
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_refresh" android:tint="#EFE4C0" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_refresh" android:tint="@color/icon_panel" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="تحديث يدوي" />
                 <TextView style="@style/MenuSub" android:text="جلب أحدث السير والخطب" />
@@ -286,7 +286,7 @@
         <View style="@style/MenuDivider" />
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_mail" android:tint="#EFE4C0" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_mail" android:tint="@color/icon_panel" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="للتواصل" />
                 <TextView style="@style/MenuSub" android:text="ahsal126g@gmail.com" />
@@ -294,7 +294,7 @@
         </LinearLayout>
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_chat" android:tint="#EFE4C0" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_chat" android:tint="@color/icon_panel" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:text="مراسلة منشئ تطبيقات عبر واتساب" />
                 <TextView style="@style/MenuSub" android:text="201553250490" />
@@ -304,7 +304,7 @@
         <View style="@style/MenuDivider" />
 
         <LinearLayout style="@style/MenuRow">
-            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="#EFE4C0" />
+            <ImageView style="@style/MenuIcon" android:src="@drawable/ic_person" android:tint="@color/icon_panel" />
             <LinearLayout style="@style/MenuTexts">
                 <TextView style="@style/MenuTitle" android:id="@+id/home_menu_owner" android:textColor="#F4E8BD" android:textSize="26sp" android:text="أحمد محمد سلام" />
                 <TextView style="@style/MenuSub" android:text="صاحب التطبيق" />

@@ -7,5 +7,9 @@
     <color name="cream">#FBF8F0</color>
     <color name="on_cream">#14261F</color>
     <color name="text_primary">#f3f7f5</color>
-    <color name="gold_icon">#fbe8bb</color>
+    <color name="gold_icon">#D4CBA8</color>
+    <color name="icon_panel">#F7E8C6</color>
+    <color name="icon_row">#EFE4C0</color>
+    <color name="icon_back">#D9E6E1</color>
+    <color name="icon_chevron">#869E95</color>
 </resources>
