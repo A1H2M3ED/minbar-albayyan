@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="minbar_bg">#0d2017</color>
+    <color name="gold">#d4a84f</color>
+    <color name="gold_light">#f6dca4</color>
+    <color name="text_muted">#b6c9c1</color>
 </resources>
