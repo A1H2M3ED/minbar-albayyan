@@ -49,7 +49,7 @@ class AboutActivity : Activity() {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding((16 * d).toInt(), (7 * d).toInt(), (16 * d).toInt(), (7 * d).toInt())
-                background = resources.getDrawable(R.drawable.row_glass, theme)
+                background = resources.getDrawable(R.drawable.row_glass_about, theme)
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = (4 * d).toInt() }
