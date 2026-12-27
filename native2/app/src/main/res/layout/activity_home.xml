@@ -28,7 +28,7 @@
                 android:layout_gravity="center"
                 android:text="منبر البيان"
                 android:textColor="@color/title_gold"
-                android:textSize="38sp" />
+                android:textSize="31sp" />
 
             <ImageView
                 android:id="@+id/home_menu_btn"
@@ -112,7 +112,7 @@
         <LinearLayout
             android:id="@+id/row_sheikhs"
             android:layout_width="match_parent"
-            android:layout_height="148dp"
+            android:layout_height="142dp"
             android:layout_marginTop="20dp"
             android:background="@drawable/home_row_glass"
             android:gravity="center_vertical"
@@ -149,7 +149,7 @@
                     android:layout_height="wrap_content"
                     android:text="سيرة المشايخ"
                     android:textColor="#F6F1E2"
-                    android:textSize="25sp" />
+                    android:textSize="32sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -169,7 +169,7 @@
         <LinearLayout
             android:id="@+id/row_sermons"
             android:layout_width="match_parent"
-            android:layout_height="148dp"
+            android:layout_height="142dp"
             android:layout_marginTop="20dp"
             android:background="@drawable/home_row_glass"
             android:gravity="center_vertical"
@@ -206,7 +206,7 @@
                     android:layout_height="wrap_content"
                     android:text="الخطب"
                     android:textColor="#F6F1E2"
-                    android:textSize="25sp" />
+                    android:textSize="32sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
