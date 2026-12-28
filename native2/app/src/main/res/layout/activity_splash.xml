@@ -53,21 +53,6 @@
         android:layout_marginTop="321dp"
         android:src="@drawable/sha_rawi_portrait"
         android:contentDescription="الشيخ محمد متولي الشعراوي" />
-    <!-- لمعة بتعدّي على الشعار -->
-    <FrameLayout
-        android:layout_width="190dp"
-        android:layout_height="190dp"
-        android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="305dp"
-        android:clipChildren="true">
-
-        <View
-            android:id="@+id/splash_gloss"
-            android:layout_width="54dp"
-            android:layout_height="300dp"
-            android:rotation="-18"
-            android:background="@drawable/splash_gloss_band" />
-    </FrameLayout>
 
 
     <TextView
