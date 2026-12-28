@@ -148,14 +148,14 @@
                     android:id="@+id/row_sheikhs_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="سيرة المشايخ"
+                    android:text="سيرة الشعراوي"
                     android:textColor="#F6F1E2"
                     android:textSize="25sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="سير وأعلام · ٨ مشايخ"
+                    android:text="الإمام محمد متولي الشعراوي"
                     android:textColor="#C8D6CE"
                     android:textSize="12.5sp" />
             </LinearLayout>
@@ -167,62 +167,7 @@
                 android:src="@drawable/ic_chevron_left" />
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/row_sermons"
-            android:layout_width="match_parent"
-            android:layout_height="152dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/home_row_glass_b"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="18dp">
-
-            <FrameLayout
-                android:layout_width="62dp"
-                android:layout_height="62dp"
-                android:elevation="2dp">
-
-                <FrameLayout android:id="@+id/tile_sermons"
-                    android:layout_width="61dp"
-                    android:layout_height="61dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/icon_tile_glass_light">
-                    <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/gl_speaker_home"
-                    android:contentDescription="الخطب" /></FrameLayout>
-            </FrameLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/row_sermons_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="الخطب"
-                    android:textColor="#F6F1E2"
-                    android:textSize="25sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="خطب ودروس صوتية · نص وصوت"
-                    android:textColor="#C8D6CE"
-                    android:textSize="12.5sp" />
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_chevron_left" />
-        </LinearLayout>
+        
 
         <Space
             android:layout_width="match_parent"

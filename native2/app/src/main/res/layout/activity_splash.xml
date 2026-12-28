@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="102dp"
-        android:text="منبر البيان"
+        android:text="خواطر الشعراوي"
         android:textColor="#EBD9A6"
         android:textSize="44sp"
         android:includeFontPadding="false" />
@@ -43,12 +43,22 @@
         android:textSize="15sp"
         android:alpha="0" />
 
+
+    <!-- صورة الشيخ الشعراوي داخل الدايرة -->
+    <ImageView
+        android:id="@+id/splash_portrait"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="325dp"
+        android:src="@drawable/sha_rawi_portrait"
+        android:contentDescription="الشيخ محمد متولي الشعراوي" />
     <!-- لمعة بتعدّي على الشعار -->
     <FrameLayout
-        android:layout_width="210dp"
-        android:layout_height="210dp"
+        android:layout_width="190dp"
+        android:layout_height="190dp"
         android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="392dp"
+        android:layout_marginTop="305dp"
         android:clipChildren="true">
 
         <View
@@ -58,6 +68,21 @@
             android:rotation="-18"
             android:background="@drawable/splash_gloss_band" />
     </FrameLayout>
+
+
+    <TextView
+        android:id="@+id/splash_sub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="556dp"
+        android:layout_marginLeft="34dp"
+        android:layout_marginRight="34dp"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.25"
+        android:text="تطبيق لعرض سيرة الإمام محمد متولي الشعراوي ومواقفه ودروسه، مع حفظ المحتوى للقراءة بدون إنترنت."
+        android:textColor="#D8E4DC"
+        android:textSize="14sp" />
 
     <!-- زر «ابدأ» الحقيقي فوق الزر المرسوم (شفاف عشان الشكل يفضل زي الفيديو) -->
     <View

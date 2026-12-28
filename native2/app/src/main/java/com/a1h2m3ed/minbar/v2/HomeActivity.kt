@@ -22,7 +22,6 @@ class HomeActivity : Activity() {
             ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
         findViewById<TextView>(R.id.row_sheikhs_title)?.apply { typeface = kufi; textScaleX = 1.06f }
-        findViewById<TextView>(R.id.row_sermons_title)?.apply { typeface = kufi; textScaleX = 1.06f }
         findViewById<TextView>(R.id.verse_text)?.typeface =
             ResourcesCompat.getFont(this, R.font.amiri_quran)
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
@@ -83,7 +82,6 @@ class HomeActivity : Activity() {
             v.background = bg
         }
         tintTile(R.id.tile_sheikhs, intArrayOf(0x1B, 0x3D, 0x2E), resources.displayMetrics.density)
-        tintTile(R.id.tile_sermons, intArrayOf(0x20, 0x42, 0x34), resources.displayMetrics.density)
 
         // البحث
         findViewById<View>(R.id.home_search_btn)?.setOnClickListener {
@@ -120,14 +118,10 @@ class HomeActivity : Activity() {
         }
 
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
-            startActivity(Intent(this, SheikhsActivity::class.java))
+            startActivity(Intent(this, SheikhActivity::class.java).putExtra("index", 0))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         }
 
-        findViewById<View>(R.id.row_sermons)?.setOnClickListener {
-            startActivity(Intent(this, SermonsSheikhsActivity::class.java))
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
-        }
 
         // حركة دخول الرئيسية زي الفيديو (Choreographer: بتشتغل حتى لو حركات الجهاز مقفولة)
         val d = resources.displayMetrics.density
@@ -135,7 +129,7 @@ class HomeActivity : Activity() {
         val verse = findViewById<View>(R.id.verse_card)
         val verseText = findViewById<View>(R.id.verse_text)
         val verseRef = findViewById<View>(R.id.verse_ref)
-        val rows = listOfNotNull(findViewById<View>(R.id.row_sheikhs), findViewById<View>(R.id.row_sermons))
+        val rows = listOfNotNull(findViewById<View>(R.id.row_sheikhs))
 
         title?.alpha = 0f
         verse?.alpha = 0f

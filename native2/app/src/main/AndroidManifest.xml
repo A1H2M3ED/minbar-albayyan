@@ -23,27 +23,9 @@
             android:theme="@style/Theme.Minbar2" />
 
         <activity
-            android:name=".SheikhsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Minbar2" />
-
-        <activity
             android:name=".SheikhActivity"
             android:exported="false"
             android:theme="@style/Theme.Minbar2" />
-        <activity
-            android:name=".SermonsSheikhsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Minbar2" />
-
-        <activity
-            android:name=".SermonsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Minbar2" />
-
-        <activity
-            android:name=".SermonPlayerActivity"
-            android:exported="false" />
         <activity
             android:name=".SearchActivity"
             android:exported="false"

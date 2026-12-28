@@ -108,12 +108,8 @@ class SearchActivity : Activity() {
         for (i in sermonTitle.indices) {
             if (query.isEmpty() || norm(sermonTitle[i]).contains(query) || norm(sermonSheikh[i]).contains(query)) {
                 val idx = i
-                row(sermonTitle[i], sermonSheikh[i] + " · " + (sermonIndex[i] + 1)) {
-                    startActivity(
-                        Intent(this, SermonPlayerActivity::class.java)
-                            .putExtra("sheikh", sermonSheikh[idx])
-                            .putExtra("index", sermonIndex[idx])
-                    )
+                row(sermonTitle[i], sermonSheikh[i]) {
+                    startActivity(Intent(this, SheikhActivity::class.java).putExtra("index", 0))
                 }
             }
             if (shown >= 40) break
