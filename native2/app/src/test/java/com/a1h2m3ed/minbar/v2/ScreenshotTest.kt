@@ -48,6 +48,7 @@ class ScreenshotTest {
         File(out, "03-home-menu.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
     @Test fun search() = capture("13-search", SearchActivity::class.java)
+    @Test fun prayer() = capture("14-prayer", PrayerActivity::class.java)
     @Test fun sheikh() = capture("05-sheikh-sharaawi", SheikhActivity::class.java)
     @Test fun about() = capture("12-about", AboutActivity::class.java)
 }
