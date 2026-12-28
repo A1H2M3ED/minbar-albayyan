@@ -22,6 +22,7 @@ class HomeActivity : Activity() {
             ResourcesCompat.getFont(this, R.font.scheherazade_regular)
         val naskh = ResourcesCompat.getFont(this, R.font.noto_naskh_regular)
         findViewById<TextView>(R.id.row_sheikhs_title)?.apply { typeface = kufi; textScaleX = 1.06f }
+        findViewById<TextView>(R.id.row_prayer_title)?.apply { typeface = kufi; textScaleX = 1.06f }
         findViewById<TextView>(R.id.verse_text)?.typeface =
             ResourcesCompat.getFont(this, R.font.amiri_quran)
         findViewById<TextView>(R.id.verse_ref)?.typeface = kufi
@@ -117,6 +118,11 @@ class HomeActivity : Activity() {
             android.widget.Toast.makeText(this, "المحفوظات جاية في التحديث الجاي", android.widget.Toast.LENGTH_SHORT).show()
         }
 
+        findViewById<View>(R.id.row_prayer)?.setOnClickListener {
+            startActivity(Intent(this, PrayerActivity::class.java))
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
+
         findViewById<View>(R.id.row_sheikhs)?.setOnClickListener {
             startActivity(Intent(this, SheikhActivity::class.java).putExtra("index", 0))
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
@@ -129,7 +135,7 @@ class HomeActivity : Activity() {
         val verse = findViewById<View>(R.id.verse_card)
         val verseText = findViewById<View>(R.id.verse_text)
         val verseRef = findViewById<View>(R.id.verse_ref)
-        val rows = listOfNotNull(findViewById<View>(R.id.row_sheikhs))
+        val rows = listOfNotNull(findViewById<View>(R.id.row_sheikhs), findViewById<View>(R.id.row_prayer))
 
         title?.alpha = 0f
         verse?.alpha = 0f
