@@ -30,11 +30,11 @@ class AboutActivity : Activity() {
         }
 
         val root = JSONObject(assets.open("content.json").bufferedReader().use { it.readText() })
-        findViewById<TextView>(R.id.about_tagline)?.text = "سير المشايخ وأعلامهم وخطبهم صوتًا ونصًّا"
+        findViewById<TextView>(R.id.about_tagline)?.text = "سيرة الإمام محمد متولي الشعراوي ومواقفه"
         findViewById<TextView>(R.id.about_version)?.text = "الإصدار " + ar(root.optInt("version").toString())
         findViewById<TextView>(R.id.about_dev)?.text = "المطور A1H2M3ED"
         findViewById<TextView>(R.id.about_body)?.text =
-            "محتوى السير والخطب للقراءة والاستماع، ويعمل بدون إنترنت"
+            "سيرة الإمام محمد متولي الشعراوي للقراءة، ويعمل بدون إنترنت"
 
         val rows = findViewById<LinearLayout>(R.id.about_rows)
         val credits = listOf(
