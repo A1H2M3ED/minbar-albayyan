@@ -66,9 +66,15 @@ object PrayerTimes {
         return Result(toMin(fajr), toMin(sunrise), toMin(noon), toMin(asr), toMin(maghrib), toMin(isha))
     }
 
-    fun computeFor(cal: Calendar, lat: Double, lon: Double): Result {
-        val tz = TimeZone.getDefault().getOffset(cal.timeInMillis) / 3600000.0
-        return compute(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH), lat, lon, tz)
+    /** توقيت مصر — المواقيت بتتحسب وتتعرض بتوقيت البلد نفسه مهما كان توقيت الجهاز. */
+    val EGYPT: TimeZone = TimeZone.getTimeZone("Africa/Cairo")
+
+    fun computeFor(cal: Calendar, lat: Double, lon: Double, zone: TimeZone = EGYPT): Result {
+        val c = Calendar.getInstance(zone).apply {
+            timeInMillis = cal.timeInMillis
+        }
+        val tz = zone.getOffset(c.timeInMillis) / 3600000.0
+        return compute(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH), lat, lon, tz)
     }
 
     /** المدن الجاهزة (بدون إنترنت). */

@@ -90,7 +90,7 @@ class PrayerActivity : Activity() {
 
     private fun render(kufi: android.graphics.Typeface?, d: Float) {
         findViewById<TextView>(R.id.prayer_city)?.text = city
-        val cal = Calendar.getInstance()
+        val cal = Calendar.getInstance(PrayerTimes.EGYPT)
         val t = PrayerTimes.computeFor(cal, lat, lon)
 
         val rows = listOf(
@@ -130,7 +130,7 @@ class PrayerActivity : Activity() {
     }
 
     private fun updateNext(rows: List<Pair<String, Int>>) {
-        val now = Calendar.getInstance()
+        val now = Calendar.getInstance(PrayerTimes.EGYPT)
         val mins = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
         val upcoming = rows.drop(1).firstOrNull { it.second > mins } ?: rows[1]
         val diff = if (upcoming.second > mins) upcoming.second - mins else (24 * 60 - mins) + upcoming.second
