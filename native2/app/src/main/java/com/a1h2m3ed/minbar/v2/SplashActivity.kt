@@ -36,18 +36,6 @@ class SplashActivity : Activity() {
             startBtn.translationY = (1f - p) * 24f * resources.displayMetrics.density
         }
 
-        // لمعة الشعار: شريط بيلف على الدايرة كل ٢.٦ ثانية
-        val gloss = findViewById<View>(R.id.splash_gloss)
-        val boxW = 210f * resources.displayMetrics.density
-        gloss?.let { g ->
-            fun sweep() {
-                g.translationX = -boxW
-                Ticker.run(1500L, 0L) { p -> g.translationX = -boxW + 2f * boxW * p }
-                g.postDelayed({ if (!isFinishing) sweep() }, 2600L)
-            }
-            g.postDelayed({ sweep() }, 900L)
-        }
-
         // الآيات: تظهر واحدة واحدة وتتغير كل ٣.٤ ثانية
         val verseView = findViewById<android.widget.TextView>(R.id.splash_verse)
         val ayat = try {
